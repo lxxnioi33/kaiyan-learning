@@ -1,0 +1,2418 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaiyan Medical · 学习中心</title>
+<style>
+:root {
+  --bg: #0f0e0d;
+  --panel: #1a1816;
+  --panel-hi: #232019;
+  --border: #2f2a24;
+  --border-hi: #46402f;
+  --ink: #f2e9dc;
+  --ink-dim: #b8ac97;
+  --ink-mute: #7a705f;
+  --accent: #ff6b3d;
+  --accent-warm: #ffb066;
+  --accent-deep: #c8341c;
+  --nir: #8a4fff;
+  --success: #7fd489;
+  --shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(ellipse at top left, rgba(255,107,61,0.08), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(138,79,255,0.06), transparent 55%),
+    var(--bg);
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(15,14,13,0.85);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffb066, #ff3d1a);
+  box-shadow: 0 0 12px #ff6b3d;
+  display: inline-block;
+  transform: translateY(2px);
+}
+.brand-name {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.brand-sub {
+  color: var(--ink-mute);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+.mode-toggle {
+  display: flex;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.mode-toggle button {
+  background: transparent;
+  color: var(--ink-dim);
+  border: none;
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+}
+.mode-toggle button.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(255,107,61,0.35);
+}
+.spacer { flex: 1; }
+.progress-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.progress-mini-bar {
+  width: 140px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-mini-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  transition: width 0.4s;
+}
+
+/* ===== Content wrapper ===== */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* ===== Today card ===== */
+.today {
+  background: linear-gradient(135deg, rgba(255,107,61,0.08), rgba(200,52,28,0.02));
+  border: 1px solid var(--border-hi);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.today::before {
+  content: "";
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(255,107,61,0.25), transparent 65%);
+  pointer-events: none;
+}
+.today-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,107,61,0.14);
+  color: var(--accent-warm);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.today-day {
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.today-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+.today-lede {
+  font-size: 15px;
+  color: var(--ink-dim);
+  max-width: 720px;
+}
+.today-meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.today-meta span::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+/* ===== Lesson content ===== */
+.lesson {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+.lesson h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lesson h2::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.lesson h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 22px;
+  margin-bottom: 10px;
+  color: var(--accent-warm);
+}
+.lesson p {
+  margin-bottom: 12px;
+  color: var(--ink-dim);
+}
+.lesson strong { color: var(--ink); font-weight: 600; }
+.lesson code {
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--accent-warm);
+  font-family: "SF Mono", Consolas, monospace;
+}
+.lesson ul { margin: 8px 0 12px 22px; color: var(--ink-dim); }
+.lesson ol { margin: 8px 0 12px 22px; color: var(--ink-dim); }
+.lesson li { margin-bottom: 5px; }
+
+/* ===== Callout boxes ===== */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(255,107,61,0.05);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+}
+.callout.warn { border-color: #e5a842; background: rgba(229,168,66,0.06); }
+.callout.warn::before { color: #e5a842; }
+.callout.good { border-color: var(--success); background: rgba(127,212,137,0.05); }
+.callout-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--accent-warm);
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.callout.warn .callout-label { color: #e5a842; }
+.callout.good .callout-label { color: var(--success); }
+
+/* ===== Example blocks ===== */
+.example {
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.example-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.example-head .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  background: var(--accent);
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.example .quote {
+  font-style: italic;
+  color: var(--ink);
+  border-left: 2px solid var(--border-hi);
+  padding-left: 14px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.example .verdict {
+  color: var(--accent-warm);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* ===== Roadmap ===== */
+.roadmap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+.roadmap-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.roadmap-sub {
+  color: var(--ink-mute);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+.week {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.week-label {
+  font-size: 11px;
+  color: var(--accent-warm);
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.day-item {
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.day-item:hover {
+  border-color: var(--border-hi);
+  transform: translateY(-1px);
+}
+.day-item.current {
+  border-color: var(--accent);
+  background: rgba(255,107,61,0.06);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.day-item.done {
+  opacity: 0.55;
+}
+.day-item.done .day-num { color: var(--success); }
+.day-item .day-num {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.day-item .day-title {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.day-item .status-dot {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border-hi);
+}
+.day-item.current .status-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.day-item.done .status-dot { background: var(--success); }
+.day-item.viewing {
+  opacity: 1;
+  border-color: var(--accent-warm);
+  box-shadow: 0 0 0 1px var(--accent-warm) inset;
+}
+.day-item.viewing .day-num { color: var(--accent-warm); }
+
+/* ===== Overview mode ===== */
+.overview {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+}
+.overview-nav {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  position: sticky;
+  top: 78px;
+  align-self: start;
+}
+.overview-nav-title {
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding: 0 8px;
+}
+.overview-nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.overview-nav a:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.overview-nav a.active {
+  background: rgba(255,107,61,0.1);
+  color: var(--accent-warm);
+}
+.overview-content {
+  min-width: 0;
+}
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 20px;
+  scroll-margin-top: 90px;
+}
+.section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-sub {
+  color: var(--ink-mute);
+  font-size: 12px;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+.section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-warm);
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+.section p { color: var(--ink-dim); margin-bottom: 10px; }
+.section ul { margin: 6px 0 12px 22px; color: var(--ink-dim); }
+.section li { margin-bottom: 4px; }
+.section strong { color: var(--ink); }
+.section code {
+  background: var(--panel-hi);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--accent-warm);
+  border: 1px solid var(--border);
+}
+
+/* Wavelength table */
+.wavelength-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.wl-card {
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.wl-card .wl-nm {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.wl-card .wl-band {
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.wl-card .wl-use {
+  font-size: 12px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+/* Data table */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.tbl th, .tbl td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.tbl th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--panel-hi);
+}
+.tbl td { color: var(--ink-dim); }
+.tbl td strong { color: var(--ink); }
+.tbl tr:hover td { background: rgba(255,107,61,0.03); }
+
+/* Team chain visualization */
+.chain {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 4px 12px;
+  margin: 16px 0;
+}
+.chain-node {
+  flex: 0 0 auto;
+  min-width: 130px;
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  position: relative;
+  text-align: center;
+}
+.chain-node::after {
+  content: "→";
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 300;
+}
+.chain-node:last-child::after { display: none; }
+.chain-node .role {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.chain-node .name {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.chain-node .own {
+  font-size: 11px;
+  color: var(--ink-dim);
+  line-height: 1.4;
+}
+
+/* Pipeline stages */
+.pipeline {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding: 14px;
+  background: var(--panel-hi);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  align-items: start;
+}
+.stage-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: white;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.stage-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.stage-desc {
+  font-size: 12.5px;
+  color: var(--ink-dim);
+  line-height: 1.55;
+}
+.stage-desc code {
+  font-size: 12px;
+}
+
+/* Action prompt */
+.action {
+  background: linear-gradient(135deg, rgba(255,107,61,0.1), rgba(200,52,28,0.05));
+  border: 1px solid var(--accent-deep);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-top: 24px;
+}
+.action-label {
+  font-size: 11px;
+  color: var(--accent-warm);
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.action p { color: var(--ink); margin-bottom: 0; }
+
+/* Ask block */
+.ask {
+  background: var(--panel);
+  border: 1px dashed var(--border-hi);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 24px;
+}
+.ask p { color: var(--ink-dim); font-size: 13px; }
+.ask strong { color: var(--accent-warm); }
+
+/* Utility */
+.hide { display: none !important; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) {
+  .wrap { padding: 20px 16px; }
+  .today { padding: 22px; }
+  .today-title { font-size: 22px; }
+  .lesson { padding: 22px 20px; }
+  .overview { grid-template-columns: 1fr; }
+  .overview-nav { position: static; margin-bottom: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Day content sections in overview mode */
+.day-detail {
+  display: none;
+}
+.day-detail.show { display: block; }
+
+/* Footer */
+.foot {
+  text-align: center;
+  color: var(--ink-mute);
+  font-size: 12px;
+  padding: 40px 20px 20px;
+}
+
+/* ===== Glossary layer ===== */
+.term {
+  border-bottom: 1px dashed var(--accent);
+  cursor: help;
+  color: inherit;
+  transition: background 0.15s;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+.term:hover, .term:focus-visible {
+  background: rgba(255,107,61,0.14);
+  outline: none;
+}
+
+/* Floating tools */
+.tools {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tool-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hi);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.tool-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Slide-up panel */
+.sheet {
+  position: fixed;
+  z-index: 300;
+  right: 22px;
+  bottom: 22px;
+  width: min(440px, calc(100vw - 44px));
+  max-height: min(70vh, 620px);
+  background: var(--panel);
+  border: 1px solid var(--border-hi);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+}
+.sheet.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+  .tool-btn { transition: none; }
+}
+.sheet-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.sheet-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  flex: 1;
+  line-height: 1.35;
+}
+.sheet-close {
+  background: none;
+  border: none;
+  color: var(--ink-mute);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.sheet-close:hover { color: var(--ink); background: var(--panel-hi); }
+.sheet-body {
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+.sheet-body strong { color: var(--ink); }
+.sheet-body .en {
+  color: var(--ink-mute);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  display: block;
+}
+.sheet-body .where {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.sheet-body .where a {
+  color: var(--accent-warm);
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent-warm);
+}
+
+/* Search */
+.search-input {
+  width: 100%;
+  background: var(--panel-hi);
+  border: 1px solid var(--border-hi);
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+.hit {
+  padding: 11px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 6px;
+}
+.hit:hover { background: var(--panel-hi); border-color: var(--border-hi); }
+.hit-t { color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.hit-s { color: var(--ink-mute); font-size: 12.5px; line-height: 1.55; }
+.hit-s mark { background: rgba(255,107,61,0.22); color: var(--accent-warm); padding: 0 2px; border-radius: 2px; }
+.hit-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  border: 1px solid var(--border-hi);
+  border-radius: 20px;
+  padding: 1px 8px;
+  margin-bottom: 5px;
+}
+.empty { color: var(--ink-mute); font-size: 13px; text-align: center; padding: 24px 10px; }
+
+@media (max-width: 640px) {
+  .sheet {
+    right: 10px; left: 10px; bottom: 10px;
+    width: auto;
+    max-height: 76vh;
+  }
+  .tools { right: 14px; bottom: 14px; }
+  .tool-btn { width: 46px; height: 46px; font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <div>
+      <div class="brand-name">Kaiyan Medical · 学习中心</div>
+      <div class="brand-sub">FOR LYRA · 外贸跟单成长路线</div>
+    </div>
+  </div>
+  <div class="mode-toggle">
+    <button id="btn-daily" class="active" onclick="switchMode('daily')">每日计划</button>
+    <button id="btn-overview" onclick="switchMode('overview')">知识全览</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="progress-mini">
+    <span id="prog-text">Phase 1 · 14 / 14 已完成</span>
+    <div class="progress-mini-bar"><span id="prog-bar" style="width:100%"></span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ==================== DAILY MODE ==================== -->
+<div id="mode-daily">
+
+<div class="today">
+  <div class="today-tag">◉ 今日课程 · DAY 6</div>
+  <div class="today-day">2026-08-11 · 星期二</div>
+  <div class="today-title">样品阶段 · Engineering / PP / Gold Sample</div>
+  <div class="today-lede">样品是订单的分水岭。三种样品名字很像，作用完全不同——搞混一个，可能赔掉整批货的返工费。</div>
+  <div class="today-meta">
+    <span>阅读约 10 分钟</span>
+    <span>1 个主线 + 3 个真实例子</span>
+    <span>末尾有今日行动</span>
+  </div>
+  <div class="today-meta" style="margin-top:10px">
+    <span style="color:var(--accent-warm)">Phase 1 · Day 1–14 全部写完，点下方路线图任意一天直接看</span>
+  </div>
+</div>
+
+<div class="lesson hide" id="lesson-1">
+  <div class="today-tag" style="margin-bottom:14px">DAY 1 · 2026-08-06 · 询盘的种类与优先级判断</div>
+  <h2>为什么先讲询盘分类</h2>
+  <p>跟单的第一个考验不是英文水平，而是<strong>判断力</strong>。外贸业务员每周会收到几十封询盘，如果每封都用同样的时间成本回，销售效率立刻塌方。真正拉开差距的跟单，会把 80% 的精力压在 20% 的高质量询盘上。</p>
+  <p>Kaiyan 这类做红光/LED 光疗的 OEM/ODM 工厂，询盘来源大致三类：<strong>Alibaba/Made-in-China 平台</strong>、<strong>Google/官网独立站</strong>、<strong>展会名片 & 老客户介绍</strong>。来源不同，质量分布也不同。</p>
+
+  <h3>三种典型询盘</h3>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>关键词价格盘</div>
+    <div class="quote">"Hi, please send me your best price for red light therapy panel, 300W. MOQ? Thanks."</div>
+    <p><strong>特征：</strong>没有公司抬头、没有目标市场、没有认证要求、没有型号，直接开口要价格。发送人往往是平台批量抓取或采购新人。</p>
+    <p><strong>价值：</strong>低。可能一年 100 封里成交不到 1 单，或成交后压价严重。</p>
+    <div class="verdict">应对：模板化回复 + 一份宽区间的价格表，留邮箱，不投入过多样品和方案。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>技术咨询盘</div>
+    <div class="quote">"We're evaluating suppliers for a full-body red light panel targeting the US market. Need 660nm + 850nm dual-chip, minimum 100 mW/cm² @ 6 inches, FDA cleared. Can you share your compliance file and irradiance measurement report? Our target retail is $999 and we plan 2,000 units for first PO."</div>
+    <p><strong>特征：</strong>有具体波长要求、辐照度参数、认证需求、目标市场和售价、明确起订量。发件人可能是海外品牌方的产品经理或采购负责人。</p>
+    <p><strong>价值：</strong>高。这是<span style="color:var(--accent-warm)">要认真投入</span>的对象。他们对你评估，也在被你评估。</p>
+    <div class="verdict">应对：24 小时内首封回复要"专业感"压过"营销感"——参数直接对齐、认证文件可提供、给出下一步（要 spec sheet 还是要样机报价单）。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>品牌成熟盘</div>
+    <div class="quote">"We are XYZ, a wellness brand doing $8M annual on Amazon US. Currently working with [supplier X] but exploring alternatives due to lead time issues. Attached is our current product one-pager. We need a partner that can support us in Q2 2026 with 5,000 units, ideally with private-label packaging and FBA-ready cartons."</div>
+    <p><strong>特征：</strong>有清晰的品牌背景、有现供应商、有明确的痛点（交期）、附件里带了竞品/在售产品资料、给出交付节奏。</p>
+    <p><strong>价值：</strong>最高。这是<span style="color:var(--accent-warm)">Kaiyan 主战场</span>的客户画像——愿意为质量和交期付溢价，看重长期合作。</p>
+    <div class="verdict">应对：由业务经理 + 项目经理组队，不只回邮件，主动约 Zoom / Google Meet，展示样品间视频、认证清单、过往案例（脱敏后）。</div>
+  </div>
+
+  <h3>30 秒识别的 5 个线索</h3>
+  <ol>
+    <li><strong>邮箱域名：</strong>公司域名 > Gmail/Outlook 个人邮箱。</li>
+    <li><strong>署名信息：</strong>是否有职位（Founder / Head of Sourcing / PM）、公司地址、电话、LinkedIn。</li>
+    <li><strong>问题密度：</strong>只问价格 = 低；问参数 = 中；问认证 + 交期 + 定制 = 高。</li>
+    <li><strong>用词专业度：</strong>会用 <code>irradiance</code>、<code>NIR</code>、<code>510(k)</code>、<code>MDR</code>、<code>SKU</code> 的，基本是行业内人。</li>
+    <li><strong>是否带附件：</strong>带竞品 spec、包装设计草图、市场调研的，价值上一档。</li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 常见误判</div>
+    <p style="color:var(--ink)">不要仅凭"邮件短"就下判断。真正做过采购的老手，问的问题会异常精炼——一封 3 行的邮件，可能字字命中，比一封 30 行的模板信更值钱。</p>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 提问价值的心智模型</div>
+    <p style="color:var(--ink)">问自己：这封询盘的作者，能替我省多少后续沟通成本？他把哪些前置信息已经想清楚了？想得越清楚，往往越有决策权。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>打开你最近一周收到的 5 封询盘，按 <strong>关键词盘 / 技术盘 / 品牌盘</strong> 三档打标签。如果你的判断和团队里的 Senior 不一致，就是很好的问我理由的时候。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 2 ========== -->
+<div class="lesson hide" id="lesson-2">
+  <div class="today-tag" style="margin-bottom:14px">DAY 2 · 2026-08-07 · 询盘信息萃取 · 5 要素法</div>
+  <h2>把一封散乱的英文邮件，压成一张可执行的卡片</h2>
+  <p>Day 1 学会了判断"这封值不值得投入"。Day 2 解决下一步：值得投入的那封，<strong>怎么把它拆成工厂内部能直接用的信息</strong>。客户不会按你的表格写邮件，萃取是跟单的基本功。</p>
+  <p>五要素记作 <strong>MOQ / SPEC / MARKET / TIMING / ROLE</strong>——缺哪一项，后面就一定会返工一次。</p>
+
+  <h3>5 要素逐项拆</h3>
+  <table class="tbl">
+    <thead><tr><th>要素</th><th>要抓什么</th><th>抓不到会怎样</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MOQ 数量</strong></td><td>首单量 + 年度预估量，是否分批</td><td>报价的价格档位全错，客户拿 200 台的量套 5000 台的价</td></tr>
+      <tr><td><strong>SPEC 规格</strong></td><td>波长组合、功率、辐照度、尺寸、有无 App</td><td>工程报错成本，样品做出来不是客户想要的</td></tr>
+      <tr><td><strong>MARKET 市场</strong></td><td>销往哪个国家 / 线上还是线下 / 医疗还是家用</td><td>认证路径错，等于整个项目推倒</td></tr>
+      <tr><td><strong>TIMING 时间</strong></td><td>要样品的时间、要大货的时间、有没有卡展会或黑五</td><td>接了做不出来，或者排期被别的单挤掉</td></tr>
+      <tr><td><strong>ROLE 角色</strong></td><td>发件人是老板 / 采购 / PM / 中间商</td><td>把方案讲给没决策权的人听，来回三个月</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>信息齐全的邮件，直接萃取</div>
+    <div class="quote">"We're launching a red light panel for the German market in Q1 2027. Need 660/850nm, around 300W, and we must be compliant for EU. First order 800 pcs, then roughly 4,000/year. Need a working sample by end of October. I'm the product lead, our CEO signs off on tooling spend."</div>
+    <p><strong>萃取结果：</strong>MOQ 800 首单 / 年 4,000 · SPEC 660+850nm 300W 面板 · MARKET 德国（EU 路径，注意是消费品还是医疗器械要问清）· TIMING 10 月底样品、Q1 2027 上市，倒推大货最晚 12 月投产 · ROLE 产品负责人，模具费需 CEO 批。</p>
+    <div class="verdict">这封可以直接开内部立项单，不需要再往返。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>信息缺失的邮件，靠"选择题"补</div>
+    <div class="quote">"Interested in your LED mask. Please advise price and lead time."</div>
+    <p>五要素只抓到半个 SPEC。<strong>不要一次甩五个问题</strong>——新客户会跑。用选择题降低他的回复成本：</p>
+    <div class="quote">"Happy to help. Two quick things so I can quote accurately:<br>1) Which market are you selling into — US, EU, or elsewhere? (This changes the certification path.)<br>2) Is your first order closer to 500 pcs or 3,000 pcs?<br>I'll send a spec sheet either way."</div>
+    <div class="verdict">两个问题、都是选择题、并且承诺无论如何都会给东西。回复率比问五个开放题高得多。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>藏在附件和签名里的要素</div>
+    <p>客户附了一张竞品 spec sheet，上面写着 <code>120 mW/cm² @ 6"</code>；签名档写着 <code>Head of Sourcing, [某北美连锁健身品牌]</code>。</p>
+    <p>邮件正文一个字没提数量和市场，但 SPEC 和 ROLE 已经拿到了，MARKET 也能八成推断是美国。<strong>萃取不只看正文。</strong></p>
+    <div class="verdict">附件里的竞品参数，往往比客户自己写的需求更准——那是他真正想对标的东西。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 最容易漏的是 MARKET</div>
+    <p style="color:var(--ink)">数量和规格大家都会问，市场经常被跳过。但"卖去美国"和"卖去欧盟"决定了完全不同的认证路径和成本——欧盟还要再分家电路径还是医疗器械路径。这一项漏掉，前面所有报价都可能作废。（详见「知识全览 → EU 家电 vs 医疗器械」）</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>挑一封你手上正在跟的询盘，在便签上写下五个词：MOQ / SPEC / MARKET / TIMING / ROLE，逐个填。<strong>填不出来的那一项，就是你今天要发的下一封邮件的内容。</strong></p>
+  </div>
+</div>
+
+<!-- ========== DAY 3 ========== -->
+<div class="lesson hide" id="lesson-3">
+  <div class="today-tag" style="margin-bottom:14px">DAY 3 · 2026-08-08 · 24 小时首封回复模板与地雷</div>
+  <h2>首封回复不是报价，是"证明你值得下一封"</h2>
+  <p>Day 2 把信息萃取出来了。今天讲怎么写出去。海外买家同时在问 5–8 家工厂，<strong>24 小时内回复的供应商，进入下一轮的概率显著高于 48 小时后回复的</strong>——不是因为回得好，是因为回得早的还在他脑子里。</p>
+
+  <h3>首封回复的 5 段结构</h3>
+  <ol>
+    <li><strong>确认你读懂了他</strong>（1 句，复述他的关键参数——这是最强的专业信号）</li>
+    <li><strong>直接给一样有价值的东西</strong>（spec sheet / 相近型号的实测参数 / 认证清单，不要"请告诉我们更多信息"）</li>
+    <li><strong>回答他明确问的</strong>（问价就给区间价，别装神秘）</li>
+    <li><strong>问 1–2 个选择题</strong>（Day 2 的补全法）</li>
+    <li><strong>给出明确的下一步</strong>（"我周四前发你 XX" 或 "要不要约 20 分钟 Zoom"）</li>
+  </ol>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>可以直接改的模板</div>
+    <div class="quote">Hi Mark,<br><br>Thanks for reaching out — a 300W panel at 660/850nm for the EU market is right in our core range.<br><br>Attached is the spec sheet for our KY-P300, including the third-party irradiance report (105 mW/cm² @ 6 inches) and our EU compliance file list.<br><br>Ballpark pricing at 800 pcs sits in the USD 21X–24X range EXW, depending on housing finish and whether you need app control. I'll firm that up once I know two things:<br>1) Are you positioning this as a general wellness device or a medical device in the EU? (Different certification route.)<br>2) Do you need private-label packaging from the first order?<br><br>If it's easier to talk it through, I have time Thursday or Friday your afternoon.<br><br>Best,<br>Lyra</div>
+    <div class="verdict">注意：给了区间价、给了实测参数、问了两个选择题、给了两个具体时间。全程没有一句"我们工厂成立于 2010 年，占地 XX 平米"。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>三个真实会踩的地雷</div>
+    <p><strong>地雷一 · 公司简介开场。</strong>"We are a leading manufacturer established in 2010 with 8,000 sqm factory..." — 买家一天看 8 封这种开头，直接跳过。公司实力放在附件或签名下方。</p>
+    <p><strong>地雷二 · 拒绝给任何价格。</strong>"Price depends on many factors, please advise your detailed requirement." 买家读到的是"这家不专业/在钓鱼"。给区间价 + 说明区间取决于什么，是专业，不是泄底。</p>
+    <p><strong>地雷三 · 一次性甩全套问题清单。</strong>10 个问题的表格发过去，回复率断崖下跌。第一封最多 2 个问题。</p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>时区这件小事</div>
+    <p>客户在洛杉矶（UTC-7/-8），上海是 UTC+8，差 15 小时。<strong>你上海时间早上 9 点发的邮件，落在他的下午 6 点——已下班，第二天早上被一夜的新邮件压到下面。</strong></p>
+    <p>改成上海时间<strong>晚上 21:00–23:00</strong> 发，正好落在洛杉矶上午 6–8 点，是他打开收件箱的第一屏。欧洲客户（德国 UTC+2）则是上海下午 15:00–17:00 最好。</p>
+    <div class="verdict">同样一封邮件，发送时间能改变它被读到的顺序。这是零成本的优势。</div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 24 小时做不到怎么办</div>
+    <p style="color:var(--ink)">如果详细回复要等工程确认参数，先发一封 3 行的占位信："Got it — checking the irradiance figure with our engineering team, full reply with spec sheet by Thursday." 占住位置，比憋三天发一封完美的强。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>翻出你上周发出的一封首封回复，对照 5 段结构打勾。<strong>缺的通常是第 1 段（复述参数）和第 5 段（明确下一步）</strong>——这两段加上去，不花额外时间，但气质完全不同。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 4 ========== -->
+<div class="lesson hide" id="lesson-4">
+  <div class="today-tag" style="margin-bottom:14px">DAY 4 · 2026-08-09 · 报价前必须问清的 6 件事</div>
+  <h2>报错价的代价，不是少赚，是赔钱交货</h2>
+  <p>Day 3 把对话建立起来了。现在客户说"给我正式报价"。<strong>这一步最危险</strong>——报出去的价格很难往上改，而 OEM 报价里藏着六个能吃掉全部利润的变量。</p>
+
+  <h3>报价前必问的 6 件事</h3>
+  <ol>
+    <li><strong>认证由谁做、算谁的钱？</strong>FDA 510(k) 一次通常要花掉六位数人民币量级、耗时半年以上；EU 医疗器械路径（MDR）更贵更慢。是客户自己持证，还是借用工厂已有的证，还是要新做一张？这一项能占到整个项目预算的大头。</li>
+    <li><strong>模具和治具费谁承担？</strong>外壳开一套注塑模，几万到几十万人民币不等，取决于结构复杂度和模穴数。常见做法：客户付模具费但模具产权归客户，或者工厂承担、用订单量摊销（约定"未达 X 台需补付"）。<strong>必须写进 PI。</strong></li>
+    <li><strong>包装到什么程度？</strong>白盒 / 彩盒 / 内衬 / 说明书语言数量 / 是否 FBA-ready 贴标。一个精装彩盒 + 定制内衬，单台成本可能是白盒的好几倍，而客户默认这是"免费的"。</li>
+    <li><strong>贸易术语是哪一个？</strong>EXW 和 DDP 之间差的是海运费、保险、目的国关税、清关代理费。报 EXW 报成 DDP 的价，等于白送一整段物流成本（Day 5 详讲）。</li>
+    <li><strong>付款方式和账期？</strong>30% 订金 + 70% 见提单副本，和 60 天 OA 账期，资金占用成本完全不同。账期越长，报价里要留的财务成本越高。</li>
+    <li><strong>报价有效期多久？</strong>LED 灯珠、芯片、铜、海运费都在波动。<strong>报价单上必须写 "Valid for 30 days"</strong>，否则客户三个月后拿着旧报价来下单，差价你自己扛。</li>
+  </ol>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>认证归属问错的典型场景</div>
+    <p>客户说"我们要卖去美国，你们有 FDA 对吧？"业务顺口答"有的"。三个月后大货做完，客户发现工厂的 510(k) 是<strong>另一个型号</strong>的，自己这款改了波长和功率，不能直接套用，上市卡住。</p>
+    <div class="verdict">正确应答：确认工厂持有的是哪个型号的许可、覆盖什么 Intended Use、本项目的改动是否落在覆盖范围内。答不上来就拉法规同事进邮件，不要凭印象回。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>包装被当成免费的</div>
+    <p>报价时按白盒算的单价，客户临下单前发来一版精装彩盒设计稿 + 定制 EVA 内衬 + 5 国语言说明书。单台包装成本翻了好几倍，但价格已经报出去了。</p>
+    <div class="verdict">报价单上写清楚："Quote based on plain white box packaging. Custom retail packaging quoted separately." 一行字省掉一场谈判。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>报价有效期救了一单</div>
+    <p>年初报的价，客户拖到年中才回来下单。期间某关键物料涨价。因为报价单上有 30 天有效期条款，重新核算后调价，客户虽然抱怨但接受了——<strong>白纸黑字在那里，这不是变卦。</strong></p>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 最贵的那一项是认证</div>
+    <p style="color:var(--ink)">六件事里，包装、模具、物流都是几千到几十万的量级，<strong>认证是唯一一个能单独让项目不成立的</strong>。所以顺序上，认证归属永远第一个问。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>把这 6 条做成一个 checklist 存在你的报价模板旁边。<strong>下次点"发送"之前，逐条确认过再发。</strong></p>
+  </div>
+</div>
+
+<!-- ========== DAY 5 ========== -->
+<div class="lesson hide" id="lesson-5">
+  <div class="today-tag" style="margin-bottom:14px">DAY 5 · 2026-08-10 · 报价单结构与贸易术语</div>
+  <h2>一张报价单，也是一份风险分配协议</h2>
+  <p>Day 4 问清了六件事，今天把它们排进一张纸。<strong>报价单（Quotation）的每一行，都是在划分"到哪里为止是我的责任"。</strong></p>
+
+  <h3>报价单必备的 9 行</h3>
+  <ol>
+    <li>型号 & 品名（写清楚版本号，避免后续争议）</li>
+    <li>核心规格（波长、功率、辐照度、尺寸、净重）</li>
+    <li>数量阶梯价（例：500 / 1,000 / 3,000 pcs 三档，让客户自己看到量的好处）</li>
+    <li><strong>贸易术语 + 指定港口</strong>（"FOB Shenzhen" 不能只写 "FOB"）</li>
+    <li>包装方式 & 装箱资料（外箱尺寸、每箱数量、毛净重、整柜可装多少）</li>
+    <li>交货期（写"收到订金后 XX 天"，不要写日历日期）</li>
+    <li>付款方式</li>
+    <li>模具费 / 认证费 / 打样费，单独列行，不要摊进单价</li>
+    <li><strong>报价有效期 + 不含项说明</strong></li>
+  </ol>
+
+  <h3>四个贸易术语 · 责任在哪里交接</h3>
+  <table class="tbl">
+    <thead><tr><th>术语</th><th>工厂负责到</th><th>费用含</th><th>什么时候用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>EXW</strong><br>Ex Works</td><td>工厂门口，货交给客户的车</td><td>只有货本身</td><td>客户有自己的中国货代，或者要比价看纯产品成本</td></tr>
+      <tr><td><strong>FOB</strong><br>Free On Board</td><td>装上指定港口的船</td><td>货 + 国内运输 + 报关 + 装船</td><td><span style="color:var(--accent-warm)">外贸最常见</span>，客户指定船公司，海运费他自己付</td></tr>
+      <tr><td><strong>CIF</strong><br>Cost Insurance Freight</td><td>目的港（船上）</td><td>FOB + 海运费 + 保险</td><td>客户想要一个"到港价"，但清关关税仍是他的事</td></tr>
+      <tr><td><strong>DDP</strong><br>Delivered Duty Paid</td><td>客户仓库门口，税也交完</td><td>全部，包括目的国关税、清关</td><td>客户是小品牌/电商，不想碰进口流程。<span style="color:var(--accent-warm)">风险最大</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>FOB 和 DDP 的差价有多大</div>
+    <p>同一批货，EXW 单价假设是 100。加上国内拖车 + 报关 + 装船，FOB 大约 102–104。再加海运费和保险，CIF 可能到 110–125（海运费波动极大，行情差时能翻倍）。<strong>再加目的国关税和清关派送，DDP 可能到 130–150。</strong></p>
+    <div class="verdict">所以客户拿着别家的 EXW 价来压你的 DDP 价时，不是你贵，是口径不同。第一句话就要问："Is that price EXW or DDP?"</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>报 DDP 的隐藏风险</div>
+    <p>报 DDP 意味着<strong>关税税率和汇率的波动全部由工厂承担</strong>。签合同时算的税率，到货时可能因为贸易政策变化而不同；海运费在旺季也可能大幅上涨。工期一长，这段风险敞口就很大。</p>
+    <div class="verdict">如果一定要报 DDP，加一句："DDP price based on current freight rate and duty rate as of [日期]; subject to adjustment if either changes by more than 10%."</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>装箱资料为什么必须写</div>
+    <p>客户要算他的落地成本和仓储，需要知道：外箱尺寸、每箱几台、毛重净重、一个 40HQ 能装多少台。<strong>报价单上直接给出这些，客户能自己算运费</strong>，你省掉三轮邮件，同时显得非常专业。</p>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 交货期不要写日历日期</div>
+    <p style="color:var(--ink)">写 "Delivery by Nov 30" 是给自己挖坑——客户订金晚打两周，交期照样算你违约。永远写 <strong>"XX days after receipt of deposit and confirmation of Gold Sample"</strong>，把起算点绑在客户的动作上。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>拿出你现在用的报价单模板，对照这 9 行查缺。<strong>最常缺的三项：有效期、不含项说明、装箱资料。</strong></p>
+  </div>
+</div>
+
+<!-- ========== DAY 6 · 今日 ========== -->
+<div class="lesson" id="lesson-6">
+  <div class="today-tag" style="margin-bottom:14px">DAY 6 · 2026-08-11 · 样品阶段 · Engineering / PP / Gold Sample</div>
+  <h2>三种样品，三个完全不同的目的</h2>
+  <p>Day 5 把报价单发出去了，客户认可价格，接下来一定是这句话："Can you send us a sample first?" 这里是新手最容易出事的地方——<strong>"样品"是三个不同的东西，用错一个，返工费按整批算。</strong></p>
+
+  <table class="tbl">
+    <thead><tr><th>样品</th><th>什么时候做</th><th>目的</th><th>怎么产出的</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Engineering Sample</strong><br>工程样 / EVT 样</td><td>方案确认后、开模前</td><td>验证"技术上做不做得出来"</td><td>3D 打印外壳 + 手工焊接 PCB，外观通常很粗糙</td></tr>
+      <tr><td><strong>PP Sample</strong><br>Pre-Production 试产样</td><td>开完模、量产前</td><td>验证"这条产线做出来是什么样"</td><td><span style="color:var(--accent-warm)">用正式模具、正式产线、正式工艺</span>小批量试产</td></tr>
+      <tr><td><strong>Gold Sample</strong><br>金样 / 封样</td><td>PP 通过后、大货开工前</td><td>作为验货的<strong>唯一裁判标准</strong></td><td>从 PP 样里挑一台，双方签字封存，各留一台</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>把工程样当成品寄出去</div>
+    <p>客户催样品催得紧，业务把 3D 打印外壳的工程样直接快递过去。客户收到后拍照发回来："The surface is rough, there's a visible seam, and the panel flickers." —— <strong>项目信任度当场受损，后面每一步都要多解释一轮。</strong></p>
+    <div class="verdict">寄工程样必须随附一句话：<code>"This is an engineering sample built with 3D-printed housing to validate optical performance and thermal behavior only. Cosmetics and final assembly will be represented by the PP sample in [月份]."</code> 一句话的成本，换一次信任事故的避免。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>跳过 PP 样直接量产</div>
+    <p>客户赶黑五，说"工程样我们看过了，PP 就不做了，直接投产吧"。结果正式注塑模具出来的外壳，在装配时和 3D 打印件的公差不同，导致导光板压不紧——首批下线的一批货出现漏光，全部返工。<strong>返工的人工和工期，远超一次 PP 试产的成本。</strong></p>
+    <div class="verdict">客户要跳过 PP，你必须书面回一封："We can skip PP at your request, but tooling-related fit issues would then only surface during mass production. We'd need written confirmation." 客户坚持就留下这封邮件——这是你的护身符。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>Gold Sample 救下的争议</div>
+    <p>大货到美国后，客户投诉外壳颜色"比样品深"。工厂调出封存的金样，色号一致，并附上当初双方签字的封样照片和 ΔE 色差测试记录。<strong>争议 20 分钟内结束。</strong></p>
+    <p>如果没有金样，这场争议只有两个结局：工厂全赔，或者客户流失。</p>
+    <div class="verdict">金样要做三件事：① 双方签字贴封条 ② 拍照存档（含签字标签特写）③ 工厂、客户、QC 各持一台或留档。</div>
+  </div>
+
+  <h3>光疗产品的样品，还要额外确认这几项</h3>
+  <p>普通消费品看外观和手感就够了，红光设备是<strong>有量化性能指标</strong>的产品，样品确认必须落到数字上：</p>
+  <ul>
+    <li><strong>波长实测</strong>——标称 660nm，实测峰值是多少？灯珠批次之间会漂移，要看光谱图不是看颜色。</li>
+    <li><strong>辐照度实测</strong>——必须写清楚<strong>测量距离</strong>。同一台设备，贴脸测和 6 英寸测，数字差好几倍。客户说"100 mW/cm²"，一定要追问 @ what distance。</li>
+    <li><strong>表面温度</strong>——连续工作 20–30 分钟后的外壳温度，直接关系到安全和用户体验。</li>
+    <li><strong>闪烁 flicker</strong>——用手机慢动作拍摄能初步看出来，正式要看波形。这是欧美评测博主必测项。</li>
+    <li><strong>EMI 预扫</strong>——正式认证前先做摸底，别等到认证阶段才发现驱动电源辐射超标。</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 样品费和快递费的谈法</div>
+    <p style="color:var(--ink)">行业惯例：<strong>样品费收，快递费客户付到付账号；大货下单后样品费在货款里抵扣。</strong>这样既过滤掉白嫖的，又不吓跑真客户。写法：<code>"Sample fee USD XXX, refundable against your first production order. Freight collect on your DHL/FedEx account."</code></p>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 记住这条时间线</div>
+    <p style="color:var(--ink)">Engineering（验技术）→ 开模 → PP（验产线）→ Gold Sample（定标准）→ 大货 → 验货时拿金样比对。<strong>每一步的产出，都是下一步的输入。跳过任何一环，风险都会滚到最后一环爆掉。</strong></p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>问一下你们工程或 QC 同事两个问题：<strong>①「我们现在在跟的项目，金样封在哪里？」②「我们的辐照度是在几英寸测的？」</strong>这两个答案，会在你后面每一次客诉和每一次报价里用到。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 7 ========== -->
+<div class="lesson hide" id="lesson-7">
+  <div class="today-tag" style="margin-bottom:14px">DAY 7 · PI 合同、订金与付款方式 · Week 1 收尾</div>
+  <h2>PI 不是发票，是你和客户之间唯一的合同</h2>
+  <p>Day 6 客户确认了样品。现在他说"下单吧"。<strong>接下来你发出去的那张 PI，就是这笔生意的全部法律依据</strong>——出了纠纷，仲裁看的不是你们聊了多少条 WhatsApp，是这张纸。</p>
+  <p>PI 全称 Proforma Invoice，中文叫形式发票。名字里有"发票"，但它的作用是<strong>报价的正式化 + 合同</strong>。客户签字盖章回传的那一刻，合同成立。</p>
+
+  <h3>PI 必备的 12 个字段</h3>
+  <ol>
+    <li><strong>买卖双方完整公司名 + 注册地址</strong>（不是联系人名字，是营业执照上的名称——这决定了出事时告谁）</li>
+    <li>PI 编号 + 日期（编号要能对应到后面的合同、发票、提单）</li>
+    <li>品名、型号、详细规格（波长、功率、尺寸，写全，别写"红光面板"三个字）</li>
+    <li>数量、单价、总金额（币种写清楚 USD 还是 EUR）</li>
+    <li><strong>贸易术语 + 指定港口</strong>（Day 5 讲过，"FOB Shenzhen" 不能只写 FOB）</li>
+    <li><strong>交货期</strong>：写 "XX days after receipt of deposit and Gold Sample approval"，绝不写日历日期</li>
+    <li>付款方式（下面详讲）</li>
+    <li><strong>银行收款信息</strong>（受益人名称必须和卖方公司名一致，否则客户银行会拒付）</li>
+    <li>包装方式 + 装箱资料（外箱尺寸、每箱数量、毛净重）</li>
+    <li>模具费 / 认证费 / 打样费——<strong>单独列行</strong>，并注明是否可抵扣</li>
+    <li>质保条款（保修期多久、涵盖什么、不涵盖什么）</li>
+    <li>PI 有效期 + 双方签字盖章栏</li>
+  </ol>
+
+  <h3>三种付款方式 · 风险从低到高</h3>
+  <table class="tbl">
+    <thead><tr><th>方式</th><th>怎么运作</th><th>工厂的风险</th><th>什么时候接受</th></tr></thead>
+    <tbody>
+      <tr><td><strong>T/T</strong><br>电汇</td><td>30% 订金下单，70% 见提单副本付清；也有 30/40/30（订金/验货后/出货前）</td><td><span style="color:var(--success)">低</span>——尾款不到不放正本提单</td><td>默认方式，新客户一律用这个</td></tr>
+      <tr><td><strong>L/C</strong><br>信用证</td><td>客户开证，银行担保付款，但<strong>银行只看单据不看货</strong></td><td><span style="color:var(--accent-warm)">中</span>——单据有"不符点"银行就能拒付</td><td>大金额、客户所在国外汇管制、双方都不完全信任</td></tr>
+      <tr><td><strong>OA</strong><br>赊销账期</td><td>先发货，30/60/90 天后付款</td><td><span style="color:var(--accent-deep)">高</span>——货已经在对方手里了</td><td>只给合作多年的老客户，且最好投中信保</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>最贵的一课：银行信息被改</div>
+    <p>这是外贸行业最高发的诈骗手法，叫 BEC（Business Email Compromise）。骗子入侵了买卖任一方的邮箱，潜伏几周看完往来邮件，在客户准备付尾款时，用极其相似的域名（比如把 <code>kaiyan</code> 改成 <code>kaiyanl</code>）发一封："We've changed our bank, please remit to the account below."</p>
+    <p>客户照付。钱一到账立刻被转走，<strong>货款追不回来，货还在你手上没发，客户认为他付过了。</strong></p>
+    <div class="verdict">两条硬规矩：① PI 上永久写一行 <code>"We never change our bank details by email. Any such notice must be verified by phone with your usual contact."</code> ② 客户如果说改了收款账号，一律<strong>打电话或视频确认</strong>，绝不只信邮件。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>L/C 的不符点</div>
+    <p>信用证付款，工厂按时发货，单据交到银行。银行审单后拒付，理由：提单上的品名写的是 <code>LED Light Therapy Panel</code>，而信用证上写的是 <code>LED Light Therapy Device</code>。<strong>一个单词不一致，就是一个不符点。</strong></p>
+    <p>这时候付款权就回到了客户手里——他可以选择接受不符点付款，也可以借机压价。货已经在海上了，你很被动。</p>
+    <div class="verdict">收到信用证的第一件事不是庆祝，是<strong>逐字审证</strong>：品名、数量、港口、最晚装运期、交单期、单据种类和份数。有任何一条你做不到或有歧义，立刻要求客户改证（amendment），改证费一般由要求方承担。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>客户要 60 天 OA，怎么谈</div>
+    <p>合作两年的客户说："现金流紧张，这单能不能 60 天账期？"直接拒绝会伤关系，直接答应你可能被拖死。</p>
+    <p>可谈的中间地带：① 部分账期——30% 订金照付，剩余 70% 给 60 天；② 提高单价覆盖资金成本；③ 要求投保<strong>出口信用保险</strong>（中信保），保费通常是货值的很小一部分，客户破产或恶意拖欠时能赔付大部分；④ 缩短到 30 天先试一单。</p>
+    <div class="verdict">话术：<code>"We can support you on terms — let's start with 30 days on this order and review after. I'll need to run it through our credit insurance, which usually takes about a week."</code> 既给了台阶，又把信保这个动作正当化了。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 唯一一条不能破的铁律</div>
+    <p style="color:var(--ink)"><strong>订金不到账，不排产、不备料、不开模。</strong>不管客户多急、销售多想冲业绩、他的 PO 看起来多正式。备料的钱是工厂的真金白银，客户变卦时这批料就砸手里了——尤其定制外壳和特定波长灯珠，转卖不掉。</p>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ Week 1 串起来</div>
+    <p style="color:var(--ink)">询盘分类（D1）→ 信息萃取（D2）→ 首封回复（D3）→ 报价前问清六件事（D4）→ 报价单与贸易术语（D5）→ 三种样品（D6）→ PI 与付款（D7）。<strong>到这里，一个客户从陌生人变成了订单。</strong>Week 2 开始，订单变成货。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>翻出你们最近一份 PI，对照 12 个字段查。<strong>特别看两处：交货期是不是写成了日历日期？有没有那句"我们绝不通过邮件更改银行信息"？</strong>这两处是最常缺、代价最大的。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 8 ========== -->
+<div class="lesson hide" id="lesson-8">
+  <div class="today-tag" style="margin-bottom:14px">DAY 8 · 生产排期与 BOM 备料 · Week 2 开始</div>
+  <h2>交期不是从组装算的，是从最长交期的那颗料倒推的</h2>
+  <p>Day 7 订金到账了。现在订单进厂，你要开始回答客户每周都会问的那个问题："What's the status?"</p>
+  <p>要答得上来，先得知道订单进厂之后到底发生了什么。第一步不是开工，是 <strong>BOM 展开</strong>。</p>
+
+  <h3>BOM 是什么</h3>
+  <p>BOM = Bill of Materials，物料清单。它把"一台红光面板"拆成几十上百行：LED 灯珠、PCB 板、驱动电源、铝基板、外壳前后件、导光板/扩散板、玻璃或亚克力面板、线材、支架、螺丝、遥控器、说明书、彩盒、内衬、外箱……<strong>每一行都有型号、规格、用量、供应商、单价、交期。</strong></p>
+  <p>跟单不需要会做 BOM，但必须会看两列：<strong>交期</strong>和<strong>起订量</strong>。</p>
+
+  <h3>长交期物料（Long-lead Items）</h3>
+  <table class="tbl">
+    <thead><tr><th>物料</th><th>为什么慢</th><th>跟单要注意</th></tr></thead>
+    <tbody>
+      <tr><td><strong>LED 灯珠</strong></td><td>特定波长的特定 bin（分光分色档位）不一定有现货，可能要排原厂产线</td><td>850nm、810nm 这类近红外波段，比常规 660nm 更容易缺</td></tr>
+      <tr><td><strong>驱动电源 / IC</strong></td><td>芯片供应受行业周期影响，紧张时交期能翻几倍</td><td>问工程"这颗有没有替代料"，有备选方案就有安全垫</td></tr>
+      <tr><td><strong>定制外壳（注塑）</strong></td><td>开模本身要数周，模具调试（T1/T2/T3 试模）还要来回</td><td>模具是 Day 6 那条时间线的起点，卡住了全线卡住</td></tr>
+      <tr><td><strong>定制彩盒 / 印刷品</strong></td><td>要等客户确认设计稿、打样、改稿</td><td><span style="color:var(--accent-warm)">最容易被忽略</span>——机器都做好了，等一个包装盒</td></tr>
+      <tr><td><strong>电池（如有）</strong></td><td>要做 UN38.3 才能空运/海运，测试本身要时间</td><td>见 Day 11 认证文件包</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>交期倒推：为什么 45 天变成 70 天</div>
+    <p>业务按惯例报了 45 天交期。BOM 展开后发现：客户要的 850nm 灯珠是特定 bin，供应商说要 8 周（约 56 天）才能到货，到货后才能贴片、组装、老化、包装，再加上 QC 和验货，实际要 70 天。</p>
+    <p><strong>45 天是"组装 + 包装"的时间，不是交货期。</strong>交货期 = 最长交期物料到货时间 + 生产周期 + QC/验货 + 装柜。</p>
+    <div class="verdict">所以 Day 5 说交货期要写"订金后 XX 天"、Day 4 说报价前要问清时间。报交期之前，<strong>先让工程或采购确认长交期物料的实际情况</strong>，不要凭上一单的经验拍。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>灯珠的起订量比你的订单还大</div>
+    <p>客户首单 500 台，每台 200 颗灯珠，共 10 万颗。但这个特定波长 bin 的供应商起订量是 20 万颗。</p>
+    <p>三个选择：① 买 20 万颗，多的库存工厂自己压着赌客户返单；② 换成有现货的常规 bin，但波长峰值会偏移几纳米，<strong>必须书面告知客户并重新确认样品</strong>；③ 让客户把首单加到 1,000 台。</p>
+    <div class="verdict">跟单的价值在这里：把这个选择<strong>翻译成客户能决策的语言</strong>发过去，而不是自己纠结两周然后告诉客户要延期。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>客户中途改颜色</div>
+    <p>投产前一周，客户说外壳想从哑黑改成深灰。听起来只是换个色粉，但实际连锁反应是：注塑要重新调色打样→客户确认色板→重新备色粉（有起订量）→已经注塑好的黑色件变呆料→彩盒上的产品图也要改。</p>
+    <div class="verdict">正确回复不是"不行"，也不是"好的"，而是<strong>报出代价</strong>：<code>"We can do dark grey. It adds roughly X weeks for color matching and approval, and the black housings already molded would need to be scrapped — about USD X. Confirm and we'll proceed."</code> 让客户拿着完整信息做决定。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 插单的代价是隐形的</div>
+    <p style="color:var(--ink)">销售拿了个急单要插队，产线挪出来给他。你手上这单被往后推——<strong>但客户不知道，因为没人通知他。</strong>等你发现要延期时，已经来不及提前沟通了。养成每周主动跟生产确认排期的习惯，延期要<strong>提前说</strong>，晚说一天，客户的信任就少一分。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找采购或 PMC 同事问一句：<strong>「我们现在做的产品，最长交期的物料是哪个，通常要多久？」</strong>记下来。这个数字会出现在你以后每一次报交期的对话里。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 9 ========== -->
+<div class="lesson hide" id="lesson-9">
+  <div class="today-tag" style="margin-bottom:14px">DAY 9 · 生产跟进的三个关键节点</div>
+  <h2>不要每天问"做得怎么样了"，要在三个节点问对问题</h2>
+  <p>Day 8 物料备齐、产线排好了。生产期间跟单最容易做错的事，是<strong>用频率代替方法</strong>——每天在群里问一句"进度怎么样"，得到一句"在做了"，然后出货前才发现问题。</p>
+  <p>真正的跟进只有三个节点，每个节点看的东西完全不同。</p>
+
+  <h3>三个节点</h3>
+  <table class="tbl">
+    <thead><tr><th>节点</th><th>时机</th><th>看什么</th><th>发现问题的代价</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FAI</strong><br>首件检验</td><td>产线做出<strong>第一台完整成品</strong>时，大批量开工前</td><td>和金样一致吗？丝印、色号、结构、功能、参数</td><td><span style="color:var(--success)">最低</span>——只废一台</td></tr>
+      <tr><td><strong>DUPRO</strong><br>中期巡检</td><td>产出约 20–30% 时</td><td>一致性、工艺稳定性、已发现问题是否真的改了</td><td><span style="color:var(--accent-warm)">中</span>——返工三成</td></tr>
+      <tr><td><strong>FRI</strong><br>尾期验货</td><td>产出 ≥80% 且<strong>包装完成</strong>时</td><td>按 AQL 抽样全项检、装箱资料、唛头</td><td><span style="color:var(--accent-deep)">最高</span>——全批返工，船期泡汤</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">注意 FRI 的两个条件：<strong>≥80% 完工</strong>和<strong>包装完成</strong>。第三方验货机构（SGS / BV / TUV / Intertek）到厂后如果达不到这两条，会直接判"验货未完成"并收取重验费——而且客户会收到报告，非常难看。</p>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>FAI 抓住的丝印错误</div>
+    <p>首件出来，跟单拿去和金样对比，发现背面铭牌上的型号丝印是 <code>KY-P300</code>，而 PI 和客户包装上写的是 <code>KY-P300B</code>（B 代表这次的定制版本）。</p>
+    <p>如果没做 FAI，这个错误会跟着 500 台一起走完全程，出货前才被发现——<strong>500 台全部要拆包装、磨掉丝印、重印、重包装。</strong></p>
+    <div class="verdict">FAI 是投入产出比最高的一个动作：花 30 分钟，避免掉整批返工。跟单必须坚持"没做 FAI 不批量投产"，哪怕生产催得急。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>中期巡检看的是"改了没有"</div>
+    <p>FAI 时发现导光板装配有轻微歪斜，产线说"知道了，会注意"。中期巡检抽了 20 台，发现前 100 台里改了，后来换了个班组又开始歪。</p>
+    <div class="verdict">中期巡检的核心问题不是"有没有问题"，而是<strong>「FAI 提出的问题，有没有变成产线的标准动作？」</strong>——口头答应和写进作业指导书（SOP）是两回事。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>客户要派第三方验货，你要准备什么</div>
+    <p>客户说要请 SGS 来验货，日期定在下周三。跟单要提前确认的清单：</p>
+    <ul>
+      <li>验货当天产量能否达到 80%、包装是否完成</li>
+      <li>金样在不在厂里（验货员要拿它对比）</li>
+      <li>客户给验货机构的<strong>验货标准（Inspection Criteria）</strong>你有没有一份——最怕验货员拿着一份你没见过的标准来</li>
+      <li>需要现场做的测试项：辐照度、温升、Hipot 高压绝缘、跌落、老化记录，仪器和记录表准备好</li>
+      <li>装箱资料、唛头（Shipping Mark）是否和客户确认的一致</li>
+      <li>安排一间安静有插座的房间，和一个能配合搬箱子的人</li>
+    </ul>
+    <div class="verdict">验货员到厂后现场提出的问题，处理成本远高于提前一周自查。<strong>把验货标准提前要过来，自己先验一遍</strong>，这是跟单最该做的准备。</div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 每周给客户的进度邮件怎么写</div>
+    <p style="color:var(--ink)">别写"生产顺利，一切正常"。写三行：<strong>① 现在到哪一步（已完成 X%，本周完成了什么）② 下一个节点是什么、什么时候 ③ 有没有风险</strong>。附一两张现场照片。客户不会再追问，你也不用每天被催。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>问 QC 同事：<strong>「我们的 FAI 是谁做、有没有记录表？」</strong>如果答案是"没有固定流程"，这就是你可以推动改善的第一件事——也是你在团队里建立专业形象的机会。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 10 ========== -->
+<div class="lesson hide" id="lesson-10">
+  <div class="today-tag" style="margin-bottom:14px">DAY 10 · 品质管控与抽样标准</div>
+  <h2>AQL 不是"合格率"，是一套双方事先同意的赌博规则</h2>
+  <p>Day 9 讲了什么时候验，今天讲<strong>验多少台、怎么判合格</strong>。这是跟单和客户最容易吵架的地方，因为很多人以为 AQL 是"允许 2.5% 的不良"——不是。</p>
+
+  <h3>AQL 到底是什么</h3>
+  <p>AQL = Acceptable Quality Limit，出自 ANSI/ASQ Z1.4（等同 ISO 2859-1）。它是一套<strong>抽样统计方案</strong>：从整批里抽多少台、发现几个不良就整批拒收。</p>
+  <p>关键认知：<strong>抽样量取决于批量大小，不是固定百分比。</strong>1,000 台的批量和 5,000 台的批量，抽样数并不成比例——批量越大，抽样比例反而越低（统计学决定的）。</p>
+
+  <h3>三种缺陷等级</h3>
+  <table class="tbl">
+    <thead><tr><th>等级</th><th>定义</th><th>红光设备的例子</th><th>常见 AQL 值</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Critical</strong><br>致命</td><td>会伤到人，或直接违法</td><td>漏电、外壳带电、锂电池鼓包、宣称疗效但无证</td><td><span style="color:var(--accent-deep)">0</span>——发现一个就整批拒</td></tr>
+      <tr><td><strong>Major</strong><br>主要</td><td>影响功能或客户会退货</td><td>不亮、某排灯珠不工作、辐照度低于标称、App 连不上、明显色差</td><td>2.5</td></tr>
+      <tr><td><strong>Minor</strong><br>次要</td><td>不影响使用，但不完美</td><td>外壳轻微划痕、丝印略偏、彩盒压痕</td><td>4.0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>光疗产品必须额外检的项目</h3>
+  <p>普通消费品验外观和基本功能就够了，红光设备是<strong>有量化性能承诺</strong>的产品——客户在 Amazon 页面上写了"105 mW/cm²"，你就得保证每一台都做得到。</p>
+  <ul>
+    <li><strong>辐照度一致性</strong>——不是抽一台达标就行，要看批次内的分布。同一批里有的 105、有的 78，客户的评测博主一测就穿帮。</li>
+    <li><strong>波长峰值</strong>——用光谱仪测实际峰值，确认和金样、和标称一致（灯珠批次会漂移）。</li>
+    <li><strong>色差 ΔE</strong>——外壳颜色和金样的差异，用色差仪出数字，避免"我觉得深了"这种无法仲裁的争论。</li>
+    <li><strong>温升</strong>——连续工作 20–30 分钟后的外壳表面温度和灯板温度。</li>
+    <li><strong>Hipot 高压绝缘测试</strong>——安规必检，通常要求 100% 全检不是抽检。</li>
+    <li><strong>老化 / Burn-in</strong>——成品通电跑一段时间，把早期失效（婴儿死亡率）筛掉。</li>
+    <li><strong>EMC 预扫</strong>——正式认证前摸底，驱动电源是最常见的辐射超标源。</li>
+    <li><strong>Flicker 闪烁</strong>——欧美评测博主必测项，慢动作拍摄能初步看出来。</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>Major 还是 Minor：一场典型争论</div>
+    <p>验货员发现 5 台的前面板有细微划痕，判为 Major，整批面临拒收。工厂认为是 Minor（不影响使用）。双方僵住，船期在逼近。</p>
+    <p>问题的根源不是划痕，是<strong>之前没有约定"多长、多深、什么位置的划痕算 Major"</strong>。</p>
+    <div class="verdict">解法是提前做一份<strong>「限度样品」（Limit Sample）</strong>：把可接受的最差状态做成实物或高清照片，双方签字确认。以后所有争议都拿它比。这份东西和金样一样重要，但常被跳过。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>辐照度标称值的陷阱</div>
+    <p>客户 Amazon 页面写 <code>100 mW/cm²</code>，没写测量距离。竞品评测博主用自己的功率计在 6 英寸处测，得到远低于此的数字，发了一条视频，客户的 Listing 被投诉虚假宣传。</p>
+    <p>追溯下来：工厂当初给的参数是<strong>贴近表面测</strong>的，客户以为是 6 英寸。<span style="color:var(--accent-warm)">双方谁都没说谎，但没人问"@ what distance"。</span></p>
+    <div class="verdict">Day 6 强调过：辐照度<strong>必须</strong>连测量距离一起写。所有文件里统一成一句：<code>"XX mW/cm² measured at 6 inches (15 cm), per [测试方法]"</code>。这一行字能挡掉一整类客诉。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>验货不合格之后怎么办</div>
+    <p>FRI 判定 Fail。这时候有三条路，跟单要把三条路和代价都摆给客户：</p>
+    <p><strong>① 100% 全检返工后重验</strong>——最常见，工厂承担返工成本和重验费，交期延后。<br><strong>② 特采（Deviation / Concession）</strong>——客户同意接收，但要求折价。适用于 Minor 缺陷。<strong>必须书面</strong>，写清楚接收的是什么缺陷、折价多少、不构成后续先例。<br><strong>③ 拒收</strong>——最糟，货压在厂里，钱货两空。</p>
+    <div class="verdict">跟单在这一步的角色是<strong>信息透明</strong>，不是替工厂遮掩。遮掩一次，换来的是客户下次要求 100% 全检 + 第三方常驻，成本高得多。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ AQL 标准要写进 PI</div>
+    <p style="color:var(--ink)">在 PI 或质量协议里写明：<code>"Inspection per ANSI/ASQ Z1.4, General Inspection Level II, AQL: Critical 0 / Major 2.5 / Minor 4.0"</code>。<strong>没写的话，验货当天客户拿什么标准来，你就得接受什么标准。</strong></p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>问 QC：<strong>「我们和客户约定的 AQL 是多少？有没有限度样品？」</strong>如果这两个问题在你们公司答不上来，那基本可以预判——迟早会有一场关于"这算不算不良"的争吵。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 11 ========== -->
+<div class="lesson hide" id="lesson-11">
+  <div class="today-tag" style="margin-bottom:14px">DAY 11 · 出货前认证文件包</div>
+  <h2>货能出去，和货能上架，是两套不同的文件</h2>
+  <p>Day 10 验货通过了。现在要出货，客户会问你要一堆文件。<strong>新手最容易搞混的是：清关需要的文件，和客户上架销售需要的文件，不是同一批。</strong>缺前者货卡在港口，缺后者货到了卖不了。</p>
+
+  <h3>两类文件</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>清关必需（Shipping Documents）</th><th>上架/合规必需（Compliance Documents）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>作用</strong></td><td>让货物合法通过海关</td><td>证明产品在目标市场合法销售</td></tr>
+      <tr><td><strong>缺了会</strong></td><td>货扣在港口，产生滞港费和仓储费</td><td>货能进来但不能卖，或被平台下架、被监管查处</td></tr>
+      <tr><td><strong>包含</strong></td><td>商业发票 CI、装箱单 PL、提单 B/L、原产地证 CO、（带电池）UN38.3 + MSDS + 运输鉴定书</td><td>DoC 符合性声明、各项测试报告、认证证书、标签与说明书、（医疗器械）注册/许可文件</td></tr>
+    </tbody>
+  </table>
+
+  <h3>红光设备常见的合规文件清单</h3>
+  <p><strong>美国方向</strong></p>
+  <ul>
+    <li><code>FCC</code> 电磁兼容测试报告与声明（几乎所有电子产品都要）</li>
+    <li>如果作为<strong>医疗器械</strong>销售：510(k) 许可号、企业注册与器械列名（<code>Establishment Registration &amp; Device Listing</code>）、UDI 标识</li>
+    <li>如果作为<strong>一般健康产品</strong>（General Wellness）销售：不走 510(k)，但<span style="color:var(--accent-warm)">宣传语里绝对不能出现治疗、诊断某疾病的说法</span>——一旦宣称疗效，产品性质就变了</li>
+    <li>加州销售还要看 <code>Prop 65</code> 警示标要求</li>
+  </ul>
+  <p style="margin-top:12px"><strong>欧盟方向</strong>（详见「知识全览 → EU 家电 vs 医疗器械」一章）</p>
+  <ul>
+    <li>DoC（Declaration of Conformity 符合性声明）——<strong>工厂或品牌方自己签发的文件</strong>，不是第三方发的证书</li>
+    <li>支撑 DoC 的测试报告：LVD 低电压、EMC 电磁兼容、RoHS 有害物质、（带无线的）RED 无线电设备</li>
+    <li>光生物安全 <code>IEC 62471</code> ——LED 产品的蓝光/红外危害分级评估</li>
+    <li>技术文件（Technical Documentation）留存备查</li>
+    <li><strong>GPSR 欧盟责任人</strong>——2024 年通用产品安全法规生效后，欧盟境内必须有一个"负责人"实体，名称地址要印在产品或包装上。<span style="color:var(--accent-warm)">这条是近年新增的，最容易漏</span></li>
+    <li>如果走医疗器械路径：MDR 分类、公告机构（Notified Body）证书、EUDAMED 登记、欧盟授权代表（EC REP）</li>
+  </ul>
+  <p style="margin-top:12px"><strong>带锂电池的产品（额外）</strong></p>
+  <ul>
+    <li><code>UN 38.3</code> 运输安全测试报告 + MSDS/SDS 安全数据表 + 航空/海运运输鉴定书</li>
+    <li>电池本体的 <code>IEC 62133</code>（或对应市场的电池安全标准）</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>漏了 GPSR 责任人，货到荷兰被扣</div>
+    <p>一批面板到鹿特丹，清关文件齐全，但海关抽查发现<strong>包装上没有欧盟责任人的名称和地址</strong>。货被扣，客户需要紧急指定一家欧盟境内的合规代理，重新打标签，产生滞港费和重新贴标的人工费，上架时间推迟。</p>
+    <div class="verdict">这不是清关文件的问题，是产品标签的问题——但结果一样是货动不了。跟单在<strong>包装稿确认阶段</strong>就要问客户："Who is your EU Responsible Person? We need the name and address for the label."</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>"你们不是有 CE 吗"</div>
+    <p>客户问："你们产品有 CE 认证吧？"业务答"有的"。后来客户要 DoC，发现工厂拿出来的是一份某发证机构出的"CE 证书"，覆盖的是 LVD 和 EMC，但<strong>产品带蓝牙，缺 RED 指令的测试；而且 DoC 上的型号是老型号。</strong></p>
+    <p>更关键的认知差：<strong>CE 在多数消费品路径下是"自我声明"，不存在一张万能的"CE 证书"。</strong>真正有法律效力的是 DoC，以及背后那叠测试报告。</p>
+    <div class="verdict">下次客户问"有没有 CE"，正确回法是反问：<code>"Which directives do you need us to cover — LVD, EMC, RED? And is this going to market as a consumer wellness device or a medical device?"</code> 这一句话就把你和其他供应商区分开了。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>文件包要提前多久准备</div>
+    <p>客户通常在出货前一周才想起来要文件，而有些文件不是几天能出的：新型号的测试报告要送样到实验室、原产地证要走签证流程、UN38.3 报告如果电池换了供应商就得重做。</p>
+    <div class="verdict">好习惯：<strong>订单一确认，就把这单需要的文件清单列出来发给客户确认</strong>，标注哪些工厂提供、哪些客户自己提供、每项预计什么时候齐。这份清单会让客户觉得你极其专业，而它只花你 20 分钟。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 一句话决定认证路径</div>
+    <p style="color:var(--ink)">同样一台红光面板，说它"促进放松、缓解肌肉疲劳"是一般健康产品；说它"治疗关节炎、加速伤口愈合"就是医疗器械。<strong>Intended Use（预期用途）——也就是你们怎么宣传它——决定了它走哪条监管路径，而不是硬件本身。</strong>客户改一句文案，可能让整套合规文件作废。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找法规或品质同事要一份<strong>你们现有认证文件的清单</strong>：有哪些型号、覆盖哪些市场、哪些指令、有效期到什么时候。存在手边。以后客户一问认证，你不用每次都去问人。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 12 ========== -->
+<div class="lesson hide" id="lesson-12">
+  <div class="today-tag" style="margin-bottom:14px">DAY 12 · 尾款、货代、提单、清关</div>
+  <h2>提单是货权凭证——这是你收尾款的全部底气</h2>
+  <p>Day 11 文件齐了，货要上船。这一步的核心只有一句话：<strong>在尾款到账之前，不要让客户拿到能提货的东西。</strong></p>
+
+  <h3>提单（B/L）的三种形态</h3>
+  <table class="tbl">
+    <thead><tr><th>形态</th><th>怎么提货</th><th>对工厂的保护</th></tr></thead>
+    <tbody>
+      <tr><td><strong>正本提单</strong><br>Original B/L</td><td>必须拿<strong>纸质正本</strong>去船公司换提货单</td><td><span style="color:var(--success)">最强</span>——正本在你手里，客户提不了货</td></tr>
+      <tr><td><strong>电放</strong><br>Telex Release</td><td>你通知船公司放货，客户凭身份即可提</td><td><span style="color:var(--accent-warm)">中</span>——电放指令发出去就收不回了</td></tr>
+      <tr><td><strong>海运单</strong><br>Seaway Bill</td><td>不可转让，收货人直接提货</td><td><span style="color:var(--accent-deep)">弱</span>——本质上货已经是客户的了</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">所以 Day 7 那句"<strong>70% 见提单副本付款</strong>"的完整逻辑是：货装船后，你把提单的<strong>扫描件（副本）</strong>发给客户 → 客户确认货真的走了 → 付尾款 → <strong>你才寄正本或发电放</strong>。副本提不了货，只是证明。</p>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>货代是谁的人，很关键</div>
+    <p>Day 5 讲过 FOB 由客户指定货代。指定货代（Nominated Forwarder）听客户的，不听你的。曾经发生过：工厂把货交给客户指定的货代，尾款还没到账，<strong>货代在目的港按客户指示放了货。</strong></p>
+    <div class="verdict">应对：① 交货给指定货代时，拿到的是<strong>货代提单（HBL）</strong>，同样要坚持"尾款到账才电放"；② 大额订单或新客户，尽量争取用自己熟悉的货代（CIF 报价就有这个好处）；③ 客户指定的货代如果拒绝给你出正本提单，这是一个明确的危险信号。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>HS Code 归类不同，客户的税差很多</div>
+    <p>红光设备的税则归类不是唯一的——按"医疗/理疗器具"归类和按"其他电热器具/照明器具"归类，在不同国家的进口关税率可能差好几个点。一批几十万美金的货，这个差额是实打实的钱。</p>
+    <p><strong>但归类不能乱报。</strong>报低了被查到是瞒骗，客户要补税加罚款，还可能被列入重点查验名单。</p>
+    <div class="verdict">正确做法：把产品的真实描述、功能、材质给客户，<strong>让客户和他的清关行去确定 HS Code</strong>（他最了解本国的归类实践，也由他承担责任）。你只负责确保商业发票上的品名描述真实一致。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>单据不一致导致清关卡住</div>
+    <p>商业发票上写 <code>LED Therapy Panel, 500 pcs</code>，装箱单上写 <code>Light Therapy Device, 500 sets</code>，提单上又是另一个写法。目的国海关比对三份单据，品名和单位对不上，要求解释，清关延误数日，产生滞港费。</p>
+    <div class="verdict">铁律：<strong>商业发票、装箱单、提单、原产地证上的品名、数量、单位、唛头必须逐字一致。</strong>做好一份，其余复制粘贴，不要各写各的。这是最低级也最高发的错误。</div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 电放指令发出去就收不回</div>
+    <p style="color:var(--ink)">客户说"钱已经打了，银行在处理，你先电放吧，不然产生滞港费"——这是最经典的话术。<strong>只认到账，不认水单截图</strong>（水单可以 P，也可以打款后撤回）。滞港费是客户的成本，不是你的风险理由。</p>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 出货后要发给客户的一个包</div>
+    <p style="color:var(--ink)">一封邮件打包发全：提单副本、商业发票、装箱单、原产地证、所有测试报告与合规文件、装柜照片、船期与预计到港时间（ETD / ETA）。<strong>一次发全，比客户追着你要三轮强得多</strong>——而且这封邮件以后是你自己的存档。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找一份你们最近出货的商业发票和装箱单，对比上面的品名和数量单位<strong>是不是一个字都不差</strong>。不一致的话，现在就统一模板。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 13 ========== -->
+<div class="lesson hide" id="lesson-13">
+  <div class="today-tag" style="margin-bottom:14px">DAY 13 · 售后与客诉处理</div>
+  <h2>客诉进来的第一步：不道歉，不辩解，先要证据</h2>
+  <p>Day 12 货发出去了。几周后，客户发来一封邮件："We're getting complaints, some units are failing."</p>
+  <p>这一刻你的第一反应决定后面三个月。<strong>先道歉（"So sorry! We'll replace them!"）会让你在还不知道发生什么时就承担了责任；先辩解（"Our QC passed, it must be shipping damage"）会让客户觉得你在推卸。</strong></p>
+  <p>正确的第一步是<strong>要证据</strong>——语气关切，动作专业。</p>
+
+  <h3>第一封回复该问的</h3>
+  <ol>
+    <li><strong>序列号 / 批次号</strong>（能追溯到是哪批料、哪条线、哪天做的）</li>
+    <li><strong>数量</strong>（多少台里出了多少台？1/500 和 50/500 是完全不同的性质）</li>
+    <li><strong>照片和视频</strong>（尤其是故障现象的视频，比一百句描述有用）</li>
+    <li><strong>故障现象的具体描述</strong>（一开始就不亮？用了多久出的问题？在什么条件下？）</li>
+    <li><strong>终端用户还是仓库发现的</strong>（已经到消费者手里，性质更严重）</li>
+  </ol>
+  <p style="margin-top:12px">话术模板：<code>"Thanks for flagging this — I want to get to the root cause quickly. Could you send me the serial numbers of the affected units, how many out of the batch, and a short video of the failure? I'll have our engineering team look at it and come back to you by [具体日期]."</code></p>
+
+  <h3>客诉分级</h3>
+  <table class="tbl">
+    <thead><tr><th>级别</th><th>特征</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>个案</strong></td><td>极少数、无规律</td><td>换货或补件，记录归档，观察是否变多</td></tr>
+      <tr><td><strong>批量性</strong></td><td>同批次集中出现、同一故障模式</td><td>启动根因分析（8D），排查是物料、工艺还是设计；<strong>主动排查同批次其他货</strong></td></tr>
+      <tr><td><strong>安全事故</strong></td><td>起火、烫伤、触电、电池鼓包</td><td><span style="color:var(--accent-deep)">立刻升级到管理层和法规</span>——可能涉及召回、监管报告义务，跟单不要自行处理</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">第三级要特别说明：如果产品是作为<strong>医疗器械</strong>销售的，各国监管都有强制的不良事件报告义务和时限。这不是商业问题，是法律问题。<strong>遇到就往上报，不要想着"先内部处理一下"。</strong></p>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>Amazon 差评的连锁反应</div>
+    <p>客户主要在 Amazon 卖。一批货里少量出现某个故障，几个买家留了 1 星评价并提到同一个现象。<strong>后果不止是这几台的退款：</strong>Listing 评分下滑 → 转化率下降 → 广告成本上升 → 排名掉 → 客户这个 SKU 的整体销售受影响。</p>
+    <p>所以客户的反应会比"几台坏了"这个事实激烈得多——<strong>他损失的不是几台货的钱，是这个 Listing 的生命线。</strong></p>
+    <div class="verdict">理解这层，你的回应方式就该变：不要只谈换货数量，要谈<strong>多快能给他一个可以对外沟通的说法</strong>。他需要能回复买家、能决定是否暂停广告。速度在这里比赔偿金额更值钱。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>8D 报告：把客诉变成信任</div>
+    <p>批量性问题排查完，客户要一份正式说明。用 8D 格式（8 Disciplines）：<strong>D1 组队 → D2 描述问题 → D3 临时围堵措施 → D4 根本原因 → D5 永久对策 → D6 验证效果 → D7 预防再发 → D8 结案</strong>。</p>
+    <p>关键是 D3 和 D7：<strong>D3 回答"已经发出去的货怎么办"</strong>（比如：同批次剩余库存全部拦下复检），<strong>D7 回答"以后怎么保证不再犯"</strong>（比如：这一项加入 FAI 检查表和 SOP）。</p>
+    <div class="verdict">一份认真的 8D 常常能让客户更信任你——因为大多数供应商在这一步只会说"我们会加强管理"。<span style="color:var(--accent-warm)">处理得好的客诉，比没出过问题的合作更牢固。</span></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>责任不在你的时候怎么说</div>
+    <p>排查发现故障是客户仓库堆叠过高压坏了包装导致的，不是产品问题。这时候<strong>怎么说比说什么更重要</strong>。</p>
+    <p>不要说 "This is not our fault."（对方会防御）。改成陈述事实 + 给方案：<code>"We tested the returned units — the failure pattern matches external compression rather than a component issue. Here's the analysis. Two suggestions: we can add a stronger inner tray for future orders, and we'd recommend limiting stack height to X cartons. For the affected units, we can offer replacement parts at cost."</code></p>
+    <div class="verdict">给数据、给建议、给一个善意的姿态（成本价供件）。<strong>赢了争论输了客户，是最差的结果。</strong></div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ RMA 流程要事先说好</div>
+    <p style="color:var(--ink)">RMA = Return Merchandise Authorization。在 PI 的质保条款里写清楚：保修期多久、涵盖什么（人为损坏和拆机通常除外）、坏件是寄回还是就地报废、运费谁承担、是补件还是补钱。<strong>事先约定 10 分钟，事后扯皮省两周。</strong></p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>去 Amazon 搜一个红光产品，<strong>专门看 1 星和 2 星评价</strong>，记下重复出现的抱怨。这既是客诉预习，也是明天 Day 14 的素材——那些抱怨里藏着下一款产品。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 14 ========== -->
+<div class="lesson hide" id="lesson-14">
+  <div class="today-tag" style="margin-bottom:14px">DAY 14 · 复盘 &amp; 新品需求捕捉 · Phase 1 收官</div>
+  <h2>你是公司里离客户最近的人——这是跟单最被低估的价值</h2>
+  <p>两周走完了一条完整链路。先把它串成一句话：</p>
+  <div class="callout good">
+    <div class="callout-label">Phase 1 全流程</div>
+    <p style="color:var(--ink)">询盘进来 → <strong>判断值不值得投入（D1）</strong> → <strong>萃取五要素（D2）</strong> → <strong>24 小时首封回复（D3）</strong> → <strong>报价前问清六件事（D4）</strong> → <strong>发出结构完整的报价单（D5）</strong> → <strong>三种样品走完（D6）</strong> → <strong>PI 与订金（D7）</strong> → <strong>BOM 备料与排期（D8）</strong> → <strong>FAI / 中期 / FRI 三节点（D9）</strong> → <strong>AQL 验货（D10）</strong> → <strong>文件包（D11）</strong> → <strong>尾款与提单（D12）</strong> → <strong>售后（D13）</strong> → 回到起点。</p>
+  </div>
+
+  <h3>每单结束后问自己的 5 个问题</h3>
+  <ol>
+    <li><strong>哪一步花的时间最长？</strong>（是等客户确认？等物料？等工程回复？这是下次可以提前动手的地方）</li>
+    <li><strong>返工或延期发生在哪一环？</strong>往前追一步，看是哪个环节的信息没传到位</li>
+    <li><strong>客户问过我什么我答不上来？</strong>这是你的知识缺口清单</li>
+    <li><strong>报价和实际成本差多少？</strong>（Day 4 那六件事，哪一件当初没问清）</li>
+    <li><strong>这个客户明年还会回来吗？为什么？</strong></li>
+  </ol>
+
+  <h3>新品需求捕捉：为什么是跟单的活</h3>
+  <p>工程师看规格书，设计师看趋势报告，老板看财报。<strong>只有跟单每天读客户的原话。</strong>而新品的种子，几乎都藏在原话里——不是客户明确说"我要一款新产品"的时候，是他随口抱怨的时候。</p>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>抱怨 → 产品线索</div>
+    <table class="tbl">
+      <thead><tr><th>客户/用户的原话</th><th>背后的产品机会</th></tr></thead>
+      <tbody>
+        <tr><td>"My customers say it's a hassle to hold it in place for 10 minutes."</td><td>免手持的固定方案：绑带、支架、可穿戴形态</td></tr>
+        <tr><td>"Everyone asks if they can use it on their knee AND their back."</td><td>模块化/可弯折的通用形态，一台覆盖多部位</td></tr>
+        <tr><td>"Returns are mostly people saying they can't tell if it's working."</td><td>反馈机制：计时提示、使用记录、App 里的可视化进度</td></tr>
+        <tr><td>"The panel is great but it doesn't fit in my apartment."</td><td>可折叠/可挂门后的收纳形态，面向小户型市场</td></tr>
+      </tbody>
+    </table>
+    <div class="verdict">注意这四条都不是"客户提的产品需求"，是<strong>他在解释退货率、抱怨售后压力时顺口说的</strong>。这些话如果只停在你的邮箱里，公司就永远拿不到。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>建一个"客户原话库"</div>
+    <p>做法极简单：一个表格，四列——<strong>日期 / 客户 / 原话（英文原文，不要转述）/ 你的解读</strong>。每周花 10 分钟往里加两三条。</p>
+    <p>为什么要保留英文原文？因为转述会丢掉信息。"客户说想要更方便"和 <code>"it's a hassle to hold it in place for 10 minutes"</code> 的信息量差了一个数量级——<strong>后者直接指出了问题在"手持"和"10 分钟"。</strong></p>
+    <div class="verdict">半年后这张表会成为你在公司里最独特的资产。产品会上来问你，而不是你去追着产品提建议。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>怎么把线索递上去</div>
+    <p>不要在群里说"我觉得我们应该做个可穿戴的"。这种建议 90% 会沉底。</p>
+    <p>改成三行：<strong>① 三个不同客户的原话（贴英文原文和日期）② 这三条指向的同一个问题 ③ 一个可以验证的小问题</strong>——比如"下次展会上我们能不能拿这个问题问 10 个访客？"</p>
+    <div class="verdict">带证据的观察 + 一个低成本的验证动作，比一个完整方案更容易被采纳。<span style="color:var(--accent-warm)">你提供的是别人拿不到的信息，不是和别人竞争的判断。</span></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ Phase 1 结束，但流程不会自动变熟</div>
+    <p style="color:var(--ink)">这 14 天给的是<strong>地图</strong>，不是经验。真正内化是在你下一次实际跟单时，发现"啊这就是 Day 9 说的 FAI"的那一刻。<strong>建议把这 14 天当成手册反复查，而不是读完就过。</strong></p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 10 分钟</div>
+    <p>建那张"客户原话库"表格，<strong>现在就往里填三条</strong>——从你手上任何一个客户最近的邮件里找。这是 Phase 5（新品从 0 到 1）的起点，也是这两周里唯一一个会持续增值的动作。</p>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 接下来</div>
+    <p style="color:var(--ink)">Phase 1 讲的是<strong>流程</strong>——你现在知道每一步该做什么。Phase 2 开始讲<strong>产品本身</strong>：PBM 光生物调节原理、波长与穿透深度、辐照度与剂量的科学、灯珠封装、光学结构、电源设计……<br>想开始随时说一声，也可以先歇两天。</p>
+  </div>
+</div>
+
+<!-- ========== 未来预览 ========== -->
+<div class="lesson hide" id="lesson-preview">
+  <div class="today-tag" style="margin-bottom:14px">课程预览</div>
+  <h2 id="preview-title">Day 7</h2>
+  <p id="preview-body"></p>
+  <div class="callout good">
+    <div class="callout-label">✓ 想现在就学？</div>
+    <p style="color:var(--ink)">直接在对话里说 <strong>"提前讲 Day X"</strong>，我立刻按完整深度展开，不用等推送。</p>
+  </div>
+</div>
+
+<div class="ask">
+  <p>不清楚就直接在对话里问我 · <strong>"Day 6 那个 XXX 我没懂"</strong> 就行</p>
+</div>
+
+<!-- Roadmap -->
+<div class="roadmap" style="margin-top:32px">
+  <div class="roadmap-title">
+    <span>14 天路线图 · 外贸跟单全流程</span>
+    <span style="font-size:12px;color:var(--ink-mute)">点击任意一天查看详情</span>
+  </div>
+  <div class="roadmap-sub">前两周先跑通询盘 → 出货的完整链路，第三周开始进入产品/研发/新品捕捉</div>
+
+  <div class="week">
+    <div class="week-label">WEEK 1 · 询盘 → 订单成交</div>
+    <div class="day-list">
+      <div class="day-item done" onclick="jumpDay(1)"><div class="day-num">DAY 1 ✓</div><div class="day-title">询盘的种类与优先级判断</div><div class="status-dot"></div></div>
+      <div class="day-item done" onclick="jumpDay(2)"><div class="day-num">DAY 2 ✓</div><div class="day-title">询盘信息萃取 · 5 要素法</div><div class="status-dot"></div></div>
+      <div class="day-item done" onclick="jumpDay(3)"><div class="day-num">DAY 3 ✓</div><div class="day-title">24 小时首封回复模板与地雷</div><div class="status-dot"></div></div>
+      <div class="day-item done" onclick="jumpDay(4)"><div class="day-num">DAY 4 ✓</div><div class="day-title">报价前必须问清的 6 件事</div><div class="status-dot"></div></div>
+      <div class="day-item done" onclick="jumpDay(5)"><div class="day-num">DAY 5 ✓</div><div class="day-title">报价单结构与贸易术语</div><div class="status-dot"></div></div>
+      <div class="day-item current" onclick="jumpDay(6)"><div class="day-num">DAY 6 · 今日</div><div class="day-title">样品阶段 · Engineering / PP / Gold Sample</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(7)"><div class="day-num">DAY 7</div><div class="day-title">PI 合同、订金与付款方式</div><div class="status-dot"></div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-label">WEEK 2 · 生产 → 出货</div>
+    <div class="day-list">
+      <div class="day-item" onclick="jumpDay(8)"><div class="day-num">DAY 8</div><div class="day-title">生产排期与 BOM 备料</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(9)"><div class="day-num">DAY 9</div><div class="day-title">生产跟进的关键节点</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(10)"><div class="day-num">DAY 10</div><div class="day-title">品质管控与抽样标准</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(11)"><div class="day-num">DAY 11</div><div class="day-title">出货前认证文件包</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(12)"><div class="day-num">DAY 12</div><div class="day-title">尾款、货代、提单、清关</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(13)"><div class="day-num">DAY 13</div><div class="day-title">售后与客诉处理</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(14)"><div class="day-num">DAY 14</div><div class="day-title">复盘 & 新品需求捕捉</div><div class="status-dot"></div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-label">PHASE 2-5 · Day 15-70 · 未来阶段（点击看该阶段大纲）</div>
+    <div class="day-list">
+      <div class="day-item" onclick="jumpDay(15)"><div class="day-num">PHASE 2 · D15-28</div><div class="day-title">产品硬知识 · 波长 / 剂量 / 光学 / 品类</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(29)"><div class="day-num">PHASE 3 · D29-42</div><div class="day-title">法规深度 · FDA / MDR / NMPA / IEC</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(43)"><div class="day-num">PHASE 4 · D43-56</div><div class="day-title">工程师视角 · EE / ME / 光学 / DVT</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(57)"><div class="day-num">PHASE 5 · D57-70</div><div class="day-title">新品 0 到 1 · Insight / 定价 / 上市</div><div class="status-dot"></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<!-- ==================== END DAILY MODE ==================== -->
+
+<!-- ==================== OVERVIEW MODE ==================== -->
+<div id="mode-overview" class="hide">
+
+<div class="overview">
+
+  <nav class="overview-nav">
+    <div class="overview-nav-title">跳转章节</div>
+    <a onclick="scrollToSection('s-products')" class="active">1 · 产品线速览</a>
+    <a onclick="scrollToSection('s-wavelength')">2 · 波长图谱</a>
+    <a onclick="scrollToSection('s-lighttype')">3 · 常见光型</a>
+    <a onclick="scrollToSection('s-size')">4 · 灯尺寸 & 灯珠</a>
+    <a onclick="scrollToSection('s-reg')">5 · 法规地图</a>
+    <a onclick="scrollToSection('s-team')">6 · 岗位链条</a>
+    <a onclick="scrollToSection('s-rd')">7 · 0-1 研发链路</a>
+    <a onclick="scrollToSection('s-idea')">8 · 新品灵感来源</a>
+    <a onclick="scrollToSection('s-terms')">9 · 术语表</a>
+  </nav>
+
+  <div class="overview-content">
+
+    <div class="section" id="s-products">
+      <h2>1 · 产品线速览</h2>
+      <div class="section-sub">Kaiyan Medical · 5 大产品线 · 服务 500+ 全球品牌</div>
+
+      <table class="tbl">
+        <thead>
+          <tr><th>品类</th><th>典型型态</th><th>核心波长</th><th>主要场景</th><th>常见客户</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>红光/近红外面板</strong></td><td>Full-body / Half-body / Handheld</td><td>630+660+810+830+850nm</td><td>健身恢复、慢性疼痛、皮肤</td><td>Joov、Lumaflex、DIY 品牌</td></tr>
+          <tr><td><strong>LED 美容面膜</strong></td><td>硅胶 / 硬壳 / 柔性 PCB</td><td>415+590+630+660+830+850+940nm（7+1）</td><td>院线级家用护肤</td><td>Aduro、Conair 系列</td></tr>
+          <tr><td><strong>生发头盔</strong></td><td>硬壳内嵌 LED / 激光头戴</td><td>650-670nm 为主</td><td>男女雄激素性脱发</td><td>Akstra 及众多美国 DTC 品牌</td></tr>
+          <tr><td><strong>红光疗法床</strong></td><td>平躺床 / SPA 舱</td><td>630+660+810+850nm</td><td>SPA、诊所、健身工作室</td><td>专业机构、豪华私宅</td></tr>
+          <tr><td><strong>红光垫 / 腰带</strong></td><td>柔性 PCB + 硅胶护套</td><td>660+850nm</td><td>局部深层组织恢复</td><td>Lumaflex 系及运动品牌</td></tr>
+        </tbody>
+      </table>
+
+      <h3>OEM · ODM · 私标 三种模式怎么区分</h3>
+      <ul>
+        <li><strong>OEM（Original Equipment Manufacturer）：</strong>客户拿着自己的图纸和 spec 来，工厂负责按图代工。风险低、利润薄。</li>
+        <li><strong>ODM（Original Design Manufacturer）：</strong>工厂提供设计方案+现成型号，客户选择改颜色/包装/软件。Kaiyan 大部分订单是这类。</li>
+        <li><strong>Private Label（私标）：</strong>贴标销售，工厂现货或半定制，客户挂自己的 LOGO 就上架，最快 4-6 周出货。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s-wavelength">
+      <h2>2 · 波长图谱</h2>
+      <div class="section-sub">从 400nm 到 1100nm · 光进入皮肤的深度和用途</div>
+
+      <p>红光/近红外治疗的原理是 <strong>光生物调节</strong>（Photobiomodulation, PBM）。不同波长在人体组织中的穿透深度不同，因此对应不同临床应用。跟单和研发对波长的敏感度，直接决定报价和差异化能力。</p>
+
+      <div class="wavelength-grid">
+        <div class="wl-card" style="border-left-color:#7d3fff"><div class="wl-nm">415 nm</div><div class="wl-band">蓝光</div><div class="wl-use">杀灭痤疮丙酸杆菌，抗痘专用。皮肤穿透浅，只作用于表皮层。</div></div>
+        <div class="wl-card" style="border-left-color:#ffb800"><div class="wl-nm">590 nm</div><div class="wl-band">黄光</div><div class="wl-use">舒缓、抗红、色素调节。在美容面膜里常作为温和补充波长。</div></div>
+        <div class="wl-card" style="border-left-color:#ff5a3d"><div class="wl-nm">630 nm</div><div class="wl-band">红光 · 表皮层</div><div class="wl-use">胶原刺激、抗皱、痘印修复。穿透约 1-2 mm。</div></div>
+        <div class="wl-card" style="border-left-color:#e63028"><div class="wl-nm">660 nm</div><div class="wl-band">红光 · 真皮浅层</div><div class="wl-use">光疗最经典波长。抗炎、循环、伤口愈合。穿透约 3-5 mm。</div></div>
+        <div class="wl-card" style="border-left-color:#c11024"><div class="wl-nm">670 nm</div><div class="wl-band">红光 · 深表皮</div><div class="wl-use">研究文献最多的头发生长/视网膜相关波长。生发头盔核心。</div></div>
+        <div class="wl-card" style="border-left-color:#a52a2a"><div class="wl-nm">810 nm</div><div class="wl-band">近红外 NIR · 浅</div><div class="wl-use">大脑光疗（tPBM）、周围神经修复的研究波长。</div></div>
+        <div class="wl-card" style="border-left-color:#8b1a2b"><div class="wl-nm">830 nm</div><div class="wl-band">近红外 NIR · 中</div><div class="wl-use">深层组织恢复、肌肉、关节。运动品牌红光腰带高频波长。</div></div>
+        <div class="wl-card" style="border-left-color:#6b1830"><div class="wl-nm">850 nm</div><div class="wl-band">近红外 NIR · 深</div><div class="wl-use">全身面板的另一条主线。深层肌肉、疼痛管理，穿透可达 3-5 cm。</div></div>
+        <div class="wl-card" style="border-left-color:#4b1738"><div class="wl-nm">940 nm</div><div class="wl-band">近红外 NIR · 极深</div><div class="wl-use">深层温感、循环。在部分医疗和美容组合光中作为补充。</div></div>
+        <div class="wl-card" style="border-left-color:#2f1240"><div class="wl-nm">1064 nm</div><div class="wl-band">NIR · 边界</div><div class="wl-use">高端产品的差异化波长。研究热度最近上升，用于深层肌骨。</div></div>
+      </div>
+
+      <div class="callout" style="margin-top:20px">
+        <div class="callout-label">💡 报价常识</div>
+        <p style="color:var(--ink)">同一台面板做双波长（660+850）价格与做单波长差异不大；做 5 波长（415+590+630+660+830）价格会明显跳档，因为要多轨 PCB 布局 + 更复杂的驱动板。当客户提"7+1"、"10 波长"时，一定要问清是否分区独立控制。</p>
+      </div>
+    </div>
+
+    <div class="section" id="s-lighttype">
+      <h2>3 · 常见光型</h2>
+      <div class="section-sub">连续 · 脉冲 · 组合 · 冷暖光的选择逻辑</div>
+
+      <table class="tbl">
+        <thead><tr><th>光型</th><th>英文</th><th>典型频率</th><th>特点</th><th>常见应用</th></tr></thead>
+        <tbody>
+          <tr><td><strong>连续光</strong></td><td>CW · Continuous Wave</td><td>—</td><td>发光稳定，功率密度高，散热压力大</td><td>大部分面板 / 面膜标配</td></tr>
+          <tr><td><strong>脉冲光</strong></td><td>Pulsed</td><td>10 Hz - 40 Hz 常见</td><td>降低发热，研究显示某些频率对神经/大脑更有效</td><td>头盔、tPBM 头戴设备</td></tr>
+          <tr><td><strong>组合多波长</strong></td><td>Multi-wavelength</td><td>—</td><td>多颗不同波长灯珠同 PCB，可分区独立开关</td><td>7+1 面膜、多模式面板</td></tr>
+          <tr><td><strong>脉宽调制调光</strong></td><td>PWM Dimming</td><td>驱动层</td><td>控制亮度 0-100%，客户常要 5-10 档</td><td>高端可控设备</td></tr>
+          <tr><td><strong>冷/暖光</strong></td><td>Cold / Warm White</td><td>3000K - 6500K</td><td>非红光治疗，常作为工作照明或辅助</td><td>红光床里的读物灯</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section" id="s-size">
+      <h2>4 · 灯尺寸 & 灯珠</h2>
+      <div class="section-sub">从灯珠封装到整机尺寸的常见档位</div>
+
+      <h3>灯珠（LED chip）常见封装</h3>
+      <table class="tbl">
+        <thead><tr><th>封装型号</th><th>典型规格</th><th>常用于</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td><code>SMD 5730</code></td><td>0.5W / 颗</td><td>低价面板、面膜</td><td>供应稳定，价格低，散热一般</td></tr>
+          <tr><td><code>SMD 3535</code></td><td>1W / 颗</td><td>中高端面板</td><td>散热好，红/NIR 通用</td></tr>
+          <tr><td><code>3W 双芯灯珠</code></td><td>3W / 颗（两个 chip 封装在一起）</td><td>Joov 及类似高端面板</td><td>可实现 660+850 dual-chip 单颗输出</td></tr>
+          <tr><td><code>5W 三芯灯珠</code></td><td>5W / 颗</td><td>高端全身面板</td><td>散热要求高，需铝基板 + 风扇</td></tr>
+          <tr><td><code>COB</code></td><td>10W-200W 集成</td><td>特殊场景</td><td>光斑集中，均匀性差，光疗较少用</td></tr>
+        </tbody>
+      </table>
+
+      <h3>整机尺寸常见档位（面板类）</h3>
+      <ul>
+        <li><strong>Handheld 手持：</strong>约 15×10 cm，60-100 颗灯珠，30-60W。零售 $100-$250。</li>
+        <li><strong>Mini 面板：</strong>约 30×20 cm，200 颗，100W。零售 $250-$400。</li>
+        <li><strong>Half-body 半身：</strong>约 60×30 cm，300-500 颗，200-300W。零售 $500-$900。</li>
+        <li><strong>Full-body 全身：</strong>约 90×60 cm 甚至 200×60 cm，1000+ 颗，600-2400W。零售 $1000-$3000。</li>
+      </ul>
+
+      <div class="callout warn">
+        <div class="callout-label">⚠ 灯珠标称功率 ≠ 面板耗电功率</div>
+        <p style="color:var(--ink)">客户经常问 "your 300W panel"，意思模糊。要明确是"标称灯珠功率之和"（marketing wattage）还是"实际墙插耗电"（actual draw / at-the-wall power）。这一点如果不澄清，样机测试后客户会觉得被夸大。写报价时建议同时给出这两个数字。</p>
+      </div>
+    </div>
+
+    <div class="section" id="s-reg">
+      <h2>5 · 法规地图</h2>
+      <div class="section-sub">FDA · CE · NMPA · RoHS · FCC · IEC 60601 各是什么</div>
+
+      <p>红光/LED 光疗设备根据宣称的用途会被划入不同监管等级。跟单最需要理解的是<strong>目标市场 + 宣称用途 = 认证组合</strong>。同一台面板卖去美国和欧盟，需要的文件是不一样的。</p>
+
+      <h3>美国 · FDA</h3>
+      <ul>
+        <li><strong>Class II 医疗器械：</strong>需要 <code>510(k)</code> Premarket Notification，找一个已上市的 Predicate Device 做等效性证明。周期 6-12 个月，费用 $10-30k。</li>
+        <li><strong>General Wellness 类：</strong>如果宣称仅"促进健康、放松"，不做医疗诊断/治疗声称，可归入低风险类，走 Wellness Guidance，不强制 510(k)。</li>
+        <li><strong>关键：</strong>Kaiyan 已有多个 FDA 510(k) 通过的产品，是核心竞争力之一。跟单在报价时可主动附 510(k) K 号。</li>
+      </ul>
+
+      <h3>欧盟 · CE / MDR</h3>
+      <ul>
+        <li><strong>MDR (Medical Device Regulation, EU 2017/745)：</strong>2021 年起强制。医疗类光疗普遍归 <code>Class IIa</code>，需要 Notified Body 审核，周期 12-18 个月。</li>
+        <li><strong>非医疗宣称：</strong>可走 EMC / LVD 指令做 CE 自我声明（Self-declaration），周期 1-3 个月。</li>
+        <li><strong>UKCA：</strong>英国脱欧后独立标志，很多品牌方仍接受 CE。</li>
+      </ul>
+
+      <h3>中国 · NMPA</h3>
+      <ul>
+        <li>国家药品监督管理局，医疗类需注册证，Ⅱ 类周期约 12-18 个月。</li>
+        <li>如果只在境内做家用消费类销售，通常不走 NMPA，走消费电子/家电类。</li>
+      </ul>
+
+      <h3>共通性技术标准</h3>
+      <table class="tbl">
+        <thead><tr><th>标准</th><th>范围</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>IEC 60601-1</code></td><td>医用电气设备通用安规</td><td>所有医疗电气必测</td></tr>
+          <tr><td><code>IEC 60601-2-57</code></td><td>非激光光疗设备专用</td><td>红光/LED 光疗核心标准</td></tr>
+          <tr><td><code>IEC 62471</code></td><td>光生物安全（Photobiological safety）</td><td>评估对眼睛/皮肤是否安全</td></tr>
+          <tr><td><code>ISO 13485</code></td><td>医疗器械质量管理体系</td><td>Kaiyan 已认证</td></tr>
+          <tr><td><code>MDSAP</code></td><td>医疗器械单一审核</td><td>覆盖 US/CA/AU/BR/JP</td></tr>
+          <tr><td><code>RoHS</code></td><td>有害物质限用</td><td>欧盟销售必备</td></tr>
+          <tr><td><code>REACH</code></td><td>化学品注册</td><td>硅胶/塑料件相关</td></tr>
+          <tr><td><code>FCC Part 15</code></td><td>无线电干扰</td><td>美国销售，任何电子产品</td></tr>
+          <tr><td><code>UN 38.3</code></td><td>锂电池空运</td><td>带电池产品出货前必备</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout good">
+        <div class="callout-label">✓ 跟单一句话汇总</div>
+        <p style="color:var(--ink)">"卖去美国医疗宣称 = FDA 510(k) + FCC + UL；卖去欧盟医疗 = CE MDR IIa + RoHS + REACH；卖去欧盟非医疗 = CE self-decl + RoHS；带电池发货 = 无论去哪都要 UN 38.3。"</p>
+      </div>
+    </div>
+
+    <div class="section" id="s-team">
+      <h2>6 · 岗位链条</h2>
+      <div class="section-sub">一个订单从询盘到出货，会经过哪些人的手</div>
+
+      <div class="chain">
+        <div class="chain-node"><div class="role">销售</div><div class="name">Sales / BD</div><div class="own">获客、谈判、定价、关单</div></div>
+        <div class="chain-node"><div class="role">跟单</div><div class="name">Merchandiser</div><div class="own">对接客户、串联内部、进度</div></div>
+        <div class="chain-node"><div class="role">项目</div><div class="name">PM</div><div class="own">定制/研发项目排期</div></div>
+        <div class="chain-node"><div class="role">采购</div><div class="name">Purchasing</div><div class="own">灯珠 / 驱动 / 外壳采买</div></div>
+        <div class="chain-node"><div class="role">工程</div><div class="name">ID / EE / FW</div><div class="own">结构、电子、软件设计</div></div>
+        <div class="chain-node"><div class="role">生产</div><div class="name">Production</div><div class="own">SMT、组装、老化</div></div>
+        <div class="chain-node"><div class="role">品质</div><div class="name">QA / QC</div><div class="own">测辐照度、EMC、抽检</div></div>
+        <div class="chain-node"><div class="role">物流</div><div class="name">Logistics</div><div class="own">货代、清关、单证</div></div>
+        <div class="chain-node"><div class="role">售后</div><div class="name">After-sales</div><div class="own">RMA、Reviews、二次成交</div></div>
+      </div>
+
+      <h3>外贸跟单在中间是什么角色</h3>
+      <p>跟单不是"传话人"，而是<strong>贯穿全流程的信息枢纽和推动者</strong>。销售拿单之后，跟单要：</p>
+      <ul>
+        <li>把客户的英文需求翻译成工程/生产听得懂的中文规格书</li>
+        <li>推动采购按 BOM 备料，盯长周期物料</li>
+        <li>协调工程和品质，确保样品和大货一致</li>
+        <li>提前一周开始准备出货单证、认证文件包</li>
+        <li>出货后闭环给客户，并把客户反馈带回研发</li>
+      </ul>
+      <p>好的跟单让销售放心去谈下一单，让工程不被打断，让工厂按节奏出货。这是<strong>组织级杠杆位</strong>——它做得好，公司整体产能被放大。</p>
+    </div>
+
+    <div class="section" id="s-rd">
+      <h2>7 · 0-1 研发链路</h2>
+      <div class="section-sub">从"客户提了个新想法"到"大货出厂"的完整阶段</div>
+
+      <div class="pipeline">
+        <div class="stage"><div class="stage-num">1</div><div><div class="stage-title">Insight · 需求捕捉</div><div class="stage-desc">来源：老客户升级需求 / Amazon 评论 / 展会观察 / 竞品拆解 / 内部灵感。跟单每周整理 <code>Voice-of-Customer</code> 清单，是这一阶段的重要输入。</div></div></div>
+        <div class="stage"><div class="stage-num">2</div><div><div class="stage-title">Concept · 概念定义</div><div class="stage-desc">PM 带 ID / 工程头脑风暴，形成 <code>Product Brief</code>：目标用户、卖点、目标售价、目标 BOM 成本、认证要求、上市时间。</div></div></div>
+        <div class="stage"><div class="stage-num">3</div><div><div class="stage-title">Feasibility · 可行性</div><div class="stage-desc">工程给出技术方案；采购报关键物料价格和 lead time；财务估算成本区间。90 天开发周期从这里定死。</div></div></div>
+        <div class="stage"><div class="stage-num">4</div><div><div class="stage-title">Industrial Design · 工业设计</div><div class="stage-desc">3D 建模、CMF（Color / Material / Finish）、人机交互、包装。渲染图 → 手板 → 外观确认。</div></div></div>
+        <div class="stage"><div class="stage-num">5</div><div><div class="stage-title">EE + Firmware · 电子与软件</div><div class="stage-desc">PCB Layout、驱动方案、灯珠布点、按键 / App / 蓝牙。<code>DVT</code> 前完成原理图 & Firmware 主功能。</div></div></div>
+        <div class="stage"><div class="stage-num">6</div><div><div class="stage-title">Prototype · 原型样机</div><div class="stage-desc">A 样（原理验证）→ B 样（结构 + 电子集成）→ C 样（外观和功能全部到位，接近量产）。每一次都要送客户签样。</div></div></div>
+        <div class="stage"><div class="stage-num">7</div><div><div class="stage-title">DVT · 设计验证</div><div class="stage-desc"><code>Design Verification Test</code>：辐照度、EMC、安规、跌落、老化 500 小时、可靠性。发现问题回到 EE/ID 修改。</div></div></div>
+        <div class="stage"><div class="stage-num">8</div><div><div class="stage-title">PVT · 生产验证</div><div class="stage-desc"><code>Production Verification Test</code>：小批量试产（几十到几百台），验证生产工艺、良率、SOP。这一步问题最多来自装配一致性。</div></div></div>
+        <div class="stage"><div class="stage-num">9</div><div><div class="stage-title">MP · 量产</div><div class="stage-desc">Mass Production。首批大货 <code>PPAP</code>（Production Part Approval Process）签样后正式量产。跟单开始下 PO、排船期。</div></div></div>
+        <div class="stage"><div class="stage-num">10</div><div><div class="stage-title">Lifecycle · 生命周期</div><div class="stage-desc">量产后追踪：良率、Field Return、Amazon 评价、成本优化、迭代 V2。这里是新一轮 Insight 的起点。</div></div></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">💡 跟单可以在这里发挥的作用</div>
+        <p style="color:var(--ink)">你不需要自己写代码或画 PCB，但如果能<strong>把客户的模糊描述翻译成工程可执行的 spec</strong>，你的价值在整个链路上会被放大。比如客户说 "want stronger for pain relief"，你要能追问："stronger 是指更高辐照度 mW/cm²，还是更深穿透（换成 850nm 或 1064nm），还是更大照射面积？" —— 这一句追问，能替公司省一个月和几万研发投入。</p>
+      </div>
+    </div>
+
+    <div class="section" id="s-idea">
+      <h2>8 · 新品灵感来源</h2>
+      <div class="section-sub">研发不是拍脑袋 · 好新品来自哪些结构化输入</div>
+
+      <div class="grid-2">
+        <div>
+          <h3>老客户升级需求</h3>
+          <p>已成交客户抱怨或索要的功能，是最低成本的新品来源。他们已经付过钱，知道市场想要什么。跟单要做的是把这些"零碎问题"归档成表格，每季度给到研发。</p>
+        </div>
+        <div>
+          <h3>Amazon 评论挖掘</h3>
+          <p>爬取自家品牌和 Top 5 竞品的 1 星和 5 星评论。1 星 = 痛点清单；5 星 = 高光时刻，找到过度使用者最欣赏的功能，是溢价点。</p>
+        </div>
+        <div>
+          <h3>行业展会</h3>
+          <p>CES（拉斯维加斯）、CMEF（上海医博会）、MEDICA（杜塞尔多夫）、AAD（美国皮肤病学会）。看新技术、新材料、新竞品，也是识别客户的重要通道。</p>
+        </div>
+        <div>
+          <h3>竞品拆解</h3>
+          <p>买回 Joov / Mito / PlatinumLED 的最新款拆机，画出 BOM、驱动方案、光学结构、辐照度实测。既是学习也是差异化起点。</p>
+        </div>
+        <div>
+          <h3>科研文献</h3>
+          <p>PubMed 上的 photobiomodulation 论文是很多新宣称的源头。1064nm、脉冲频率、组合波长的市场热度，往往是被某几篇论文引爆的。</p>
+        </div>
+        <div>
+          <h3>KOL / Wellness 潮流</h3>
+          <p>Andrew Huberman、Peter Attia 等博客/播客提到什么产品，往往能预判下一年的销量热点。跟单帮销售监控这些是加分项。</p>
+        </div>
+      </div>
+
+      <h3>工业设计思路</h3>
+      <ul>
+        <li><strong>使用场景优先：</strong>浴室 → 防水 IPX；办公桌 → 静音 + 小体积；卧室 → 无蓝光 + 暖色调按键。</li>
+        <li><strong>Form follows Wavelength：</strong>面对不同波长的分区，工业设计要考虑面板边缘的散热、灯珠矩阵的对称美感、面罩透光率。</li>
+        <li><strong>包装即广告：</strong>Amazon 时代，unboxing 视频是首次品牌接触。包装设计=市场部分的功课，不是"附送"。</li>
+        <li><strong>可维护性：</strong>用户能自己换电源线？灯珠故障要拆整机吗？可维护性差 = 售后成本高 = 品牌口碑差。</li>
+        <li><strong>合规约束：</strong>ID 不能孤立想美感，还要满足 IEC 60601 结构安全（防夹、绝缘距离）、防眼球暴露的护目镜或延迟开启机制。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s-terms">
+      <h2>9 · 术语表</h2>
+      <div class="section-sub">跟单常见但容易忽略的英文缩写</div>
+
+      <table class="tbl">
+        <thead><tr><th>缩写</th><th>全称</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>Irradiance</code></td><td>Irradiance / Power Density</td><td>单位面积功率密度，mW/cm²。红光疗效核心指标。</td></tr>
+          <tr><td><code>Dose</code></td><td>Fluence / Dose</td><td>累积剂量，J/cm²。= Irradiance × 时间。</td></tr>
+          <tr><td><code>PBM</code></td><td>Photobiomodulation</td><td>光生物调节。红光治疗的学术术语。</td></tr>
+          <tr><td><code>NIR</code></td><td>Near-infrared</td><td>近红外光，通常指 700-1400nm。</td></tr>
+          <tr><td><code>LLLT</code></td><td>Low-Level Laser Therapy</td><td>低强度激光治疗（早期概念，现被 PBM 包含）。</td></tr>
+          <tr><td><code>510(k)</code></td><td>FDA Premarket Notification</td><td>美国医疗器械上市许可，最常用路径。</td></tr>
+          <tr><td><code>MDR</code></td><td>Medical Device Regulation</td><td>欧盟医疗器械法规，2017/745。</td></tr>
+          <tr><td><code>DoC</code></td><td>Declaration of Conformity</td><td>符合性声明，CE 自我声明的核心文件。</td></tr>
+          <tr><td><code>PP Sample</code></td><td>Pre-Production Sample</td><td>量产前样机，跟大货完全一致的样品。</td></tr>
+          <tr><td><code>Gold Sample</code></td><td>Gold / Reference Sample</td><td>金样，双方封样为质量基准。</td></tr>
+          <tr><td><code>PI</code></td><td>Proforma Invoice</td><td>形式发票，签订前的正式报价单，可作为付款依据。</td></tr>
+          <tr><td><code>CI</code></td><td>Commercial Invoice</td><td>商业发票，出货用于清关。</td></tr>
+          <tr><td><code>PL</code></td><td>Packing List</td><td>装箱单。</td></tr>
+          <tr><td><code>B/L</code></td><td>Bill of Lading</td><td>提单，海运出货的所有权证明。</td></tr>
+          <tr><td><code>HB/L vs MB/L</code></td><td>House / Master B/L</td><td>货代出的 / 船公司出的。</td></tr>
+          <tr><td><code>EXW</code></td><td>Ex Works</td><td>工厂交货，客户自提。</td></tr>
+          <tr><td><code>FOB</code></td><td>Free On Board</td><td>船上交货，装船前费用工厂承担。</td></tr>
+          <tr><td><code>CIF</code></td><td>Cost, Insurance, Freight</td><td>成本+保险+运费，到目的港。</td></tr>
+          <tr><td><code>DDP</code></td><td>Delivered Duty Paid</td><td>关税已付到门，最贵最省事。</td></tr>
+          <tr><td><code>T/T</code></td><td>Telegraphic Transfer</td><td>电汇，最常见付款。</td></tr>
+          <tr><td><code>L/C</code></td><td>Letter of Credit</td><td>信用证，大额或高风险市场用。</td></tr>
+          <tr><td><code>OA</code></td><td>Open Account</td><td>赊账，老客户或大品牌用。</td></tr>
+          <tr><td><code>MOQ</code></td><td>Minimum Order Quantity</td><td>最小起订量。</td></tr>
+          <tr><td><code>MOA</code></td><td>Minimum Order Amount</td><td>最小起订金额。</td></tr>
+          <tr><td><code>BOM</code></td><td>Bill of Materials</td><td>物料清单。</td></tr>
+          <tr><td><code>SMT</code></td><td>Surface Mount Technology</td><td>表面贴装，PCB 上灯珠电子件的贴片工艺。</td></tr>
+          <tr><td><code>DVT / PVT</code></td><td>Design / Production Verification Test</td><td>设计验证 / 生产验证阶段。</td></tr>
+          <tr><td><code>PPAP</code></td><td>Production Part Approval Process</td><td>大货首批签样流程。</td></tr>
+          <tr><td><code>RMA</code></td><td>Return Merchandise Authorization</td><td>退货授权号。</td></tr>
+          <tr><td><code>FBA</code></td><td>Fulfillment by Amazon</td><td>亚马逊仓储发货，包装需符合 FBA 规范。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</div>
+<!-- ==================== END OVERVIEW MODE ==================== -->
+
+<div class="foot">
+  Kaiyan Medical 学习中心 · Phase 1 全 14 天 + 知识全览 · 虚线术语可点开释义 · 右下角可全站搜索
+</div>
+
+</div>
+
+<!-- ===== Glossary layer ===== -->
+<div class="tools">
+  <button class="tool-btn" id="btn-search" onclick="openSearch()" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button>
+  <button class="tool-btn" id="btn-gloss" onclick="openGlossary()" title="术语表" aria-label="术语表">📖</button>
+</div>
+
+<div class="sheet" id="sheet-term" role="dialog" aria-labelledby="term-title">
+  <div class="sheet-head">
+    <div class="sheet-title" id="term-title"></div>
+    <button class="sheet-close" onclick="closeSheets()" aria-label="关闭">×</button>
+  </div>
+  <div class="sheet-body" id="term-body"></div>
+</div>
+
+<div class="sheet" id="sheet-search" role="dialog" aria-label="全站搜索">
+  <div class="sheet-head">
+    <input class="search-input" id="q" placeholder="搜术语或内容，比如 AQL、提单、辐照度" autocomplete="off" oninput="runSearch()">
+    <button class="sheet-close" onclick="closeSheets()" aria-label="关闭">×</button>
+  </div>
+  <div class="sheet-body" id="hits"></div>
+</div>
+
+<script>
+function switchMode(mode) {
+  const daily = document.getElementById('mode-daily');
+  const overview = document.getElementById('mode-overview');
+  const btnD = document.getElementById('btn-daily');
+  const btnO = document.getElementById('btn-overview');
+  if (mode === 'daily') {
+    daily.classList.remove('hide');
+    overview.classList.add('hide');
+    btnD.classList.add('active');
+    btnO.classList.remove('active');
+  } else {
+    daily.classList.add('hide');
+    overview.classList.remove('hide');
+    btnD.classList.remove('active');
+    btnO.classList.add('active');
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* 注意：不能叫 scrollTo —— 那会覆盖浏览器原生的 window.scrollTo */
+function scrollToSection(id, ev) {
+  document.querySelectorAll('.overview-nav a').forEach(a => a.classList.remove('active'));
+  const src = (ev && ev.target) || (typeof event !== 'undefined' && event && event.target);
+  if (src && src.classList) src.classList.add('active');
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+const UPCOMING = {
+  15: ['Phase 2 · 产品硬知识 · Day 15-28', 'PBM 光生物调节原理 · 波长分层图谱与穿透深度 · 辐照度 vs 剂量的科学 · 连续 vs 脉冲光 · 灯珠封装深度对比 · PCB 布点与散热 · 光学结构 · 电源与驱动设计 · 智能化 · 四大品类深挖（全身面板 / LED 面膜 / 生发头盔 / 红光床垫）· 竞品拆解方法论'],
+  29: ['Phase 3 · 法规深度 · Day 29-42', '医疗器械 vs 消费品的 Intended Use 分界 · FDA 510(k) 全流程 · Wellness 与 De Novo · EU MDR 2017/745 全景与分类规则 · EU 消费品路径 LVD/EMC/RED/GPSR · NMPA 中国 II 类 · Health Canada / TGA / PMDA · IEC 60601 系列 · IEC 62471 光生物安全 · RoHS/REACH/Prop 65 · 电池 UN38.3 · ISO 13485 / MDSAP'],
+  43: ['Phase 4 · 工程师视角 · Day 43-56', '从 Brief 到 Spec · EE 电路设计 · ME 结构设计 · 光学工程 · 固件与 App · DVT 测试全览 · PVT 试产 · 良率与失效分析 · BOM 优化与成本工程 · 灯珠选型 · 认证测试项目详解 · 老化与可靠性 · EMC 测试全景 · ECR/ECO 变更管理'],
+  57: ['Phase 5 · 新品从 0 到 1 · Day 57-70', 'Amazon 评论挖掘 · 展会与拆解 · Product Brief 怎么写 · 目标市场调研 · 从零售价倒推定价 · 工业设计与 CMF · UX for wellness devices · 包装与开箱 · 品牌联名与私标 · 90 天开发周期拆解 · 上市首月运营 · Amazon 冷启动 · 生命周期与 V2 迭代']
+};
+
+function jumpDay(n) {
+  document.querySelectorAll('.lesson').forEach(el => el.classList.add('hide'));
+  const target = document.getElementById('lesson-' + n);
+  if (target) {
+    target.classList.remove('hide');
+  } else {
+    const p = document.getElementById('lesson-preview');
+    const info = UPCOMING[n] || ['Day ' + n, '这一天的内容还没写到。'];
+    document.getElementById('preview-title').textContent = info[0];
+    document.getElementById('preview-body').textContent = info[1];
+    p.classList.remove('hide');
+  }
+  document.querySelectorAll('.day-item').forEach(el => el.classList.remove('viewing'));
+  if (event && event.currentTarget && event.currentTarget.classList) {
+    event.currentTarget.classList.add('viewing');
+  }
+  document.querySelector('.lesson:not(.hide)').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+/* ==================== 术语层 ==================== */
+/* k = 页面里要自动识别的写法；en = 英文全称；d = 释义 */
+const TERMS = [
+ {k:['MOQ'], en:'Minimum Order Quantity', d:'<strong>最小起订量。</strong>工厂愿意接单的最低数量。注意有两层：整机的 MOQ，和<strong>单个物料的 MOQ</strong>——灯珠、彩盒这类物料自己也有起订量，可能比客户的整机订单还大（见 Day 8）。'},
+ {k:['SKU'], en:'Stock Keeping Unit', d:'<strong>库存单位</strong>，可以理解为"一个独立在卖的商品条目"。同一款面板出黑色和白色，就是 2 个 SKU。客户说"这个 SKU 的排名掉了"，指的是这个商品在平台上的整体表现。'},
+ {k:['Intended Use','预期用途'], en:'Intended Use', d:'<strong>预期用途——决定产品走哪条监管路径的那句话。</strong>说"促进放松、缓解肌肉疲劳"是一般健康产品；说"治疗关节炎"就是医疗器械。<strong>硬件可以一模一样，但宣传语一改，整套合规文件可能作废。</strong>（Day 11）'},
+
+ {k:['EXW'], en:'Ex Works', d:'<strong>工厂交货。</strong>工厂只负责把货放在厂门口，之后所有运输、报关、运费、风险全归客户。报价里最"干净"的一种，也是数字最低的一种——客户拿 EXW 价和别家的 DDP 价比，是不公平比较。（Day 5）'},
+ {k:['FOB'], en:'Free On Board', d:'<strong>装运港船上交货，外贸最常用的术语。</strong>工厂负责到把货装上指定港口的船，海运费和之后的一切由客户承担。必须写明港口——"FOB Shenzhen"，不能只写 FOB。<br><br>注意：FOB 下货代通常由客户指定，指定货代听客户的不听你的（见 Day 12 的风险）。'},
+ {k:['CIF'], en:'Cost, Insurance and Freight', d:'<strong>成本加保险费加运费。</strong>工厂承担到目的港的海运费和保险，但目的国的关税和清关仍是客户的事。好处是货代由你指定，对货物的控制力更强。（Day 5）'},
+ {k:['DDP'], en:'Delivered Duty Paid', d:'<strong>完税后交货——工厂责任最重的术语。</strong>一路送到客户仓库，连目的国关税都由工厂交。<br><br><strong>最大风险：关税税率、汇率、海运费的波动全由工厂扛。</strong>报 DDP 一定要加一句"基于某日的运价和税率，变动超过一定幅度可调整"。（Day 5）'},
+
+ {k:['PI'], en:'Proforma Invoice', d:'<strong>形式发票——名字叫发票，作用是合同。</strong>客户签字盖章回传的那一刻，合同成立，出纠纷时仲裁看的就是这张纸。必备 12 个字段见 Day 7。<br><br>其中最容易漏又最贵的一条：<strong>写明"我们绝不通过邮件更改银行信息"</strong>，防 BEC 诈骗。'},
+ {k:['T/T'], en:'Telegraphic Transfer', d:'<strong>电汇，最常用也最安全的付款方式。</strong>典型是 30% 订金下单、70% 见提单副本付清，也有 30/40/30 的变体。<br><br>安全的原因：<strong>尾款没到，你不放正本提单，客户就提不了货</strong>（见「提单」）。新客户一律用这个。（Day 7）'},
+ {k:['L/C','信用证'], en:'Letter of Credit', d:'<strong>信用证——银行担保付款，但银行只看单据不看货。</strong>单据上任何一处和信用证不一致（哪怕品名差一个单词）就构成<strong>不符点</strong>，银行可以拒付，付款权就回到客户手里。<br><br>收到信用证第一件事不是庆祝，是<strong>逐字审证</strong>，做不到的条款立刻要求改证。（Day 7）'},
+ {k:['OA'], en:'Open Account', d:'<strong>赊销账期——先发货，30/60/90 天后收钱。工厂风险最高的方式</strong>，因为货已经在对方手里了。<br><br>只给合作多年的老客户，且最好投出口信用保险（中信保）覆盖客户破产或恶意拖欠。（Day 7）'},
+ {k:['BEC'], en:'Business Email Compromise', d:'<strong>商业邮件诈骗——外贸行业最高发、单笔损失最大的骗局。</strong>骗子入侵买卖任一方邮箱，潜伏数周，在付尾款时用极相似的域名发一封"我们换银行了"。<br><br>两条硬规矩：① PI 上永久声明绝不邮件改银行信息 ② 客户说改账号，一律<strong>打电话或视频确认</strong>。（Day 7）'},
+
+ {k:['Engineering Sample','工程样'], en:'Engineering Sample / EVT Sample', d:'<strong>工程样——开模之前做的，只验"技术上做不做得出来"。</strong>通常是 3D 打印外壳加手工焊接的板，外观很粗糙。<br><br><strong>寄给客户必须附一句说明</strong>它只验证光学和热性能、外观以后由 PP 样代表，否则客户会以为成品就长这样。（Day 6）'},
+ {k:['PP Sample','PP 样','试产样'], en:'Pre-Production Sample', d:'<strong>试产样——开完模、量产之前，用正式模具、正式产线、正式工艺小批量做出来的。</strong>验的是"这条产线做出来是什么样"。<br><br>客户赶时间想跳过 PP 直接量产？可以，但要他<strong>书面确认</strong>——模具件的公差问题只会在量产时才暴露，那时返工是整批。（Day 6）'},
+ {k:['Gold Sample','金样','封样'], en:'Gold / Reference Sample', d:'<strong>金样——验货时的唯一裁判标准。</strong>从 PP 样里挑一台，双方签字贴封条封存，工厂和客户各留一台。<br><br>作用：客户投诉"颜色比样品深"时，调出金样加签字照片加色差记录，争议 20 分钟结束。<strong>没有金样，这类争议只有两个结局——工厂全赔，或者客户流失。</strong>（Day 6）'},
+ {k:['限度样品','Limit Sample'], en:'Limit Sample', d:'<strong>限度样品——把"可接受的最差状态"做成实物或高清照片，双方签字。</strong><br><br>解决的是"这道划痕算 Major 还是 Minor"这类没法仲裁的争吵。和金样一样重要，但常被跳过。（Day 10）'},
+
+ {k:['BOM'], en:'Bill of Materials', d:'<strong>物料清单——把一台整机拆成几十上百行物料</strong>，每行有型号、用量、供应商、单价、交期。<br><br>跟单不用会做 BOM，但必须会看两列：<strong>交期</strong>和<strong>起订量</strong>。交货期是从最长交期的那颗料倒推的，不是从组装时间算的。（Day 8）'},
+ {k:['长交期物料','Long-lead'], en:'Long-lead Items', d:'<strong>交期最长、决定整单交期的那几样物料。</strong>红光产品里典型是：特定波长 bin 的 LED 灯珠、驱动 IC、定制注塑外壳（含开模）、定制彩盒、锂电池（要等 UN38.3）。<br><br><strong>报交期之前先确认这几样</strong>，别凭上一单的经验拍。（Day 8）'},
+ {k:['bin','分光分色'], en:'Binning', d:'<strong>灯珠的分档。</strong>同一批 LED 生产出来，波长峰值、亮度、颜色都有细微差异，厂家按区间分成不同的 bin。<br><br>为什么跟单要知道：<strong>特定 bin 不一定有现货</strong>，可能要排原厂产线；换 bin 会让波长峰值漂移几纳米，必须重新确认样品。（Day 8）'},
+
+ {k:['FAI'], en:'First Article Inspection', d:'<strong>首件检验——产线做出第一台完整成品时，批量开工前的检查。</strong>拿它和金样逐项比对：丝印、色号、结构、功能、参数。<br><br><strong>投入产出比最高的一个动作</strong>：花 30 分钟，能挡掉整批拆包装返工。跟单要坚持"没做 FAI 不批量投产"。（Day 9）'},
+ {k:['DUPRO','中期巡检'], en:'During Production Inspection', d:'<strong>中期巡检，产出约 20–30% 时做。</strong><br><br>核心问题不是"有没有问题"，而是<strong>「FAI 提出的问题，有没有变成产线的标准动作」</strong>——口头答应和写进作业指导书是两回事，换个班组就可能打回原形。（Day 9）'},
+ {k:['FRI','尾期验货'], en:'Final Random Inspection', d:'<strong>尾期验货——出货前的最后一道关。</strong>两个硬条件：<strong>产出 ≥80%，且包装已完成</strong>。<br><br>达不到这两条，第三方机构会判"验货未完成"并收重验费，报告还会直接发给客户，非常难看。（Day 9）'},
+
+ {k:['AQL'], en:'Acceptable Quality Limit', d:'<strong>抽样验收标准，出自 ANSI/ASQ Z1.4（等同 ISO 2859-1）。</strong><br><br><strong>常见误解：AQL 2.5 不等于"允许 2.5% 不良"。</strong>它是一套抽样统计方案——抽多少台、发现几个不良就整批拒收。抽样量取决于批量大小，批量越大抽样比例反而越低。<br><br>常见组合：Critical 0 / Major 2.5 / Minor 4.0。<strong>要写进 PI</strong>，否则验货当天客户拿什么标准来你就得接受什么标准。（Day 10）'},
+ {k:['Critical'], en:'Critical Defect', d:'<strong>致命缺陷——会伤到人或直接违法。</strong>红光设备里指漏电、外壳带电、电池鼓包、无证宣称疗效。<br><br>AQL 值通常是 <strong>0</strong>：发现一个，整批拒收。（Day 10）'},
+ {k:['Major'], en:'Major Defect', d:'<strong>主要缺陷——影响功能或会导致客户退货。</strong>例如不亮、某排灯珠不工作、辐照度低于标称、App 连不上、明显色差。常见 AQL 值 2.5。（Day 10）'},
+ {k:['Minor'], en:'Minor Defect', d:'<strong>次要缺陷——不影响使用但不完美。</strong>轻微划痕、丝印略偏、彩盒压痕。常见 AQL 值 4.0。<br><br>Major 和 Minor 的边界最容易吵架，靠<strong>限度样品</strong>解决。（Day 10）'},
+ {k:['特采','Deviation','Concession'], en:'Deviation / Concession', d:'<strong>特采——验货不合格，但客户同意折价接收。</strong>适用于 Minor 缺陷。<br><br><strong>必须书面</strong>，写清楚接收的是什么缺陷、折价多少、<strong>且不构成后续先例</strong>——否则下一批客户会拿这次当标准。（Day 10）'},
+ {k:['Hipot','高压绝缘'], en:'Hipot Test', d:'<strong>高压绝缘测试。</strong>给产品加一个远高于工作电压的电压，看绝缘会不会击穿——防的是用户触电。<br><br>安规必检项，通常要求<strong>100% 全检</strong>而不是抽检。（Day 10）'},
+ {k:['老化','Burn-in'], en:'Burn-in / Aging', d:'<strong>老化测试——成品通电连续跑一段时间。</strong>目的是把"早期失效"（刚出厂就坏的那一小撮）在工厂里筛掉，而不是让客户的终端用户去发现。（Day 10）'},
+
+ {k:['PBM','光生物调节'], en:'Photobiomodulation', d:'<strong>光生物调节——红光/近红外疗法背后的作用机理统称。</strong>指特定波长的光被细胞吸收后引发的一系列生物响应。<br><br>这是 Phase 2 Day 15 的主题，会展开讲机理、证据强度和不同宣称的边界。'},
+ {k:['辐照度','irradiance'], en:'Irradiance', d:'<strong>辐照度——单位面积上接收到的光功率，单位 mW/cm²。红光产品最核心的性能指标。</strong><br><br><strong>致命细节：必须连测量距离一起写。</strong>同一台设备贴着测和 6 英寸处测，数字差好几倍。所有文件统一成：<code>XX mW/cm² measured at 6 inches (15 cm)</code>。<br><br>不写距离，就等着被评测博主用自己的功率计测出来打脸。（Day 6 / Day 10）'},
+ {k:['NIR','近红外'], en:'Near-Infrared', d:'<strong>近红外光</strong>，肉眼几乎看不见的波段（常见 810nm / 850nm）。相比可见红光（如 660nm）穿透更深。<br><br>供应链上要注意：<strong>近红外波段的灯珠比常规 660nm 更容易缺货</strong>，交期更长。（Day 8）'},
+ {k:['ΔE','色差'], en:'Delta E', d:'<strong>色差的量化数值。</strong>用色差仪测出成品外壳和金样的颜色差异，得到一个数字。<br><br>作用：把"我觉得颜色深了"这种没法仲裁的争论，变成一个双方都认的数字。（Day 10）'},
+ {k:['flicker','闪烁'], en:'Flicker', d:'<strong>光的闪烁。</strong>驱动设计不良会导致光输出高频波动，可能引起不适。<br><br>用手机慢动作拍摄能初步看出来，正式要看波形。<strong>欧美评测博主的必测项</strong>——测出来会直接进视频。（Day 6 / Day 10）'},
+ {k:['EMC'], en:'Electromagnetic Compatibility', d:'<strong>电磁兼容——产品别干扰别人，也别被别人干扰。</strong>电子产品出口的必检项。<br><br><strong>驱动电源是最常见的辐射超标源。</strong>建议正式送检前先做预扫摸底，别等到认证阶段才发现问题——那时候改设计要重新开始。（Day 10 / Day 11）'},
+
+ {k:['DoC','符合性声明'], en:'Declaration of Conformity', d:'<strong>符合性声明——欧盟合规体系里真正有法律效力的那份文件，由制造商或品牌方<u>自己</u>签发。</strong><br><br><strong>重要认知：在多数消费品路径下，不存在一张万能的"CE 证书"。</strong>CE 是自我声明，背后靠的是 DoC 加上支撑它的一叠测试报告（LVD、EMC、RoHS、RED 等）。<br><br>客户问"有没有 CE"，正确回法是反问他需要覆盖哪些指令。（Day 11）'},
+ {k:['LVD'], en:'Low Voltage Directive', d:'<strong>欧盟低电压指令</strong>，管电气安全（触电、过热、机械危险等）。带电产品进欧盟的基础项之一，是 DoC 的支撑报告。（Day 11）'},
+ {k:['RED'], en:'Radio Equipment Directive', d:'<strong>欧盟无线电设备指令。</strong>产品带蓝牙或 Wi-Fi 就要走这一项。<br><br>常见事故：工厂有 LVD 和 EMC 报告就说"我们有 CE"，但产品带蓝牙却缺 RED，到欧盟出问题。（Day 11）'},
+ {k:['RoHS'], en:'Restriction of Hazardous Substances', d:'<strong>有害物质限制指令</strong>，限制铅、汞、镉等物质在电子产品中的含量。欧盟必需，很多其他市场也参照。（Day 11）'},
+ {k:['GPSR','欧盟责任人'], en:'General Product Safety Regulation', d:'<strong>欧盟通用产品安全法规（2024 年生效）。</strong>要求欧盟境内必须有一个"负责人"实体，<strong>名称和地址要印在产品或包装上</strong>。<br><br><strong>近年新增，最容易漏。</strong>漏了的后果不是清关文件问题，是标签问题——但结果一样是货被扣、要重新贴标。<br><br>包装稿确认阶段就要问客户：Who is your EU Responsible Person?（Day 11）'},
+ {k:['MDR'], en:'EU Medical Device Regulation 2017/745', d:'<strong>欧盟医疗器械法规。</strong>如果产品在欧盟按医疗器械销售，走的是这条路——需要分类、公告机构证书、EUDAMED 登记、欧盟授权代表，比消费品路径贵得多也慢得多。<br><br>走哪条路由 <strong>Intended Use</strong> 决定，不由硬件决定。Phase 3 会深挖。（Day 11）'},
+ {k:['510(k)'], en:'FDA 510(k) Premarket Notification', d:'<strong>美国 FDA 上市前通告——证明你的器械与已合法上市的同类器械"实质等同"。</strong>费用和周期都很可观，是项目预算里的大头。<br><br><strong>常见事故：</strong>工厂说"我们有 FDA"，但那张许可是<u>另一个型号</u>的，本项目改了波长和功率，不在覆盖范围内，客户上市卡住。<br><br>要确认三件事：许可覆盖哪个型号、什么 Intended Use、本次改动是否落在范围内。（Day 4 / Day 11）'},
+ {k:['General Wellness','一般健康产品'], en:'General Wellness Product', d:'<strong>美国 FDA 的一类产品定位——不走 510(k)，但宣传上有严格边界。</strong><br><br>可以说"促进放松、缓解肌肉疲劳"，<strong>绝对不能说治疗或诊断某种疾病</strong>。一旦宣称疗效，产品性质就变成医疗器械了。（Day 11）'},
+ {k:['IEC 62471'], en:'IEC 62471 Photobiological Safety', d:'<strong>灯与灯系统的光生物安全标准</strong>，评估蓝光危害、红外危害等并分级。LED 光疗产品的常见要求项。Phase 3 Day 39 会展开。（Day 11）'},
+ {k:['UN 38.3','UN38.3'], en:'UN Manual of Tests and Criteria, Section 38.3', d:'<strong>锂电池运输安全测试。</strong>产品带锂电池就必须有这份报告才能空运/海运，通常还要配 MSDS 和运输鉴定书。<br><br>注意：<strong>换了电池供应商就得重做</strong>，而测试本身要时间——属于长交期项。（Day 8 / Day 11）'},
+ {k:['MSDS','SDS'], en:'Material Safety Data Sheet', d:'<strong>安全数据表。</strong>带电池的产品运输时要提供，说明物质成分和应急处理方式。和 UN38.3 一起构成电池运输文件包。（Day 11）'},
+ {k:['Prop 65'], en:'California Proposition 65', d:'<strong>加州 65 号提案。</strong>要求在加州销售的产品，如含特定化学物质需加警示标。卖美国尤其是走加州渠道时要确认。（Day 11）'},
+ {k:['ISO 13485'], en:'ISO 13485 Quality Management System', d:'<strong>医疗器械专用的质量管理体系标准。</strong>比通用的 ISO 9001 更严，强调风险管理、可追溯性和设计控制。<br><br>客户在评估你是不是"能做医疗器械的工厂"时，这是核心资质之一。'},
+ {k:['MDSAP'], en:'Medical Device Single Audit Program', d:'<strong>医疗器械单一审核程序。</strong>一次审核结果被多个国家的监管机构（美、加、澳、巴、日）认可，省掉重复审厂。'},
+ {k:['UDI'], en:'Unique Device Identification', d:'<strong>器械唯一标识。</strong>医疗器械要有的唯一编码，用于追溯。按医疗器械路径销售时的必需项。（Day 11）'},
+
+ {k:['提单','B/L'], en:'Bill of Lading', d:'<strong>提单——货权凭证，也是你收尾款的全部底气。</strong>三种形态：<br><br><strong>正本提单（Original B/L）</strong>：必须拿纸质正本去船公司换提货单。正本在你手里，客户提不了货，保护最强。<br><strong>电放（Telex Release）</strong>：你通知船公司放货即可提。<u>指令发出去就收不回</u>。<br><strong>海运单（Seaway Bill）</strong>：不可转让，收货人直接提货，保护最弱。<br><br>所以"70% 见提单<u>副本</u>付款"的逻辑是：副本只是证明货走了，提不了货。（Day 12）'},
+ {k:['电放','Telex Release'], en:'Telex Release', d:'<strong>电放——你通知船公司放货，客户凭身份就能提货，不需要纸质正本。</strong><br><br><strong>关键：指令发出去就收不回。</strong>客户说"钱已经打了，银行在处理，你先电放吧，不然产生滞港费"是最经典的话术——<strong>只认到账，不认水单截图</strong>。滞港费是客户的成本，不是你的风险理由。（Day 12）'},
+ {k:['指定货代','Nominated Forwarder'], en:'Nominated Forwarder', d:'<strong>客户指定的货代。</strong>FOB 条款下通常由客户指定。<br><br><strong>风险：指定货代听客户的，不听你的。</strong>曾发生过尾款未到、货代按客户指示在目的港放货的情况。<br><br>应对：交货给指定货代拿到的货代提单（HBL）同样坚持"尾款到账才电放"；对方若拒绝出正本提单，这是明确的危险信号。（Day 12）'},
+ {k:['HS Code','税则号'], en:'Harmonized System Code', d:'<strong>海关商品编码，决定进口关税税率。</strong>红光设备按"医疗/理疗器具"归类和按"其他电热/照明器具"归类，税率可能差好几个点。<br><br><strong>但不能乱报。</strong>报低被查到是瞒骗，客户要补税加罚款。正确做法：你提供真实的产品描述，<strong>让客户和他的清关行去定 HS Code</strong>。（Day 12）'},
+ {k:['CI','商业发票'], en:'Commercial Invoice', d:'<strong>商业发票，清关必需单据之一。</strong><br><br>铁律：<strong>商业发票、装箱单、提单、原产地证上的品名、数量、单位、唛头必须逐字一致。</strong>不一致会导致海关要求解释、清关延误、产生滞港费。这是最低级也最高发的错误。（Day 12）'},
+ {k:['PL','装箱单'], en:'Packing List', d:'<strong>装箱单。</strong>列明外箱尺寸、每箱数量、毛重净重、总箱数。<br><br>报价单上就该给这些数据——客户能自己算运费和仓储，省掉三轮邮件，还显得专业。（Day 5 / Day 12）'},
+ {k:['CO','原产地证'], en:'Certificate of Origin', d:'<strong>原产地证。</strong>证明货物原产国，客户用它在目的国申请关税优惠。要走签证流程，<strong>不是几天能出的</strong>，要提前安排。（Day 11 / Day 12）'},
+ {k:['唛头','Shipping Mark'], en:'Shipping Mark', d:'<strong>外箱上刷/贴的标识</strong>，包含收货人、目的港、箱号、件数等。验货时会核对，且必须和单据一致。（Day 9 / Day 12）'},
+ {k:['滞港费'], en:'Demurrage / Detention', d:'<strong>货物在港口滞留超过免费期产生的费用，按天计。</strong>清关卡住、文件不齐、单据不一致都会导致它。<br><br>正常情况下这是<strong>客户的成本</strong>——不要因为客户拿滞港费施压就提前放货。（Day 12）'},
+
+ {k:['RMA'], en:'Return Merchandise Authorization', d:'<strong>退货授权流程。</strong>要在 PI 的质保条款里事先写清：保修期多久、涵盖什么（人为损坏和拆机通常除外）、坏件寄回还是就地报废、运费谁承担、补件还是补钱。<br><br><strong>事先约定 10 分钟，事后扯皮省两周。</strong>（Day 13）'},
+ {k:['8D'], en:'8 Disciplines Problem Solving', d:'<strong>8D 报告——批量性品质问题的标准回复格式。</strong>D1 组队 → D2 描述问题 → D3 临时围堵 → D4 根本原因 → D5 永久对策 → D6 验证效果 → D7 预防再发 → D8 结案。<br><br>最关键是 <strong>D3（已发出去的货怎么办）</strong>和 <strong>D7（以后怎么保证不再犯）</strong>。认真的 8D 常常能让客户更信任你——因为大多数供应商只会说"我们会加强管理"。（Day 13）'},
+ {k:['Listing'], en:'Product Listing', d:'<strong>电商平台上的商品页面。</strong>客户说"Listing 被影响了"时，他损失的不只是几台货的钱——评分下滑会导致转化率下降、广告成本上升、排名掉。<br><br>理解这层，你就知道<strong>他要的是速度，不是赔偿金额</strong>。（Day 13）'},
+ {k:['SOP','作业指导书'], en:'Standard Operating Procedure', d:'<strong>作业指导书——把动作写成产线必须遵守的标准。</strong><br><br>为什么重要：FAI 提出的问题，产线口头答应"会注意"和写进 SOP 是两回事。换个班组，口头承诺就失效了。（Day 9）'},
+ {k:['ECR','ECO'], en:'Engineering Change Request / Order', d:'<strong>工程变更请求 / 变更单。</strong>产品设计、物料、工艺的任何改动都要走这套流程，确保变更被评估、记录、通知到所有相关方。Phase 4 Day 56 会展开。'}
+];
+
+/* ---- 自动给正文里的术语加下划线 ---- */
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+function buildTermIndex(){
+  const map = new Map();
+  TERMS.forEach((t,i) => t.k.forEach(key => map.set(key, i)));
+  // 长的先匹配，避免 "UN 38.3" 被 "UN" 之类的短词切断
+  const keys = [...map.keys()].sort((a,b) => b.length - a.length);
+  return {map, re: new RegExp('(' + keys.map(esc).join('|') + ')', 'g')};
+}
+
+const IDX = buildTermIndex();
+const SKIP = new Set(['CODE','SCRIPT','STYLE','A','BUTTON','INPUT','MARK','TEXTAREA']);
+
+function linkTerms(root){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      let p = node.parentElement;
+      while (p && p !== root){
+        if (SKIP.has(p.tagName) || p.classList.contains('term')) return NodeFilter.FILTER_REJECT;
+        p = p.parentElement;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const targets = [];
+  let n;
+  while ((n = walker.nextNode())) if (IDX.re.test(n.nodeValue)) { IDX.re.lastIndex = 0; targets.push(n); }
+
+  // 英文/数字开头结尾的词要卡词边界，否则 flicker 会命中 flickers、CO 会命中 COMPANY
+  const AN = /[A-Za-z0-9]/;
+  function okBoundary(text, key, at){
+    if (AN.test(key[0]) && at > 0 && AN.test(text[at-1])) return false;
+    const end = at + key.length;
+    if (AN.test(key[key.length-1]) && end < text.length && AN.test(text[end])) return false;
+    return true;
+  }
+
+  targets.forEach(node => {
+    const text = node.nodeValue;
+    const frag = document.createDocumentFragment();
+    let last = 0, m, hit = false;
+    IDX.re.lastIndex = 0;
+    while ((m = IDX.re.exec(text))){
+      if (!okBoundary(text, m[1], m.index)) continue;
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const s = document.createElement('span');
+      s.className = 'term';
+      s.tabIndex = 0;
+      s.dataset.i = IDX.map.get(m[1]);
+      s.textContent = m[1];
+      frag.appendChild(s);
+      last = m.index + m[1].length;
+      hit = true;
+    }
+    if (!hit) return;
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+/* ---- 面板 ---- */
+function closeSheets(){
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+}
+function showTerm(i){
+  const t = TERMS[i];
+  if (!t) return;
+  closeSheets();
+  document.getElementById('term-title').textContent = t.k[0];
+  document.getElementById('term-body').innerHTML =
+    (t.en ? '<span class="en">' + t.en + '</span>' : '') + t.d;
+  document.getElementById('sheet-term').classList.add('open');
+}
+function openGlossary(){
+  openSearch();
+  document.getElementById('q').value = '';
+  runSearch();
+}
+function openSearch(){
+  closeSheets();
+  document.getElementById('sheet-search').classList.add('open');
+  setTimeout(() => document.getElementById('q').focus(), 60);
+}
+
+/* ---- 搜索：术语 + 全文 ---- */
+let CORPUS = null;
+function buildCorpus(){
+  if (CORPUS) return CORPUS;
+  CORPUS = [];
+  document.querySelectorAll('.lesson, .section').forEach(el => {
+    const h = el.querySelector('h2');
+    const label = el.classList.contains('lesson')
+      ? (el.querySelector('.today-tag') ? el.querySelector('.today-tag').textContent.split('·').slice(0,2).join('·').trim() : 'Day')
+      : '知识全览';
+    el.querySelectorAll('p, li, td, h3').forEach(node => {
+      const txt = node.textContent.replace(/\s+/g,' ').trim();
+      if (txt.length > 12) CORPUS.push({tag: label, title: h ? h.textContent : '', txt, el});
+    });
+  });
+  return CORPUS;
+}
+
+function runSearch(){
+  const q = document.getElementById('q').value.trim();
+  const box = document.getElementById('hits');
+  box.innerHTML = '';
+
+  // 无输入 → 显示完整术语表
+  if (!q){
+    box.innerHTML = '<div class="hit-s" style="margin-bottom:10px">共 ' + TERMS.length + ' 条术语，点击查看。也可以直接输入关键词搜全站内容。</div>';
+    TERMS.forEach((t,i) => {
+      const d = document.createElement('div');
+      d.className = 'hit';
+      d.onclick = () => showTerm(i);
+      d.innerHTML = '<div class="hit-t">' + t.k[0] + '</div><div class="hit-s">' + (t.en || '') + '</div>';
+      box.appendChild(d);
+    });
+    return;
+  }
+
+  const lq = q.toLowerCase();
+  const out = [];
+
+  TERMS.forEach((t,i) => {
+    if (t.k.some(k => k.toLowerCase().includes(lq)) || (t.en||'').toLowerCase().includes(lq))
+      out.push({type:'term', i, t});
+  });
+
+  buildCorpus().forEach(c => {
+    const pos = c.txt.toLowerCase().indexOf(lq);
+    if (pos > -1) out.push({type:'text', c, pos});
+  });
+
+  if (!out.length){
+    box.innerHTML = '<div class="empty">没搜到「' + q + '」<br><br>这个词页面里还没写到——<br>可以让 Claude 补进来。</div>';
+    return;
+  }
+
+  out.slice(0, 60).forEach(r => {
+    const d = document.createElement('div');
+    d.className = 'hit';
+    if (r.type === 'term'){
+      d.onclick = () => showTerm(r.i);
+      d.innerHTML = '<div class="hit-tag">术语</div><div class="hit-t">' + r.t.k[0] + '</div><div class="hit-s">' + (r.t.en||'') + '</div>';
+    } else {
+      const s = Math.max(0, r.pos - 40);
+      const raw = (s > 0 ? '…' : '') + r.c.txt.slice(s, s + 150) + '…';
+      const safe = raw.replace(/[<>&]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[ch]));
+      const hl = safe.replace(new RegExp('(' + esc(q) + ')', 'gi'), '<mark>$1</mark>');
+      d.onclick = () => {
+        closeSheets();
+        if (r.c.el.classList.contains('lesson')){
+          document.querySelectorAll('.lesson').forEach(e => e.classList.add('hide'));
+          r.c.el.classList.remove('hide');
+        } else if (document.getElementById('mode-overview').classList.contains('hide')){
+          switchModeTo('overview');
+        }
+        r.c.el.scrollIntoView({behavior:'smooth', block:'start'});
+      };
+      d.innerHTML = '<div class="hit-tag">' + r.c.tag + '</div><div class="hit-t">' + r.c.title + '</div><div class="hit-s">' + hl + '</div>';
+    }
+    box.appendChild(d);
+  });
+}
+
+/* 供搜索结果切到全览模式用 */
+function switchModeTo(mode){ switchMode(mode); }
+
+/* ---- 事件绑定 ---- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('.term');
+  if (t) { showTerm(+t.dataset.i); return; }
+  if (!e.target.closest('.sheet') && !e.target.closest('.tools')) closeSheets();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheets();
+  if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('term'))
+    showTerm(+document.activeElement.dataset.i);
+  if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    e.preventDefault(); openSearch();
+  }
+});
+
+document.querySelectorAll('.lesson, .section').forEach(linkTerms);
+</script>
+
+</body>
+</html>
