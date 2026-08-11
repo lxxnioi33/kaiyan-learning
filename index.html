@@ -705,21 +705,68 @@ body {
   gap: 10px;
 }
 .tool-btn {
-  width: 50px; height: 50px;
-  border-radius: 50%;
-  border: 1px solid var(--border-hi);
-  background: var(--panel);
-  color: var(--ink);
-  font-size: 19px;
+  height: 46px;
+  padding: 0 18px 0 15px;
+  border-radius: 24px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
-  box-shadow: var(--shadow);
+  box-shadow: 0 6px 22px rgba(255,107,61,0.4);
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
   transition: all 0.15s;
 }
-.tool-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-.tool-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-btn.alt {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--border-hi);
+  box-shadow: var(--shadow);
+}
+.tool-btn:hover { transform: translateY(-2px); box-shadow: 0 9px 26px rgba(255,107,61,0.5); }
+.tool-btn.alt:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 3px; }
+.tool-btn .ico { font-size: 17px; line-height: 1; }
+.tool-btn .n {
+  font-size: 11px;
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+/* 首次进入的功能提示条 */
+.tipbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, rgba(255,107,61,0.12), rgba(255,107,61,0.03));
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+.tipbar b { color: var(--ink); }
+.tipbar .demo {
+  border-bottom: 1px dashed var(--accent);
+  color: var(--ink);
+  cursor: help;
+}
+.tipbar-x {
+  margin-left: auto;
+  background: none; border: none;
+  color: var(--ink-mute);
+  font-size: 19px; cursor: pointer;
+  line-height: 1; padding: 2px 5px; border-radius: 5px;
+  flex-shrink: 0;
+}
+.tipbar-x:hover { color: var(--ink); background: var(--panel-hi); }
 
 /* Slide-up panel */
 .sheet {
@@ -869,6 +916,14 @@ body {
 </div>
 
 <div class="wrap">
+
+<div class="tipbar" id="tipbar">
+  <div>
+    正文里带橙色虚线的词（像 <span class="demo" onclick="showTermByKey('AQL')">AQL</span>、<span class="demo" onclick="showTermByKey('提单')">提单</span>）<b>点一下就能看释义</b>，不用离开这页。
+    右下角 <b>📖 术语表</b> 可以查全部，<b>🔍 搜索</b> 能搜遍所有课程内容。
+  </div>
+  <button class="tipbar-x" onclick="document.getElementById('tipbar').remove()" aria-label="关闭提示">×</button>
+</div>
 
 <!-- ==================== DAILY MODE ==================== -->
 <div id="mode-daily">
@@ -2072,8 +2127,12 @@ body {
 
 <!-- ===== Glossary layer ===== -->
 <div class="tools">
-  <button class="tool-btn" id="btn-search" onclick="openSearch()" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button>
-  <button class="tool-btn" id="btn-gloss" onclick="openGlossary()" title="术语表" aria-label="术语表">📖</button>
+  <button class="tool-btn" id="btn-gloss" onclick="openGlossary()" title="术语表" aria-label="打开术语表">
+    <span class="ico">📖</span>术语表<span class="n" id="gloss-n"></span>
+  </button>
+  <button class="tool-btn alt" id="btn-search" onclick="openSearch()" title="全站搜索（快捷键 /）" aria-label="全站搜索">
+    <span class="ico">🔍</span>搜索
+  </button>
 </div>
 
 <div class="sheet" id="sheet-term" role="dialog" aria-labelledby="term-title">
@@ -2306,6 +2365,10 @@ function openGlossary(){
   document.getElementById('q').value = '';
   runSearch();
 }
+function showTermByKey(key){
+  const i = TERMS.findIndex(t => t.k.includes(key));
+  if (i > -1) showTerm(i);
+}
 function openSearch(){
   closeSheets();
   document.getElementById('sheet-search').classList.add('open');
@@ -2362,7 +2425,9 @@ function runSearch(){
   });
 
   if (!out.length){
-    box.innerHTML = '<div class="empty">没搜到「' + q + '」<br><br>这个词页面里还没写到——<br>可以让 Claude 补进来。</div>';
+    box.innerHTML = '<div class="empty">这个站点里还没有「' + q + '」的内容。<br><br>' +
+      '目前收录的是 Phase 1（跟单全流程 Day 1–14）<br>和知识全览的 9 个章节。<br><br>' +
+      '产品、法规、研发的深度内容<br>在 Phase 2–5，尚未写入。</div>';
     return;
   }
 
@@ -2412,6 +2477,7 @@ document.addEventListener('keydown', e => {
 });
 
 document.querySelectorAll('.lesson, .section').forEach(linkTerms);
+document.getElementById('gloss-n').textContent = TERMS.length;
 </script>
 
 </body>
