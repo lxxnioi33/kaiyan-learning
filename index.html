@@ -910,8 +910,8 @@ body {
   </div>
   <div class="spacer"></div>
   <div class="progress-mini">
-    <span id="prog-text">Phase 1 · 14 / 14 已完成</span>
-    <div class="progress-mini-bar"><span id="prog-bar" style="width:100%"></span></div>
+    <span id="prog-text">Day 1-28 已完成 · Phase 1 + 2</span>
+    <div class="progress-mini-bar"><span id="prog-bar" style="width:40%"></span></div>
   </div>
 </div>
 
@@ -939,7 +939,7 @@ body {
     <span>末尾有今日行动</span>
   </div>
   <div class="today-meta" style="margin-top:10px">
-    <span style="color:var(--accent-warm)">Phase 1 · Day 1–14 全部写完，点下方路线图任意一天直接看</span>
+    <span style="color:var(--accent-warm)">Phase 1 + Phase 2 · Day 1–28 全部写完，点下方路线图任意一天直接看</span>
   </div>
 </div>
 
@@ -1753,6 +1753,775 @@ body {
   </div>
 </div>
 
+<!-- ========== DAY 15 ========== -->
+<div class="lesson hide" id="lesson-15">
+  <div class="today-tag" style="margin-bottom:14px">DAY 15 · PBM 光生物调节原理 · Phase 2 开始</div>
+  <h2>先搞清楚哪些是科学，哪些是营销</h2>
+  <p>Phase 1 讲完了流程，你现在知道一个订单怎么走完。Phase 2 换个视角：<strong>你卖的这个东西，到底是怎么起作用的。</strong></p>
+  <p>这一天最重要的不是背原理，是<strong>建立一把尺子</strong>——能分辨客户说的哪句话有依据、哪句话是他自己编的。这把尺子会保护你，也会保护公司（回想 Day 11：一句宣传语能决定整条监管路径）。</p>
+
+  <h3>主流机理假说</h3>
+  <p>红光和近红外疗法的学名叫 <strong>PBM（Photobiomodulation，光生物调节）</strong>。目前接受度最高的解释链条是：</p>
+  <ol>
+    <li>特定波长的光穿过皮肤，被细胞<strong>线粒体</strong>里的一种酶（细胞色素 c 氧化酶，<code>CCO</code>）吸收</li>
+    <li>影响线粒体的电子传递过程，导致 <strong>ATP</strong>（细胞的能量货币）生成、活性氧（<code>ROS</code>）和一氧化氮（<code>NO</code>）水平发生变化</li>
+    <li>这些变化触发下游的一系列细胞信号响应</li>
+  </ol>
+  <div class="callout warn">
+    <div class="callout-label">⚠ 请注意措辞：这是"主流假说"，不是"已定论"</div>
+    <p style="color:var(--ink)">上面这条链条被大量研究支持，但机理细节在学界仍有讨论。<strong>你在对外沟通时说"the leading proposed mechanism is..."是安全的，说"科学已证明红光能..."就越界了。</strong>这不是文字游戏——这是 FDA 和欧盟监管盯着的地方。</p>
+  </div>
+
+  <h3>证据强度分层（跟单必须知道的）</h3>
+  <table class="tbl">
+    <thead><tr><th>应用方向</th><th>研究基础</th><th>沟通时的姿态</th></tr></thead>
+    <tbody>
+      <tr><td>伤口愈合、口腔黏膜炎</td><td><span style="color:var(--success)">相对扎实</span>，有临床研究积累</td><td>可以引用文献，但仍要看你的产品是否按医疗器械注册</td></tr>
+      <tr><td>肌肉恢复、运动表现</td><td>研究较多，结果方向一致但效应量有争议</td><td>常见的 wellness 定位，措辞用"support recovery"</td></tr>
+      <tr><td>皮肤外观、胶原</td><td>有研究，但商业宣传远超研究结论</td><td>美容类最容易翻车，务必跟法规确认</td></tr>
+      <tr><td>生发</td><td>部分设备有专门的监管许可，<strong>但那是针对具体产品的，不是针对"红光"这个类别</strong></td><td>客户想借用别人的结论，要明确拒绝</td></tr>
+      <tr><td>减脂、排毒、免疫增强</td><td><span style="color:var(--accent-deep)">证据薄弱或缺失</span></td><td>这类宣称是监管高风险区</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户要你在 spec 上写 "Clinically Proven"</div>
+    <p>客户发来一版产品页文案，要求你在规格书上也这么写，"这样我们两边一致"。</p>
+    <p><strong>问题在于：</strong>"clinically proven" 指向的是"这个产品经过临床验证"。如果你们没有针对这款产品的临床数据，这句话是虚假宣传——而且它出现在<u>工厂出具的规格书</u>上，责任就有你们一份。</p>
+    <div class="verdict">回法：<code>"We can state the technical specifications we've measured and tested. Claims about clinical outcomes need to come from your side and be backed by your regulatory position — we can't put them in a factory spec sheet. Happy to provide the irradiance and wavelength test reports to support whatever claim you and your regulatory advisor land on."</code><br><br><strong>把技术数据和疗效宣称分开——这是工厂该守的线。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>"你们的产品能治好我妈的关节炎吗"</div>
+    <p>展会上、客户微信里，你迟早会被问到这种问题。<strong>不要回答"能"，也不要冷冰冰地说"我们不能宣称疗效"。</strong></p>
+    <p>可用的说法：<code>"There's research on photobiomodulation for joint discomfort, and some devices are registered as medical devices for specific indications. Our panels are sold as general wellness products, so I can't make a treatment claim. What I can tell you is exactly what the device delivers — wavelength, irradiance at distance — and your customer's physician can judge from there."</code></p>
+    <div class="verdict">诚实 + 给出你确实能提供的（数据），既守住了合规线，也没有敷衍对方。<span style="color:var(--accent-warm)">这种回答反而会让专业客户高看你一眼。</span></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>为什么工厂比品牌方更需要守这条线</div>
+    <p>品牌方在他自己的市场里承担宣传责任，出事他被罚。但如果<strong>工厂的规格书、宣传册、网站</strong>上写了疗效宣称，那么：</p>
+    <ul>
+      <li>产品的性质可能被认定为医疗器械 → 你们的出口和其他客户的项目都受影响</li>
+      <li>其他客户会拿着你的宣传册说"你们自己写的"，把责任推回来</li>
+      <li>在中国，医疗器械广告有专门的监管，工厂发布的内容同样受约束</li>
+    </ul>
+    <div class="verdict">所以这不是"帮客户忍一忍"的问题，是<strong>工厂自我保护</strong>的问题。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>打开你们公司的英文官网或产品册，找一找有没有出现 <code>treat</code>、<code>cure</code>、<code>heal</code>、<code>clinically proven</code>、<code>medical grade</code> 这类词。<strong>找到了就截图存下来</strong>——这是你可以拿去和法规同事讨论的具体问题，比泛泛地问"我们合规吗"有用得多。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 16 ========== -->
+<div class="lesson hide" id="lesson-16">
+  <div class="today-tag" style="margin-bottom:14px">DAY 16 · 波长分层图谱与穿透深度</div>
+  <h2>"穿透 5 厘米"是一句没有意义的话</h2>
+  <p>Day 15 建立了尺子。今天讲产品参数里最核心的那一个：<strong>波长</strong>。客户问的第一个技术问题几乎总是"你们是多少纳米的"。</p>
+
+  <h3>常见波长分层</h3>
+  <table class="tbl">
+    <thead><tr><th>波段</th><th>肉眼</th><th>相对穿透</th><th>典型应用方向</th></tr></thead>
+    <tbody>
+      <tr><td><strong>415nm 蓝光</strong></td><td>蓝紫</td><td>最浅，表皮</td><td>痤疮类（机理和红光不同，主要是抗菌方向）</td></tr>
+      <tr><td><strong>630–660nm 红光</strong></td><td>亮红</td><td>浅，皮肤及浅层组织</td><td>皮肤外观、浅表用途。<span style="color:var(--accent-warm)">面膜类的主力波长</span></td></tr>
+      <tr><td><strong>810–850nm 近红外</strong></td><td>几乎看不见</td><td>较深</td><td>肌肉、关节方向。<span style="color:var(--accent-warm)">全身面板必配</span></td></tr>
+      <tr><td><strong>1064nm</strong></td><td>看不见</td><td>较深，但吸收特性不同</td><td>较少见于消费级家用产品</td></tr>
+    </tbody>
+  </table>
+
+  <h3>为什么"穿透深度"是个陷阱词</h3>
+  <p>客户问"能穿透多深"，脑子里想的是一条硬边界——像水管通到某个深度。<strong>实际不是这样。</strong></p>
+  <p>光进入组织后是<strong>持续衰减</strong>的：越深剩下的能量越少，而且是快速衰减，不是走到某个深度突然停住。所以严格讲，任何"穿透 X 厘米"的说法都必须附带"在什么条件下、剩多少比例"才有意义。</p>
+  <p>而且衰减程度还取决于：<strong>组织类型（脂肪、肌肉、骨骼差异很大）、个体差异、肤色、测量方法</strong>。同一台设备在不同人身上，数字不一样。</p>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户要求"穿透 5cm 以上"，怎么回</div>
+    <p>直接说"做不到"会显得你产品不行；直接说"可以"是撒谎。正确姿势是<strong>把问题换成一个能回答的问题</strong>。</p>
+    <div class="quote">"Penetration depth isn't a hard cutoff — light attenuates continuously, and how deep meaningful energy reaches depends on tissue type, body site, and the individual. What I can give you precisely is what the device delivers at the surface: 850nm at XX mW/cm² measured at 6 inches. If your marketing needs a depth figure, that claim should be built on published literature for the wavelength and reviewed by your regulatory advisor — I'd rather give you numbers we can actually stand behind in a test report."</div>
+    <div class="verdict">这段话做了三件事：纠正了概念、给了真实可验证的数据、把宣称的责任放回它该在的地方。<strong>比"可以做到 5cm"专业一百倍。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>为什么几乎所有全身面板都是 660 + 850 双波长</div>
+    <p>不是因为这两个数字有魔力，而是产业上的合力结果：这两个波段的灯珠<strong>供应链最成熟、成本最优、可选型号最多</strong>；同时它们一浅一深，覆盖面广，营销上好讲故事（"红光管表面，近红外管深层"）。</p>
+    <p>结果就是它成了事实标准。客户拿竞品来对比时，几乎都是这个组合。</p>
+    <div class="verdict">对跟单的意义：客户如果要求一个<strong>非主流波长</strong>（比如 630 或 810 的某个特定值），先别答应——回去问采购这个波长的灯珠<span style="color:var(--accent-warm)">有没有现货、起订量多少、交期多长</span>（Day 8 的长交期物料）。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>标称波长 ≠ 实测波长</div>
+    <p>灯珠标称 660nm，实测峰值可能落在一个区间里，不同批次还会漂移。而且波长会随<strong>结温</strong>变化——灯珠越热，峰值越容易偏移。</p>
+    <p>所以 Day 6 说样品确认要看光谱图不是看颜色，Day 10 说批量要测波长峰值——就是防这个。</p>
+    <div class="verdict">客户如果要求"660nm ± 很小的范围"，这是个<strong>成本信号</strong>：意味着要更严的灯珠分档（bin），价格和交期都会上去。报价前必须确认（Day 4 的六件事之外，这算第七件）。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找工程要一份你们主力产品的<strong>光谱图</strong>（横轴波长、纵轴强度的那张图）。看看峰值到底在哪、峰有多宽。<strong>这张图以后可以直接发给技术型客户</strong>，比任何话术都有说服力。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 17 ========== -->
+<div class="lesson hide" id="lesson-17">
+  <div class="today-tag" style="margin-bottom:14px">DAY 17 · 辐照度 vs 剂量的科学</div>
+  <h2>不是越强越好——这是这个行业最贵的误解</h2>
+  <p>Day 16 讲了波长（用哪种光）。今天讲强度和时间（用多少光）。<strong>整个行业的军备竞赛都发生在这个维度上，而方向可能是错的。</strong></p>
+
+  <h3>两个必须分清的量</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>辐照度 Irradiance</th><th>剂量 Dose / Fluence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>是什么</strong></td><td>单位面积上的光功率<br>（有多"强"）</td><td>单位面积上累计接收的光能量<br>（总共给了多少）</td></tr>
+      <tr><td><strong>单位</strong></td><td>mW/cm²</td><td>J/cm²（焦耳每平方厘米）</td></tr>
+      <tr><td><strong>关系</strong></td><td colspan="2"><strong>剂量 = 辐照度 × 时间</strong>（注意单位换算：100 mW/cm² 照 100 秒 = 10 J/cm²）</td></tr>
+      <tr><td><strong>谁在营销里被吹</strong></td><td><span style="color:var(--accent-warm)">辐照度</span>——因为它是个能印在包装上的大数字</td><td>剂量——但它取决于用户照多久，工厂控制不了</td></tr>
+    </tbody>
+  </table>
+
+  <h3>双相剂量反应（Biphasic Dose Response）</h3>
+  <p>这是 PBM 领域一个被广泛讨论的现象：<strong>剂量和效果的关系不是单调递增的。</strong>太少没作用，到某个区间效果最好，<span style="color:var(--accent-warm)">再往上加，效果反而可能下降</span>。常被形容成一条倒 U 型曲线。</p>
+  <div class="callout warn">
+    <div class="callout-label">⚠ 这直接推翻了"功率越大越好"的营销逻辑</div>
+    <p style="color:var(--ink)">如果这个现象成立，那么<strong>一台辐照度极高的设备，配上用户"我要效果好所以多照一会儿"的习惯，可能反而落在曲线下降的那一侧。</strong><br><br>但市场竞争仍然在比谁的 mW/cm² 数字大——因为这个数字好懂、好比、好印在 Amazon 页面上。这是行业现状，你要知道它，但不必假装它科学。</p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户要求 200 mW/cm²，你该先问什么</div>
+    <p>不要立刻去问工程"能不能做到"。先问客户三个问题：</p>
+    <ol>
+      <li><strong>"At what distance?"</strong>（Day 6 的老问题。贴面测和 6 英寸测差好几倍，不问清楚等于没聊）</li>
+      <li><strong>"Measured how?"</strong>（用什么设备、什么方法测的？行业里不同测法结果差异很大）</li>
+      <li><strong>"What's driving that number — a competitor's spec sheet?"</strong>（十有八九是。那就要确认竞品那个数字是在什么条件下测的）</li>
+    </ol>
+    <div class="verdict">很多时候问完这三句，客户会发现他要对标的那个数字本身就不可比。<strong>你帮他省了一次错误的产品决策，这比接下一个做不到的需求有价值得多。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>高辐照度的隐性代价</div>
+    <p>客户坚持要更高的辐照度，工厂能做——但代价链条是这样的：</p>
+    <p>加更多/更强的灯珠 → <strong>发热大幅上升</strong> → 需要更强的散热（更厚的铝基板、加风扇）→ 重量和成本上升、可能产生噪音 → 电源功率要求上升 → 认证项目更复杂 → 结温升高还会导致<strong>波长漂移和寿命下降</strong>（Day 16 讲过）。</p>
+    <div class="verdict">跟单要能把这条链条讲给客户听：<code>"We can push irradiance higher, but here's what comes with it — added weight, a fan (and fan noise), higher BOM cost, and more thermal stress on the LEDs. Want me to quote both versions so you can see the trade-off?"</code><br><br><strong>给两个报价，让客户自己选，比替他决定好。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>说明书上的使用时长，是个合规问题</div>
+    <p>既然剂量 = 辐照度 × 时间，那么说明书上写"每次使用 10–20 分钟"就不只是使用建议——<strong>它实际上决定了用户接受的剂量。</strong></p>
+    <p>如果产品辐照度很高，说明书还写"可长时间使用"，这在光生物安全评估（<code>IEC 62471</code>，Day 11 提过）上可能出问题，尤其是眼睛暴露的场景。</p>
+    <div class="verdict">客户改说明书里的使用时长时，<strong>跟单要意识到这不是文案改动，是可能影响安全评估的改动</strong>，要拉工程和法规确认。这是个很容易被当成小事放过去的点。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>拿你们一款产品，用「辐照度 × 时间 = 剂量」算一次：如果标称 100 mW/cm²，说明书建议照 10 分钟（600 秒），剂量就是 <strong>0.1 W/cm² × 600s = 60 J/cm²</strong>。<strong>记住这个换算</strong>——客户跟你聊 J/cm² 时你就不会懵。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 18 ========== -->
+<div class="lesson hide" id="lesson-18">
+  <div class="today-tag" style="margin-bottom:14px">DAY 18 · 连续光 vs 脉冲光</div>
+  <h2>脉冲是真卖点还是伪卖点</h2>
+  <p>Day 17 讲了强度和剂量。今天讲光的<strong>时间结构</strong>——一直亮着，还是一闪一闪的。</p>
+
+  <h3>两种模式</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>连续光 CW（Continuous Wave）</th><th>脉冲光 Pulsed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>怎么工作</strong></td><td>通电期间持续输出</td><td>按设定频率快速开关</td></tr>
+      <tr><td><strong>关键参数</strong></td><td>就一个辐照度</td><td>频率（Hz）、占空比（duty cycle）、峰值功率</td></tr>
+      <tr><td><strong>发热</strong></td><td>较高</td><td>同等峰值下平均功率更低，<span style="color:var(--success)">发热可控</span></td></tr>
+      <tr><td><strong>成本</strong></td><td>驱动简单，便宜</td><td>驱动更复杂，贵一些</td></tr>
+      <tr><td><strong>营销价值</strong></td><td>朴素</td><td><span style="color:var(--accent-warm)">好讲故事</span>，容易做差异化</td></tr>
+    </tbody>
+  </table>
+
+  <h3>关于"脉冲更有效"的现状</h3>
+  <div class="callout warn">
+    <div class="callout-label">⚠ 诚实版本</div>
+    <p style="color:var(--ink)">脉冲是否比连续光更有效，<strong>学界仍有争议，没有形成统一结论</strong>。有研究报告脉冲在某些条件下有优势，也有研究没发现差异。而且"脉冲"本身是一大类——不同频率、不同占空比，差别很大，很难一概而论。<br><br>所以商业上你会看到大量"pulsed technology"的宣传，其证据基础比宣传口径弱。<strong>你需要知道这一点，才不会在客户面前把营销话术当科学复述。</strong></p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户拿竞品的 "10Hz Pulsing" 来问</div>
+    <p>客户："竞品有 10Hz 脉冲功能，我们能不能也加？"</p>
+    <p>三层回答，逐层深入：</p>
+    <p><strong>① 技术上：</strong>能加，主要是驱动电路和固件的事，成本增加有限。<br><strong>② 商业上：</strong>确实是个能写在页面上的差异点，客户竞争需要就做。<br><strong>③ 诚实提醒：</strong><code>"Worth knowing — the evidence that pulsing outperforms continuous output is mixed, and it varies a lot by frequency. If it's a marketing differentiator, that's a fine reason. Just be careful how the claim is worded on your listing."</code></p>
+    <div class="verdict">不要因为证据不足就劝客户别做——<strong>这是他的商业决策</strong>。你的价值是让他<u>知情</u>地做决策，而不是替他决定。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>脉冲和 flicker 的区别（很多人搞混）</div>
+    <p><strong>脉冲</strong>是有意设计的、参数受控的开关。<strong>Flicker（闪烁）</strong>是电源设计不良导致的非预期波动。</p>
+    <p>但对用户来说，两者可能都表现为"看起来在闪"。所以：</p>
+    <ul>
+      <li>做脉冲产品时，<strong>要能说清楚频率和占空比</strong>，否则评测博主测出波形会认为你是 flicker 缺陷</li>
+      <li>连续光产品测出波动，那就是真缺陷（Day 10 的检测项）</li>
+    </ul>
+    <div class="verdict">客户如果收到"你们的灯在闪"的投诉，跟单第一步要问的是：<strong>这款有没有脉冲功能？用户是不是开着脉冲模式？</strong>——先分清是功能还是缺陷，再进 Day 13 的客诉流程。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>占空比藏着一个报价陷阱</div>
+    <p>客户要求"脉冲模式下 100 mW/cm²"。这句话有歧义：</p>
+    <p><strong>是峰值 100，还是平均 100？</strong>如果占空比是 50%，峰值 100 的平均只有 50。要做到<u>平均</u> 100，峰值就得 200——灯珠和驱动的要求完全不同，成本差一大截。</p>
+    <div class="verdict">必问：<code>"Is that 100 mW/cm² peak or time-averaged? And at what duty cycle?"</code><br><br>这类"参数歧义"是 OEM 报价里最容易亏钱的地方——<strong>和 Day 5 的 EXW/DDP 口径问题是同一类错误。</strong></div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>查一下你们现有产品有没有脉冲功能。如果有，问工程要三个数：<strong>频率范围、占空比、峰值 vs 平均辐照度</strong>。如果没有，问一句"加脉冲大概要增加多少成本"——这个答案迟早会有客户问你。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 19 ========== -->
+<div class="lesson hide" id="lesson-19">
+  <div class="today-tag" style="margin-bottom:14px">DAY 19 · 灯珠封装与"瓦数"的真相</div>
+  <h2>"300 颗 5W 灯珠 = 1500W" 是这个行业最普遍的谎言</h2>
+  <p>Day 18 讲完光的时间结构，今天进入硬件本身。<strong>先拆掉一个几乎所有客户都会踩的坑：瓦数。</strong></p>
+
+  <h3>三个"瓦"，完全不是一回事</h3>
+  <table class="tbl">
+    <thead><tr><th>说的是</th><th>含义</th><th>典型关系</th></tr></thead>
+    <tbody>
+      <tr><td><strong>灯珠标称功率</strong></td><td>灯珠规格书上的"5W"，指它<u>能承受</u>的电功率，不代表实际这么驱动</td><td>实际驱动电流常低于额定，为了寿命和散热</td></tr>
+      <tr><td><strong>整机输入电功率</strong></td><td>插座上实际消耗的电，能用功率计直接测</td><td><span style="color:var(--accent-warm)">这是唯一诚实可查的数字</span></td></tr>
+      <tr><td><strong>光输出功率</strong><br>（辐射通量）</td><td>真正发出去的光能量，单位也是 W</td><td>只是输入电功率的<strong>一部分</strong>，其余变成热</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">所以"300 颗 × 5W = 1500W"这种算法，把<u>灯珠额定值</u>当成了<u>整机功率</u>，再暗示成<u>光输出</u>——<strong>三重错位</strong>。实际整机可能只消耗几百瓦，真正输出的光功率更少。</p>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 一句话戳破它</div>
+    <p style="color:var(--ink)"><code>"Add up the LED ratings and you get a number that has nothing to do with what the device actually draws or emits. The two numbers worth comparing are measured wall power and irradiance at a stated distance. Happy to give you both."</code><br><br>这句话能让你在技术型客户面前立刻建立可信度。</p>
+  </div>
+
+  <h3>常见封装形式</h3>
+  <table class="tbl">
+    <thead><tr><th>形式</th><th>特点</th><th>常见用途</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SMD 5050 / 3535</strong><br>表面贴装</td><td>数字指尺寸（5.0×5.0mm / 3.5×3.5mm）。供应链成熟、成本低、易于自动化贴片</td><td>面板、面膜的主流选择</td></tr>
+      <tr><td><strong>双芯片 / 多芯片</strong><br>Dual-chip</td><td>一颗灯珠里封两种波长（如 660+850），省空间、混光更均匀</td><td>双波长面板常用</td></tr>
+      <tr><td><strong>COB</strong><br>板上芯片</td><td>多颗裸芯片直接封在基板上，功率密度高</td><td>需要高强度小面积的场景</td></tr>
+      <tr><td><strong>分立式大功率</strong></td><td>单颗功率大，需配透镜和强散热</td><td>专业级、高辐照度机型</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>双芯片 vs 分开排布，客户会问的</div>
+    <p>客户："用双芯片灯珠好还是 660 和 850 分开排？"</p>
+    <p><strong>双芯片：</strong>两个波长从同一点发出，混光更均匀，用户体感更"融合"；节省 PCB 空间。缺点是选型受限、单颗成本高，且两个波长的比例被封装固定死了。</p>
+    <p><strong>分开排布：</strong>可以自由调配比例（比如客户想要 2:1 而不是 1:1），灯珠选型灵活、成本可控。缺点是排布不当会出现"红一片、看不见的一片"的分布差异。</p>
+    <div class="verdict">跟单该问客户的是：<strong>"Do you need to control the ratio between the two wavelengths?"</strong> 需要调比例 → 分开排；不需要且看重均匀度 → 双芯片。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>客户要求换成"更好的进口灯珠"</div>
+    <p>客户听说某国际品牌的灯珠更好，要求换。跟单要能问出真正的需求：</p>
+    <ul>
+      <li><strong>是波长一致性问题吗？</strong>（那是 bin 分档的事，同品牌选更严的档也能解决，Day 16）</li>
+      <li><strong>是光衰问题吗？</strong>（关注寿命数据和结温设计，Day 20）</li>
+      <li><strong>还是营销需要？</strong>（页面上写某品牌灯珠确实能卖货——那这是合理的商业需求，直接报价就行）</li>
+    </ul>
+    <div class="verdict">三种情况的解法完全不同，成本差异也很大。<strong>不问清楚就直接报"换某品牌加多少钱"，是在替客户花冤枉钱。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>灯珠是长交期物料里最刺头的一个</div>
+    <p>回想 Day 8：特定波长的特定 bin 可能没现货、可能起订量大于你的整机订单量。灯珠还有个额外麻烦——<strong>换批次可能导致波长峰值和亮度轻微变化</strong>，而客户已经封了金样（Day 6）。</p>
+    <div class="verdict">所以大单要么<strong>一次性备齐同批次灯珠</strong>，要么在质量协议里事先约定好可接受的批次间差异范围。这件事跟单要在下单时就提出来，不要等到验货时才发现两批货颜色不太一样。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>拿一款你们的产品，问工程三个数：<strong>① 灯珠型号和封装尺寸 ② 整机实测输入功率 ③ 单颗灯珠实际驱动电流是额定的多少</strong>。第三个数字能看出工厂是保守设计（寿命长）还是激进设计（数字好看）。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 20 ========== -->
+<div class="lesson hide" id="lesson-20">
+  <div class="today-tag" style="margin-bottom:14px">DAY 20 · PCB 布点与散热逻辑</div>
+  <h2>热，是这个产品所有问题的共同源头</h2>
+  <p>Day 19 认识了灯珠。今天讲它们装在什么上面、怎么排、热往哪走。<strong>散热做不好，波长会漂、亮度会衰、寿命会短、外壳会烫——全是客诉。</strong></p>
+
+  <h3>基板选型</h3>
+  <table class="tbl">
+    <thead><tr><th>类型</th><th>导热能力</th><th>成本</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FR4</strong><br>普通玻纤板</td><td>差</td><td>低</td><td>低功率、灯珠稀疏的产品（部分面膜）</td></tr>
+      <tr><td><strong>铝基板 MCPCB</strong><br>金属芯 PCB</td><td><span style="color:var(--success)">好</span></td><td>中</td><td><span style="color:var(--accent-warm)">面板类主流</span>，热从灯珠底部直接导到铝层</td></tr>
+      <tr><td><strong>铝基板 + 散热结构</strong></td><td>最好</td><td>高</td><td>高辐照度机型，可能还要加鳍片或风扇</td></tr>
+    </tbody>
+  </table>
+
+  <h3>热的连锁反应</h3>
+  <p>灯珠工作时，输入的电能只有一部分变成光，其余变成热。热积在灯珠的 PN 结上，形成<strong>结温（Junction Temperature, Tj）</strong>。结温上去之后：</p>
+  <ol>
+    <li><strong>光输出下降</strong>——同样的电流，越热发出的光越少（热衰减）</li>
+    <li><strong>波长漂移</strong>——峰值波长随温度偏移（Day 16 提过）</li>
+    <li><strong>寿命缩短</strong>——这是最贵的一条，因为它在保修期内才暴露</li>
+    <li><strong>外壳发烫</strong>——直接的用户体验和安全问题</li>
+  </ol>
+  <div class="callout warn">
+    <div class="callout-label">⚠ 为什么这对跟单很重要</div>
+    <p style="color:var(--ink)">上面四条里，<strong>前三条在验货时都测不出来</strong>——新机器刚通电几分钟，一切正常。它们要在用户手里跑几个月才显形，那时候就是 Day 13 的批量客诉，而且是"同批次集中出现同一故障模式"那一档。<br><br>所以 Day 10 的检测项里有"连续工作 20–30 分钟后测温升"——<strong>那不是走形式，那是唯一能在出厂前抓到这类问题的机会。</strong></p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>为什么面板中间比边缘热、也比边缘亮</div>
+    <p>物理上很直观：中心区域的灯珠<strong>四周都被其他灯珠包围</strong>，热散不出去，而边缘的灯珠有一侧朝外。同时中心点接收到周围多颗灯珠的光叠加，所以辐照度也更高。</p>
+    <p>结果就是：<strong>中心最热、最亮，边缘最凉、最暗。</strong></p>
+    <div class="verdict">这解释了 Day 10 那个"辐照度一致性"检测项的意义，也解释了为什么客户宣传的辐照度数字通常是<u>中心点</u>测的。客户问"这个数字是哪里测的"，诚实回答"center point at 6 inches"——<strong>并主动提供边缘的数字，会让你显得格外可信。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>灯珠间距（pitch）的取舍</div>
+    <p>灯珠排得密：辐照度高、看起来"料足"、但热集中、成本高。<br>灯珠排得疏：散热好、成本低、但辐照度低、可能出现明显的"点阵感"（用户能看到一颗颗亮点而不是一片光）。</p>
+    <div class="verdict">这是个设计权衡，没有标准答案。跟单要能把权衡讲清楚：<code>"Tighter LED spacing gives higher irradiance and a more uniform look, but it concentrates heat and raises BOM cost. Looser spacing runs cooler and cheaper but the light can look dotty. Where do you want to land?"</code></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>风扇：一个会引发客诉的决定</div>
+    <p>高功率面板往往需要风扇。但风扇带来三个新问题：<strong>噪音</strong>（用户在放松场景使用，噪音特别敏感）、<strong>故障点</strong>（风扇是全机最容易坏的活动部件）、<strong>进灰</strong>。</p>
+    <p>Amazon 评论里"the fan is loud"是这类产品的高频差评。</p>
+    <div class="verdict">如果客户要高辐照度又要静音，这是个真实的工程冲突，<strong>要早说不要晚说</strong>。可讨论的方向：降低功率密度用被动散热、用更好的风扇、或者接受噪音但在页面上诚实标注分贝值（很多用户能接受，只要没被意外惊到）。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找一台你们的样机，开机连续跑 20 分钟，<strong>用手摸摸外壳的中心和边缘</strong>，感受温差。如果办公室有测温枪就更好。<strong>亲手感受过的东西，你跟客户讲起来会完全不一样。</strong></p>
+  </div>
+</div>
+
+<!-- ========== DAY 21 ========== -->
+<div class="lesson hide" id="lesson-21">
+  <div class="today-tag" style="margin-bottom:14px">DAY 21 · 光学结构 · 透镜、扩散与面罩</div>
+  <h2>同一块灯板，配不同光学件，是两个产品</h2>
+  <p>Day 20 把灯珠装好了、热管住了。今天讲光出来之后<strong>怎么被塑形</strong>——这是最容易被跟单忽略、但对最终体验影响极大的一层。</p>
+
+  <h3>透镜角度的取舍</h3>
+  <table class="tbl">
+    <thead><tr><th>光束角</th><th>光的形态</th><th>辐照度</th><th>覆盖面积</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td><strong>窄角（约 30°）</strong></td><td>集中，像手电</td><td><span style="color:var(--success)">高</span></td><td>小</td><td>定点使用、追求高数字的机型</td></tr>
+      <tr><td><strong>中角（约 60°）</strong></td><td>较均衡</td><td>中</td><td>中</td><td>多数全身面板的折中选择</td></tr>
+      <tr><td><strong>宽角（90°+）</strong></td><td>发散，柔和</td><td><span style="color:var(--accent-deep)">低</span></td><td>大</td><td>贴近使用、面膜类</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px"><strong>核心矛盾：辐照度和覆盖面积是此消彼长的。</strong>同样的灯板，换窄角透镜，中心点的 mW/cm² 数字立刻变好看——但照到的面积变小了。</p>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 这是"参数游戏"最常发生的地方</div>
+    <p style="color:var(--ink)">竞品宣称的超高辐照度，有时不是因为灯珠更强，而是<strong>用了更窄的透镜、并在很近的距离测量</strong>。数字真实，但产品体验可能更差（照射面积小、用户要移动设备）。<br><br><strong>跟单能识破这一点，就能帮客户做出更好的判断，而不是被动跟着比数字。</strong></p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户既要高辐照度又要均匀，怎么办</div>
+    <p>这是个物理上有冲突的要求。不要硬答应，也不要简单拒绝——<strong>把它变成一个可选择的题目</strong>：</p>
+    <div class="quote">"Those two pull against each other — narrower optics raise the center reading but shrink coverage and make the falloff steeper. Three ways we can go:<br>1) Narrow optics, high center number, smaller effective area<br>2) Wider optics, lower peak, much flatter distribution<br>3) Keep the optics wide and add LED density to lift the whole curve — best result, highest cost<br>Which matters more for your listing: the headline number, or the user's actual experience across the panel?"</div>
+    <div class="verdict">最后那个问题很关键——它逼客户想清楚他到底在为什么优化。<strong>很多客户从没被问过这个问题。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>扩散板：买均匀，卖强度</div>
+    <p>在灯板前面加一层扩散板（乳白色的那层），能把一颗颗光点糊成一片柔和的光——<strong>视觉上高级很多，消除点阵感</strong>。代价是它会吸收和散射掉一部分光，辐照度下降。</p>
+    <p>所以你会看到市场上两派：面膜和美容类几乎都加扩散板（体验优先），追求参数的面板则倾向裸露灯珠（数字优先）。</p>
+    <div class="verdict">客户送来竞品说"我要这种柔和的光感"，跟单要立刻意识到：<strong>这个需求会让辐照度数字下降</strong>，要提前说明，别等样品做出来客户又说"怎么参数变低了"。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>面罩类的特殊问题：距离和贴合</div>
+    <p>面膜/面罩是贴着脸用的，这带来几个面板类没有的问题：</p>
+    <ul>
+      <li><strong>距离几乎为零</strong>——辐照度不能按 6 英寸的逻辑设计，且必须严格控温（贴着皮肤）</li>
+      <li><strong>贴合度</strong>——脸型差异大，硬壳面罩贴合差会导致某些区域距离远、剂量不足；硅胶软质贴合好但成本和工艺不同</li>
+      <li><strong>眼部防护</strong>——直接对着眼睛的光，<code>IEC 62471</code> 光生物安全评估在这里是重点，通常要设计遮光或明确要求佩戴护目镜</li>
+    </ul>
+    <div class="verdict">如果客户要做面罩类产品，<strong>眼部安全是必须最早拉法规同事进来的一项</strong>，不是等到认证阶段。这一条能救项目。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找两款你们不同的产品（最好一款有扩散板、一款没有），打开对比看光的质感差异。<strong>然后问工程：这两款的光束角分别是多少？</strong>把这个词用起来，你和工程的沟通效率会明显提升。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 22 ========== -->
+<div class="lesson hide" id="lesson-22">
+  <div class="today-tag" style="margin-bottom:14px">DAY 22 · 电源与驱动设计</div>
+  <h2>最不起眼的零件，制造最多的麻烦</h2>
+  <p>Day 21 把光塑好了。今天讲驱动这一切的东西——<strong>电源。它在 BOM 里不显眼，但它是 EMC 不过、flicker 差评、整机烧毁这三类事故的共同源头。</strong></p>
+
+  <h3>为什么 LED 需要"恒流"而不是"恒压"</h3>
+  <p>LED 的电流和亮度直接相关，而它的电流对电压变化极其敏感——电压升高一点点，电流可能上升很多，灯珠迅速过热损坏。所以 LED 驱动几乎都是<strong>恒流</strong>设计：把电流锁死在设定值，电压随负载自己调整。</p>
+  <p>这解释了两件事：<strong>① 为什么不能随便换电源</strong>（电流规格不匹配直接毁灯板）<strong>② 为什么调光是通过调电流或调占空比实现的</strong>（回想 Day 18 的脉冲）。</p>
+
+  <h3>外置 vs 内置</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>外置电源（适配器）</th><th>内置电源</th></tr></thead>
+    <tbody>
+      <tr><td><strong>认证</strong></td><td><span style="color:var(--success)">简单</span>——可选用已有认证的成品适配器</td><td>整机要做完整的安规和 EMC</td></tr>
+      <tr><td><strong>多国销售</strong></td><td>换个适配器即可（插头/电压不同）</td><td>要设计宽压输入，或做多个版本</td></tr>
+      <tr><td><strong>外观与体验</strong></td><td>多一个"砖头"，用户体验略差</td><td><span style="color:var(--accent-warm)">更整洁高级</span></td></tr>
+      <tr><td><strong>散热</strong></td><td>热量在机外</td><td>热量在机内，加重 Day 20 的散热压力</td></tr>
+      <tr><td><strong>维修</strong></td><td>坏了寄个适配器就行，<span style="color:var(--success)">售后成本极低</span></td><td>坏了整机返修（Day 13 的 RMA 成本）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>换电源供应商导致 EMC 不过</div>
+    <p>产品早已通过认证，量产半年后采购为了降本换了一家电源供应商，"参数一模一样、便宜不少"。结果客户在欧盟做市场抽检时 EMC 超标。</p>
+    <p>原因：<strong>EMC 表现取决于电源内部的具体电路和滤波元件，不是看规格书上的电压电流。</strong>参数相同不等于电磁特性相同。</p>
+    <div class="verdict">这属于 Day 13 说的批量性问题，而且是最难解释的一种——因为"我们什么都没改"。<br><br><strong>跟单要记住的规则：电源、驱动、外壳材料这三样发生任何变更，都要走 ECR/ECO 流程并评估是否需要重新测试。</strong>不能当成普通的采购替换。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>Flicker 是从这里来的</div>
+    <p>Day 10 和 Day 18 都提到 flicker。它的物理来源就在电源：交流电整流成直流后，如果滤波不充分，输出会带有<strong>残余波动</strong>，灯珠亮度随之波动。</p>
+    <p>成本压得越狠、滤波电容用得越省，flicker 越明显。这是典型的"省下来的钱会在评论区还回去"。</p>
+    <div class="verdict">客户如果特别在意 flicker（做欧美市场、面向评测的品牌都会在意），<strong>这是一个要在报价阶段就说清楚的成本项</strong>，不是免费的品质。可以主动提：<code>"If low flicker matters for your reviews, we should spec the driver accordingly — it's a real cost line, but much cheaper than a bad review cycle."</code></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>多国销售的电压陷阱</div>
+    <p>美国 120V / 欧洲 230V / 日本 100V，插头形态也各不相同。客户说"我们要卖美国和欧洲"，如果只按一个电压设计，另一个市场直接不能用。</p>
+    <p>常见解法是用<strong>宽压输入</strong>的电源（100–240V 通用），只换插头。这几乎是行业标配，但仍要在 PI 里写清楚<strong>配哪种插头、配几个</strong>。</p>
+    <div class="verdict">这条回扣 Day 4 的"报价前必问六件事"里的市场问题——<strong>市场不只决定认证路径，也决定电源规格和插头配置。</strong>装箱清单里少配一个插头，客户收到货就得重新发一批。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>拿起你们产品的电源适配器，看上面的标签：<strong>输入电压范围、输出电压电流、有哪些认证标志（CE / FCC / PSE / CCC）</strong>。这块小小的标签上写着这个产品能卖去哪些国家。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 23 ========== -->
+<div class="lesson hide" id="lesson-23">
+  <div class="today-tag" style="margin-bottom:14px">DAY 23 · 智能化 · App / 蓝牙 / Wi-Fi 的真实代价</div>
+  <h2>"加个蓝牙"是一句几百万的话</h2>
+  <p>Day 22 讲了电，今天讲信号。客户越来越常说"我们想要一个 App"——<strong>这句话背后的代价，远超他和你的想象。</strong></p>
+
+  <h3>加一个无线模块，会触发什么</h3>
+  <table class="tbl">
+    <thead><tr><th>维度</th><th>会发生什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>认证</strong></td><td>欧盟要走 <code>RED</code> 无线电设备指令（Day 11）；美国要 FCC ID（比普通的 FCC 声明贵得多、慢得多）；各国还有各自的无线认证</td></tr>
+      <tr><td><strong>硬件</strong></td><td>模块成本 + 天线设计（天线布局不当会导致信号差或 EMC 问题）</td></tr>
+      <tr><td><strong>固件</strong></td><td>需要嵌入式开发和长期维护，不是一次性成本</td></tr>
+      <tr><td><strong>App</strong></td><td>iOS + Android 双端开发，且<strong>要持续跟随系统更新</strong>——苹果每年的政策变化可能让旧 App 下架</td></tr>
+      <tr><td><strong>数据合规</strong></td><td>App 收集用户数据就涉及隐私法规（欧盟 GDPR 等），需要隐私政策和合规设计</td></tr>
+      <tr><td><strong>售后</strong></td><td>新增一整类客诉："连不上"、"App 闪退"、"手机升级后不能用了"</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 最容易被低估的是"持续成本"</div>
+    <p style="color:var(--ink)">硬件是一次性的：做出来就做出来了。<strong>App 是永续的负担</strong>——手机系统每年更新，App 不维护就会坏；App 坏了，产品页面上"智能控制"的卖点就变成差评来源。<br><br>很多品牌方做了 App，两年后停止维护，结果老客户的产品"变笨"了。<strong>这个风险要在项目开始时就摆到桌面上。</strong></p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>先问客户 App 到底要干什么</div>
+    <p>客户说要 App，跟单第一步不是报价，是问用途。因为不同用途的成本差一个数量级：</p>
+    <ul>
+      <li><strong>只是开关和定时</strong> → 其实一个好的实体面板 + 遥控器就够了，成本极低，还没有连接失败的风险</li>
+      <li><strong>调节模式和强度</strong> → 蓝牙（BLE）足够，不需要 Wi-Fi，成本和认证负担小得多</li>
+      <li><strong>使用记录、进度追踪</strong> → 需要账号体系和云端，成本大幅上升，且触发数据合规</li>
+      <li><strong>远程控制、固件升级</strong> → 需要 Wi-Fi 和后台服务，是最贵的一档</li>
+    </ul>
+    <div class="verdict">话术：<code>"Before we scope this — what does the app need to do that buttons can't? If it's on/off and timing, we can do that far more reliably with hardware. If it's tracking usage over time, that's a different build and I should bring in our firmware lead."</code><br><br><strong>帮客户把需求砍到真正需要的那一档，是跟单能创造的最大价值之一。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>BLE 和 Wi-Fi 的选择</div>
+    <p><strong>BLE（低功耗蓝牙）：</strong>手机直连设备，不需要联网、不需要账号、不需要服务器。成本低、认证相对简单、隐私风险小。缺点是必须在手机旁边操作。</p>
+    <p><strong>Wi-Fi：</strong>设备连家里的路由器，可以远程控制、云端记录、远程固件升级。但需要后台服务（持续的服务器成本）、配网体验容易出问题（"连不上 Wi-Fi"是智能家居第一大客诉）、认证和隐私要求更高。</p>
+    <div class="verdict">对家用光疗设备来说，<span style="color:var(--accent-warm)">BLE 通常是更合理的选择</span>——用户本来就站在设备前面使用，远程控制没有实际意义。<strong>客户如果坚持 Wi-Fi，问他一句"用户会在不在家的时候开这台设备吗"。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>FCC ID 的时间成本会打乱排期</div>
+    <p>带无线模块的产品在美国需要 FCC ID，这涉及授权测试实验室的测试和申请流程，<strong>周期以周甚至月计</strong>。</p>
+    <p>常见的救命做法是用<strong>已经取得认证的模块</strong>（模块厂商已完成认证，整机可在一定条件下沿用）——但这有严格的使用条件（天线型号、布局等不能随意改），必须让工程和法规确认能否适用。</p>
+    <div class="verdict">回扣 Day 8：<strong>认证周期属于长交期项，要在排期时就算进去。</strong>客户说"我们赶黑五"，而无线认证还没开始，这个项目大概率赶不上——早说比晚说好。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>如果你手上有带 App 的项目，去 App Store 或 Google Play 搜一下那个 App，<strong>看用户评分和最近一次更新时间</strong>。如果评分很低或一年没更新，这就是个正在酝酿中的客诉源——也是你可以主动提醒客户的事。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 24 ========== -->
+<div class="lesson hide" id="lesson-24">
+  <div class="today-tag" style="margin-bottom:14px">DAY 24 · 品类深挖 · 全身面板</div>
+  <h2>体积大、运费贵、参数战最激烈的品类</h2>
+  <p>Day 15–23 讲的是通用技术。从今天开始进入<strong>具体品类</strong>——同样的技术，做成不同产品，商业逻辑完全不同。</p>
+  <p>先讲全身面板，因为它是 Kaiyan 这类工厂的主力，也是竞争最惨烈的地方。</p>
+
+  <h3>品类特征</h3>
+  <table class="tbl">
+    <thead><tr><th>维度</th><th>特点</th><th>对跟单的影响</th></tr></thead>
+    <tbody>
+      <tr><td><strong>体积重量</strong></td><td>大板可能一人难以搬动</td><td><span style="color:var(--accent-warm)">运费占比极高</span>，装柜效率直接影响客户落地成本（Day 5 的装箱资料在这里价值最大）</td></tr>
+      <tr><td><strong>参数竞争</strong></td><td>辐照度数字是主战场</td><td>Day 17 和 Day 21 的知识在这里全用得上</td></tr>
+      <tr><td><strong>支架/悬挂</strong></td><td>需要立式支架或门后悬挂</td><td>支架是独立的成本项和运输难题，容易在报价时漏算</td></tr>
+      <tr><td><strong>可拼接</strong></td><td>多块面板拼成更大照射面</td><td>涉及连接件、同步控制、电源分配，复杂度上一个台阶</td></tr>
+      <tr><td><strong>目标价格带</strong></td><td>从入门到高端跨度极大</td><td>报价前必须知道客户的零售定位（Day 4）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>运费能吃掉整个利润</div>
+    <p>大板体积大但重量相对不算极端，属于典型的<strong>抛货</strong>（体积重大于实际重量）。海运按体积计费时，包装设计的一点点浪费会被放大到整柜。</p>
+    <p>举例逻辑：如果外箱设计让一个 40HQ 少装十几台，按整批算下来的单台运费上升是很可观的——<strong>这笔钱足以决定客户选你还是选竞品。</strong></p>
+    <div class="verdict">所以跟单要主动做一件事：<strong>把装箱方案和整柜装载量算清楚给客户</strong>（Day 5 的第 5 行）。如果能通过调整包装多装几台，那是直接送给客户的利润，也是极强的谈判筹码。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>客户拿竞品参数来压价的标准应对</div>
+    <p>客户："XX 品牌同尺寸的面板辐照度 130，你们只有 105，但价格差不多。"</p>
+    <p>不要立刻降价或承诺提高参数。先做三个确认（Day 17 + Day 21 的组合拳）：</p>
+    <ol>
+      <li><strong>测量距离一样吗？</strong>竞品可能是 3 英寸测的</li>
+      <li><strong>测量位置一样吗？</strong>中心点 vs 平均值（Day 20 讲过中心最亮）</li>
+      <li><strong>光束角一样吗？</strong>窄透镜能拉高中心读数但缩小覆盖</li>
+    </ol>
+    <div class="verdict">话术：<code>"Happy to look at this properly. Do you know the distance and measurement point for their 130? If it's center-point at 3 inches with narrow optics and ours is center at 6 inches, those aren't comparable numbers. I can have our lab measure ours under their exact conditions so you're comparing like for like."</code><br><br><strong>主动提出"按他们的条件测一遍"——这是最有力的一招，因为它显示你不怕比。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>支架：最容易漏报的成本</div>
+    <p>报价时客户问的是"面板多少钱"，双方都聚焦在面板本身。等到样品阶段客户才说"支架呢？"——而立式支架涉及金属件、稳定性设计、独立包装，成本和运输体积都不小。</p>
+    <div class="verdict">回扣 Day 4：报价单上必须写清楚<strong>不含项</strong>。一行字：<code>"Quote covers the panel unit only. Floor stand / door hanger quoted separately."</code><br><br>这类"配件漏报"在全身面板品类里几乎是必踩的坑，写进模板就再也不会犯。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>找你们一款主力面板的<strong>装箱资料</strong>（外箱尺寸、每箱几台、一个 40HQ 装多少台）。如果没有现成的，去问跟单主管或货代。<strong>这组数字是你在全身面板品类里最有用的谈判工具。</strong></p>
+  </div>
+</div>
+
+<!-- ========== DAY 25 ========== -->
+<div class="lesson hide" id="lesson-25">
+  <div class="today-tag" style="margin-bottom:14px">DAY 25 · 品类深挖 · LED 面膜</div>
+  <h2>离脸最近的产品，安全和体验压倒参数</h2>
+  <p>Day 24 的面板是"参数产品"。面膜正好相反——<strong>它是体验产品和安全产品，参数反而不是第一位。</strong></p>
+
+  <h3>和面板的根本差异</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>全身面板</th><th>LED 面膜</th></tr></thead>
+    <tbody>
+      <tr><td><strong>使用距离</strong></td><td>数十厘米</td><td><span style="color:var(--accent-warm)">贴脸，几乎为零</span></td></tr>
+      <tr><td><strong>辐照度需求</strong></td><td>越高越好卖</td><td>不能高——贴着皮肤，安全和舒适优先</td></tr>
+      <tr><td><strong>核心卖点</strong></td><td>参数、覆盖面积</td><td>贴合度、重量、佩戴舒适、颜值</td></tr>
+      <tr><td><strong>眼部安全</strong></td><td>可要求佩戴护目镜</td><td><span style="color:var(--accent-deep)">设计层面必须解决</span>，是核心合规项</td></tr>
+      <tr><td><strong>波长</strong></td><td>660 + 850 为主</td><td>常见多波长（红/蓝/黄等），蓝光针对痤疮方向</td></tr>
+      <tr><td><strong>购买决策</strong></td><td>偏理性、比参数</td><td>偏感性、看外观和口碑</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 眼部安全是这个品类的生死线</div>
+    <p style="color:var(--ink)">光源直接对着面部（包括眼睛周围），<code>IEC 62471</code> 光生物安全评估在这里不是走个流程，是<strong>产品设计的约束条件</strong>。<br><br>常见解决方向：眼部区域不布灯珠或降低强度、设计遮光结构、随机配护目镜并在说明书中强制要求、闭眼使用的明确指引。<strong>这些必须在设计阶段就定，改不了。</strong>（Day 21 讲过）</p>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>硬壳 vs 硅胶软膜</div>
+    <p><strong>硬壳面罩：</strong>成本低、结构简单、外观可做得科技感强。但人脸差异大，硬壳无法贴合每个人——鼻梁高的、脸小的，某些区域会离脸远，剂量不均。</p>
+    <p><strong>硅胶软膜：</strong>贴合度好、佩戴舒适、可以躺着用。但材料和工艺成本高、灯珠要用柔性电路排布、可靠性设计更难（反复弯折）。</p>
+    <div class="verdict">这是这个品类最核心的产品决策。跟单要问客户的是：<strong>"零售价定在哪个带？目标用户是躺着用还是走动用？"</strong>——这两个答案基本就决定了选哪种。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>多波长是卖点也是麻烦</div>
+    <p>面膜类常做红光 + 蓝光 + 其他颜色的多模式。营销上很好讲（"七种光对应七种需求"），但工程上带来：灯珠种类增多、驱动更复杂、每种模式都要单独测试和标注参数、说明书更复杂。</p>
+    <p>而且不同波长的证据基础差异很大（Day 15 的证据分层）——<strong>蓝光针对痤疮的方向有相对明确的研究基础，某些颜色的宣称则几乎没有支撑。</strong></p>
+    <div class="verdict">跟单可以提醒客户：<code>"We can build as many color modes as you want. Just flag that the evidence base differs a lot by wavelength — your regulatory reviewer will want to look at how each mode is described on the listing."</code><br><br><strong>提醒了，责任就清晰了。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>这个品类的差评长什么样</div>
+    <p>去 Amazon 看 LED 面膜的 1–2 星评价，反复出现的是：<strong>"太重了戴不住"、"绑带勒得疼"、"和我的脸不贴合，有的地方碰不到"、"充电线接口松"、"用了没感觉"。</strong></p>
+    <p>注意——<strong>几乎没有一条是在抱怨辐照度不够高的。</strong></p>
+    <div class="verdict">这就是这个品类的真相：<span style="color:var(--accent-warm)">用户体验决定口碑，参数决定不了。</span>所以当客户在纠结把辐照度从 40 提到 45 时，跟单可以把话题引到重量、绑带和贴合上——那才是决定复购和评分的地方。这也是 Day 14 说的"从客诉里找产品线索"的实践。</div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 10 分钟</div>
+    <p>去 Amazon 搜 <code>LED face mask</code>，挑一个销量高的，<strong>专门读 1 星和 2 星评价，记下重复出现的三条抱怨</strong>。把它们加进你 Day 14 建的"客户原话库"。这是你以后做面膜项目时最实在的武器。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 26 ========== -->
+<div class="lesson hide" id="lesson-26">
+  <div class="today-tag" style="margin-bottom:14px">DAY 26 · 品类深挖 · 生发头盔</div>
+  <h2>唯一一个监管路径可能绕不开的品类</h2>
+  <p>Day 25 的面膜大多能走消费品路径。<strong>生发类不一样——这个品类的宣称天然指向"治疗"，监管风险最高。</strong></p>
+
+  <h3>为什么这个品类特殊</h3>
+  <p>面板说"缓解肌肉疲劳"、面膜说"改善肌肤外观"，都还能落在一般健康产品的范畴里。但生发产品的用户诉求就是<strong>"治疗脱发"</strong>——而脱发（尤其是雄激素性脱发）是一个明确的医学状况。</p>
+  <div class="callout warn">
+    <div class="callout-label">⚠ 回到 Day 11 的核心概念：Intended Use</div>
+    <p style="color:var(--ink)">一旦产品宣称用于治疗某种医学状况，它在多数市场就落入<strong>医疗器械</strong>的监管范畴。这个品类里确实有一些产品取得了相应的监管许可——<strong>但那是针对那些具体产品的，不能由"红光"这个类别继承。</strong><br><br>客户常见的错误想法是："别人家的头盔有认证，说明这类产品是被认可的，所以我也能这么宣传。"<strong>这个逻辑在监管上不成立。</strong></p>
+  </div>
+
+  <h3>产品形态的工程难点</h3>
+  <ul>
+    <li><strong>头部曲面贴合</strong>——比面膜更难，头型差异大，还要穿过头发到达头皮</li>
+    <li><strong>头发的遮挡</strong>——光要到达头皮，但头发会阻挡和散射，这是这个品类的物理难题</li>
+    <li><strong>重量与佩戴</strong>——顶在头上，重量敏感度极高，且要考虑重心</li>
+    <li><strong>散热</strong>——贴着头皮，温升控制比面板严格得多（Day 20）</li>
+    <li><strong>便携供电</strong>——多为电池供电，触发 <code>UN 38.3</code> 等电池运输认证（Day 11），且电池增加重量</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>客户说"我们要宣传能生发"</div>
+    <p>这是跟单会遇到的最需要谨慎的对话之一。既不能替客户做监管决定，也不能默认帮他背书。</p>
+    <div class="quote">"That claim puts the product in medical device territory in most markets — it's not something the hardware alone determines, it's how it's marketed. Some products in this category do hold clearances, but those are product-specific; they don't transfer to ours.<br><br>Two things I'd suggest: first, get your regulatory advisor to confirm the pathway for your target market before we finalize the design, because the requirements can change the build. Second, whatever claim you land on, it needs to come from your side — we'll supply the technical test data to support it."</div>
+    <div class="verdict">这段话做到了：说清风险、不替客户决定、明确责任边界、同时给出你能提供的支持。<strong>Day 15 建立的那把尺子，在这里派上最大用场。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>"照射到头皮"这件事要能讲清楚</div>
+    <p>客户或终端用户会问："头发挡着，光真的能照到头皮吗？"</p>
+    <p>诚实的答案是：<strong>头发确实会阻挡和散射一部分光，遮挡程度取决于发量、发色和长度。</strong>所以这类产品的设计通常会考虑灯珠贴近头皮、用探针式或梳齿式结构穿过头发。</p>
+    <div class="verdict">跟单能直接讲出这个物理限制，反而建立信任。<strong>回避这个问题的供应商，会在客户第一次深入尽调时露馅。</strong></div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>退货率是这个品类的商业核心指标</div>
+    <p>生发是一个<strong>见效慢、个体差异大</strong>的方向。用户买回去用了一两个月看不到明显变化，退货或差评的概率很高。</p>
+    <p>这意味着客户（品牌方）真正的痛点往往不是产品参数，而是<strong>如何管理用户预期</strong>——说明书里的使用周期建议、App 里的进度记录、包装上的期望管理文案。</p>
+    <div class="verdict">跟单如果能主动跟客户聊这个，就从"供应商"变成了"懂生意的伙伴"：<code>"Return rate is usually the make-or-break metric here. Anything we can build in — a usage log, a realistic timeline in the manual — tends to pay for itself. Want to talk through that before we lock the design?"</code></div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>问法规或品质同事一个问题：<strong>「我们做过生发类产品吗？走的是什么监管路径？」</strong>如果做过，那是宝贵的公司经验；如果没做过，那么下次有客户来问，你就知道这是个需要提前拉法规介入的项目，而不是接了再说。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 27 ========== -->
+<div class="lesson hide" id="lesson-27">
+  <div class="today-tag" style="margin-bottom:14px">DAY 27 · 品类深挖 · 红光床与红光垫</div>
+  <h2>B 端和 C 端，是两种完全不同的生意</h2>
+  <p>Day 24–26 都是个人用产品。今天这个品类跨在 B 端和 C 端之间，<strong>而这个差异改变了几乎所有商业逻辑。</strong></p>
+
+  <h3>两条分岔路</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>红光床（商用为主）</th><th>红光垫 / 毯（家用为主）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>买家</strong></td><td>健身房、美容院、诊所、水疗中心</td><td>个人消费者</td></tr>
+      <tr><td><strong>单价</strong></td><td>很高</td><td>中等</td></tr>
+      <tr><td><strong>订单量</strong></td><td><span style="color:var(--accent-warm)">量小、单值高</span></td><td>量大、单值低</td></tr>
+      <tr><td><strong>使用强度</strong></td><td>每天连续多人使用，<strong>可靠性要求极高</strong></td><td>每天一次，强度低</td></tr>
+      <tr><td><strong>售后</strong></td><td>坏了影响商家营业，<span style="color:var(--accent-deep)">响应速度是生命线</span></td><td>常规 RMA 换货</td></tr>
+      <tr><td><strong>物流</strong></td><td>超大件，可能需要拆装和现场安装</td><td>可折叠，快递可发</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>商用设备的可靠性要求完全不是一个量级</div>
+    <p>家用面板一天用 15 分钟。商用红光床可能一天连续运转数小时、服务十几位客人。<strong>同样的设计，在商用场景下的老化速度快得多。</strong></p>
+    <p>这直接影响：灯珠的降额设计（不能满额驱动）、散热余量、风扇寿命、电源余量、结构件的疲劳强度。</p>
+    <div class="verdict">跟单必须在报价前问清楚：<strong>"Is this for home use or commercial?"</strong> 如果客户拿家用产品的价格来对标商用需求，那不是价格问题，是<u>规格没对齐</u>。用商用规格报家用价格，最后一定是工厂在保修期里赔钱。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>红光垫的核心工程难题是"能折"</div>
+    <p>垫子和毯子要能卷起来收纳，这意味着灯珠必须装在<strong>柔性基板</strong>上，并且要经受反复弯折。</p>
+    <p>随之而来的失效模式：<strong>焊点在弯折处开裂</strong>、线路疲劳断裂、局部灯珠不亮。而这些故障往往在用户使用几个月后才出现——又是 Day 13 的批量性客诉。</p>
+    <div class="verdict">所以这个品类的可靠性测试要有<strong>弯折循环测试</strong>（反复弯折数千次后检查功能）。跟单要主动问 QC 有没有这一项，如果没有，这是一个明确的品质风险点。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>商用客户的采购逻辑和品牌方完全不同</div>
+    <p>做 Amazon 的品牌方关心：单价、包装、Listing 参数、退货率。<br>健身房或诊所关心：<strong>坏了多久能修好、有没有本地服务、耗电多少、能服务多少客人、投资回收期多久。</strong></p>
+    <p>如果客户是要卖给商用终端的经销商，他会把这些问题转给你。<strong>跟单如果只会讲参数，会答不上来。</strong></p>
+    <div class="verdict">可以准备的三个答案：① 关键易损件（风扇、电源、灯板模块）是否可现场更换 ② 备件供应政策 ③ 整机功耗和每次使用的电费概算。<span style="color:var(--accent-warm)">这三个答案能让你在商用项目里显得非常专业。</span></div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ 模块化设计是商用品类的关键卖点</div>
+    <p style="color:var(--ink)">如果一张红光床的灯板是模块化的——某一块坏了可以单独更换，而不是整机返厂——<strong>这对商用客户的价值极大</strong>，因为它把"停业数周"变成"停业半天"。<br><br>这是个可以主动向客户提出的设计建议，也是 Day 14 说的"跟单捕捉产品机会"的典型场景。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 5 分钟</div>
+    <p>问工程一个问题：<strong>「我们的产品，如果某一块灯板坏了，能单独换吗？还是要整机返修？」</strong>这个答案对家用产品影响不大，但如果你以后接到商用询盘，它就是决定性的。</p>
+  </div>
+</div>
+
+<!-- ========== DAY 28 ========== -->
+<div class="lesson hide" id="lesson-28">
+  <div class="today-tag" style="margin-bottom:14px">DAY 28 · 竞品拆解方法论 · Phase 2 收官</div>
+  <h2>不用拆开，也能读懂一台竞品</h2>
+  <p>Phase 2 讲了机理、参数、硬件、品类。<strong>今天把它们串成一个可重复的动作：拿到一台竞品或一份竞品资料，你能从中读出什么。</strong></p>
+  <p>这个能力有两个用处：客户拿竞品来问你时你能接住；公司要做新品时你能提供别人给不了的情报。</p>
+
+  <h3>第一层 · 不拆机，只看公开信息</h3>
+  <table class="tbl">
+    <thead><tr><th>看什么</th><th>能推出什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>标称辐照度 + 测量距离</strong></td><td>没写距离的，基本可判断是营销数字（Day 17）</td></tr>
+      <tr><td><strong>波长组合</strong></td><td>是不是 660+850 标配？有非主流波长说明有特定设计意图（Day 16）</td></tr>
+      <tr><td><strong>整机功耗</strong></td><td>能反推真实的灯珠驱动水平——比"灯珠瓦数总和"可信得多（Day 19）</td></tr>
+      <tr><td><strong>灯珠数量和排布照片</strong></td><td>数一数、量一量间距，能估出功率密度和散热压力（Day 20）</td></tr>
+      <tr><td><strong>有没有风扇 / 分贝标注</strong></td><td>有风扇 = 高功率密度；标了分贝 = 他们知道这是痛点（Day 20）</td></tr>
+      <tr><td><strong>有没有扩散板</strong></td><td>体验优先 vs 参数优先的路线选择（Day 21）</td></tr>
+      <tr><td><strong>宣称用语</strong></td><td>用 treat/cure 还是 support/promote，能看出他们的监管定位（Day 11 / Day 15）</td></tr>
+      <tr><td><strong>认证标志</strong></td><td>有没有 FCC ID（说明带无线）、CE 覆盖哪些指令（Day 11 / Day 23）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>第二层 · 用户评论里的工程情报</h3>
+  <p>Day 14 讲过从客诉里找产品机会。竞品的差评是<strong>免费的、真实的、大规模的用户测试报告</strong>。重点看：</p>
+  <ul>
+    <li><strong>"用了三个月不亮了"</strong> → 散热或驱动降额设计不足（Day 20 / Day 22）</li>
+    <li><strong>"风扇太吵"</strong> → 功率密度和噪音的取舍失败</li>
+    <li><strong>"支架不稳/装不上"</strong> → 结构件是他们的弱项，这是你的机会（Day 24）</li>
+    <li><strong>"闪得眼睛难受"</strong> → flicker，电源省了成本（Day 22）</li>
+    <li><strong>"App 连不上"</strong> → 智能化做得仓促（Day 23）</li>
+    <li><strong>"比想象中小/暗"</strong> → 页面参数和实际体验有落差</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-head"><span class="num">1</span>一次完整的竞品分析长什么样</div>
+    <p>客户发来一个竞品链接说"我要做得比它好"。不要回"没问题"，而是回一份结构化的分析：</p>
+    <p><strong>① 参数可比性核实</strong>——他们的数字在什么条件下测的，和我们的可比吗<br><strong>② 硬件推断</strong>——从功耗和灯珠数推断他们的设计取向（保守 vs 激进）<br><strong>③ 差评聚类</strong>——列出重复出现的三条抱怨，标明每条对应的工程原因<br><strong>④ 差异化建议</strong>——基于上面三条，指出两三个"低成本但能明显超越"的点</p>
+    <div class="verdict">第 ④ 条是关键：<strong>与其在辐照度上打成本战，不如在他们的差评上做文章。</strong>比如竞品普遍风扇吵，那么做一个静音版本的价值，可能远高于把 105 提到 115。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">2</span>要不要真的买一台拆开</div>
+    <p>如果项目金额够大，值得。拆机能看到公开信息看不到的：灯珠的实际型号和丝印、基板类型（铝基板还是 FR4）、电源品牌和规格、结构件的用料和工艺水平、装配质量（走线、点胶、螺丝）。</p>
+    <div class="verdict">但要注意边界：<strong>竞品拆解用于了解技术水平和寻找差异化方向是正常的行业行为；直接复制受专利保护的设计则是另一回事。</strong>发现竞品有明显的独特结构时，正确动作是让公司做专利检索，而不是照抄。这条线跟单要有意识。</div>
+  </div>
+
+  <div class="example">
+    <div class="example-head"><span class="num">3</span>把这件事变成你的固定输出</div>
+    <p>Day 14 建议建一个"客户原话库"。这里加第二张表：<strong>竞品档案</strong>。四列——<strong>品牌 / 型号 / 关键参数（含测量条件）/ 差评聚类</strong>。</p>
+    <p>每次客户提到一个竞品，就补一行。半年后你手上会有一份公司里没有第二个人拥有的东西。</p>
+    <div class="verdict">这就是 Day 14 那句话的具体化：<span style="color:var(--accent-warm)">你提供的是别人拿不到的信息，不是和别人竞争的判断。</span></div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-label">✓ Phase 2 串起来</div>
+    <p style="color:var(--ink)">机理与证据边界（D15）→ 波长（D16）→ 辐照度与剂量（D17）→ 连续与脉冲（D18）→ 灯珠与瓦数真相（D19）→ 基板与散热（D20）→ 光学结构（D21）→ 电源驱动（D22）→ 智能化代价（D23）→ 四大品类（D24–27）→ 竞品拆解（D28）。<br><br><strong>Phase 1 让你能把订单跑完；Phase 2 让你能跟客户聊产品本身而不心虚。</strong></p>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠ 接下来是 Phase 3 · 法规深度</div>
+    <p style="color:var(--ink)">Phase 2 里反复出现一句话：<strong>"这个要让法规确认"</strong>。Phase 3（Day 29–42）就是把这句话拆开——FDA 510(k) 全流程、EU MDR 分类规则、消费品路径、各国注册、IEC 标准族。<br><br><strong>写 Phase 3 时我需要你帮忙对一下 Kaiyan 的实际情况</strong>：你们持有哪些证、覆盖哪些型号和市场。法规内容如果脱离你们的真实资质，讲了也用不上。</p>
+  </div>
+
+  <div class="action">
+    <div class="action-label">📌 今日行动 · 10 分钟</div>
+    <p>建那张<strong>竞品档案</strong>表，现在就填第一行——挑一个你听客户提过最多次的竞品，把它的标称参数抄下来，<strong>并标注"有没有写测量距离"</strong>。这一栏你会发现大部分竞品都是空的。</p>
+  </div>
+</div>
+
 <!-- ========== 未来预览 ========== -->
 <div class="lesson hide" id="lesson-preview">
   <div class="today-tag" style="margin-bottom:14px">课程预览</div>
@@ -1803,9 +2572,28 @@ body {
   </div>
 
   <div class="week">
-    <div class="week-label">PHASE 2-5 · Day 15-70 · 未来阶段（点击看该阶段大纲）</div>
+    <div class="week-label">PHASE 2 · Day 15-28 · 产品硬知识 · 原理 → 硬件 → 品类</div>
     <div class="day-list">
-      <div class="day-item" onclick="jumpDay(15)"><div class="day-num">PHASE 2 · D15-28</div><div class="day-title">产品硬知识 · 波长 / 剂量 / 光学 / 品类</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(15)"><div class="day-num">DAY 15</div><div class="day-title">PBM 原理与证据边界</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(16)"><div class="day-num">DAY 16</div><div class="day-title">波长图谱与穿透深度</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(17)"><div class="day-num">DAY 17</div><div class="day-title">辐照度 vs 剂量的科学</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(18)"><div class="day-num">DAY 18</div><div class="day-title">连续光 vs 脉冲光</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(19)"><div class="day-num">DAY 19</div><div class="day-title">灯珠封装与"瓦数"真相</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(20)"><div class="day-num">DAY 20</div><div class="day-title">PCB 布点与散热逻辑</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(21)"><div class="day-num">DAY 21</div><div class="day-title">光学结构 · 透镜与扩散</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(22)"><div class="day-num">DAY 22</div><div class="day-title">电源与驱动设计</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(23)"><div class="day-num">DAY 23</div><div class="day-title">智能化 · App / BLE 的代价</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(24)"><div class="day-num">DAY 24</div><div class="day-title">品类 · 全身面板</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(25)"><div class="day-num">DAY 25</div><div class="day-title">品类 · LED 面膜</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(26)"><div class="day-num">DAY 26</div><div class="day-title">品类 · 生发头盔</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(27)"><div class="day-num">DAY 27</div><div class="day-title">品类 · 红光床与红光垫</div><div class="status-dot"></div></div>
+      <div class="day-item" onclick="jumpDay(28)"><div class="day-num">DAY 28</div><div class="day-title">竞品拆解方法论</div><div class="status-dot"></div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-label">PHASE 3-5 · Day 29-70 · 未来阶段（点击看该阶段大纲）</div>
+    <div class="day-list">
       <div class="day-item" onclick="jumpDay(29)"><div class="day-num">PHASE 3 · D29-42</div><div class="day-title">法规深度 · FDA / MDR / NMPA / IEC</div><div class="status-dot"></div></div>
       <div class="day-item" onclick="jumpDay(43)"><div class="day-num">PHASE 4 · D43-56</div><div class="day-title">工程师视角 · EE / ME / 光学 / DVT</div><div class="status-dot"></div></div>
       <div class="day-item" onclick="jumpDay(57)"><div class="day-num">PHASE 5 · D57-70</div><div class="day-title">新品 0 到 1 · Insight / 定价 / 上市</div><div class="status-dot"></div></div>
@@ -2181,7 +2969,6 @@ function scrollToSection(id, ev) {
 }
 
 const UPCOMING = {
-  15: ['Phase 2 · 产品硬知识 · Day 15-28', 'PBM 光生物调节原理 · 波长分层图谱与穿透深度 · 辐照度 vs 剂量的科学 · 连续 vs 脉冲光 · 灯珠封装深度对比 · PCB 布点与散热 · 光学结构 · 电源与驱动设计 · 智能化 · 四大品类深挖（全身面板 / LED 面膜 / 生发头盔 / 红光床垫）· 竞品拆解方法论'],
   29: ['Phase 3 · 法规深度 · Day 29-42', '医疗器械 vs 消费品的 Intended Use 分界 · FDA 510(k) 全流程 · Wellness 与 De Novo · EU MDR 2017/745 全景与分类规则 · EU 消费品路径 LVD/EMC/RED/GPSR · NMPA 中国 II 类 · Health Canada / TGA / PMDA · IEC 60601 系列 · IEC 62471 光生物安全 · RoHS/REACH/Prop 65 · 电池 UN38.3 · ISO 13485 / MDSAP'],
   43: ['Phase 4 · 工程师视角 · Day 43-56', '从 Brief 到 Spec · EE 电路设计 · ME 结构设计 · 光学工程 · 固件与 App · DVT 测试全览 · PVT 试产 · 良率与失效分析 · BOM 优化与成本工程 · 灯珠选型 · 认证测试项目详解 · 老化与可靠性 · EMC 测试全景 · ECR/ECO 变更管理'],
   57: ['Phase 5 · 新品从 0 到 1 · Day 57-70', 'Amazon 评论挖掘 · 展会与拆解 · Product Brief 怎么写 · 目标市场调研 · 从零售价倒推定价 · 工业设计与 CMF · UX for wellness devices · 包装与开箱 · 品牌联名与私标 · 90 天开发周期拆解 · 上市首月运营 · Amazon 冷启动 · 生命周期与 V2 迭代']
@@ -2282,7 +3069,30 @@ const TERMS = [
  {k:['8D'], en:'8 Disciplines Problem Solving', d:'<strong>8D 报告——批量性品质问题的标准回复格式。</strong>D1 组队 → D2 描述问题 → D3 临时围堵 → D4 根本原因 → D5 永久对策 → D6 验证效果 → D7 预防再发 → D8 结案。<br><br>最关键是 <strong>D3（已发出去的货怎么办）</strong>和 <strong>D7（以后怎么保证不再犯）</strong>。认真的 8D 常常能让客户更信任你——因为大多数供应商只会说"我们会加强管理"。（Day 13）'},
  {k:['Listing'], en:'Product Listing', d:'<strong>电商平台上的商品页面。</strong>客户说"Listing 被影响了"时，他损失的不只是几台货的钱——评分下滑会导致转化率下降、广告成本上升、排名掉。<br><br>理解这层，你就知道<strong>他要的是速度，不是赔偿金额</strong>。（Day 13）'},
  {k:['SOP','作业指导书'], en:'Standard Operating Procedure', d:'<strong>作业指导书——把动作写成产线必须遵守的标准。</strong><br><br>为什么重要：FAI 提出的问题，产线口头答应"会注意"和写进 SOP 是两回事。换个班组，口头承诺就失效了。（Day 9）'},
- {k:['ECR','ECO'], en:'Engineering Change Request / Order', d:'<strong>工程变更请求 / 变更单。</strong>产品设计、物料、工艺的任何改动都要走这套流程，确保变更被评估、记录、通知到所有相关方。Phase 4 Day 56 会展开。'}
+ {k:['ECR','ECO'], en:'Engineering Change Request / Order', d:'<strong>工程变更请求 / 变更单。</strong>产品设计、物料、工艺的任何改动都要走这套流程，确保变更被评估、记录、通知到所有相关方。Phase 4 Day 56 会展开。'},
+
+ /* ===== Phase 2 · 产品硬知识 ===== */
+ {k:['CCO'], en:'Cytochrome c Oxidase', d:'<strong>细胞色素 c 氧化酶</strong>，线粒体中的一种酶。PBM 主流机理假说认为它是红光/近红外的主要吸收位点，光被它吸收后影响电子传递过程，进而改变 ATP、ROS、NO 水平。<br><br><strong>注意措辞：这是"主流假说"，不是定论。</strong>（Day 15）'},
+ {k:['ATP'], en:'Adenosine Triphosphate', d:'<strong>三磷酸腺苷——细胞的能量货币。</strong>PBM 机理链条里，光被线粒体吸收后影响的关键产物之一。（Day 15）'},
+ {k:['ROS'], en:'Reactive Oxygen Species', d:'<strong>活性氧。</strong>PBM 机理中被提及的信号分子之一，光照后其水平变化被认为会触发下游细胞响应。（Day 15）'},
+ {k:['J/cm²','剂量'], en:'Dose / Fluence (J/cm²)', d:'<strong>剂量——单位面积累计接收的光能量。</strong><br><br><strong>剂量 = 辐照度 × 时间。</strong>换算示例：100 mW/cm²（=0.1 W/cm²）照 600 秒 = 60 J/cm²。<br><br>关键：辐照度是工厂能控制的，剂量取决于用户照多久——所以说明书上的建议时长实际上决定了剂量，改动它可能影响安全评估。（Day 17）'},
+ {k:['双相剂量反应','Biphasic'], en:'Biphasic Dose Response', d:'<strong>PBM 领域被广泛讨论的现象：剂量与效果不是单调递增的。</strong>太少没作用，某个区间效果最好，<strong>再加反而可能下降</strong>——常被形容为倒 U 型曲线。<br><br>这直接动摇了"功率越大越好"的营销逻辑。但市场仍在比 mW/cm² 数字大小，因为那个数字好懂好比。<span style="color:var(--accent-warm)">你要知道这个现状，但不必假装它科学。</span>（Day 17）'},
+ {k:['CW','连续光'], en:'Continuous Wave', d:'<strong>连续光——通电期间持续输出，不闪。</strong>驱动简单、成本低，但同等辐照度下发热比脉冲高。（Day 18）'},
+ {k:['占空比','duty cycle'], en:'Duty Cycle', d:'<strong>脉冲模式下"亮"的时间占比。</strong>占空比 50% 表示一半时间亮一半时间灭。<br><br><strong>报价陷阱：</strong>客户要"脉冲下 100 mW/cm²"，要问清是<u>峰值</u>还是<u>时间平均</u>。占空比 50% 时，要做到平均 100 意味着峰值得 200——灯珠和驱动要求完全不同，成本差一大截。（Day 18）'},
+ {k:['辐射通量','光输出功率'], en:'Radiant Flux', d:'<strong>真正发射出去的光功率</strong>，单位也是 W。它只是整机输入电功率的一部分，其余变成热。<br><br>和"灯珠标称功率总和"、"整机输入功率"是三个完全不同的数——<strong>"300 颗 5W 灯珠 = 1500W"就是把这三者混为一谈。</strong>（Day 19）'},
+ {k:['SMD','5050','3535'], en:'Surface Mount Device', d:'<strong>表面贴装灯珠。</strong>数字指尺寸：5050 = 5.0×5.0mm，3535 = 3.5×3.5mm。供应链成熟、成本低、适合自动化贴片，是面板和面膜的主流选择。（Day 19）'},
+ {k:['双芯片','dual-chip'], en:'Dual-chip LED', d:'<strong>一颗灯珠里封装两种波长</strong>（如 660+850）。优点：两个波长从同一点发出，混光更均匀，省 PCB 空间。缺点：选型受限、单颗成本高，<strong>两个波长的比例被封装固定死了</strong>。<br><br>客户需要自由调配波长比例时，就得改用分开排布。（Day 19）'},
+ {k:['COB'], en:'Chip on Board', d:'<strong>板上芯片封装</strong>——多颗裸芯片直接封在基板上，功率密度高。适合需要小面积高强度的场景。（Day 19）'},
+ {k:['MCPCB','铝基板'], en:'Metal Core PCB', d:'<strong>金属芯 PCB（通常是铝基板）。</strong>热能从灯珠底部直接导到金属层，导热远好于普通 FR4 玻纤板，是红光面板的主流选择。（Day 20）'},
+ {k:['FR4'], en:'FR4 PCB', d:'<strong>普通玻纤板。</strong>导热差、成本低，适合低功率、灯珠稀疏的产品（部分面膜）。功率上去了就必须换铝基板。（Day 20）'},
+ {k:['结温','Tj'], en:'Junction Temperature', d:'<strong>灯珠 PN 结上的温度——散热设计的核心指标。</strong>结温升高会导致四个后果：<br>① 光输出下降 ② <strong>波长峰值漂移</strong> ③ 寿命缩短 ④ 外壳发烫<br><br><span style="color:var(--accent-warm)">前三条在验货时都测不出来</span>——新机通电几分钟一切正常，要在用户手里跑几个月才显形。所以 Day 10 的"连续工作 20-30 分钟测温升"是唯一能在出厂前抓到它的机会。（Day 20）'},
+ {k:['pitch','灯珠间距'], en:'LED Pitch', d:'<strong>灯珠之间的中心距。</strong>排得密：辐照度高、看起来料足，但热集中、成本高。排得疏：散热好、便宜，但辐照度低、可能有明显"点阵感"。<br><br>没有标准答案，是设计权衡——跟单要能把这个取舍讲给客户听。（Day 20）'},
+ {k:['光束角','光束角度'], en:'Beam Angle', d:'<strong>光的发散角度，决定辐照度和覆盖面积的取舍。</strong>窄角（约30°）中心读数高但覆盖小；宽角（90°+）柔和均匀但辐照度低。<br><br><strong>参数游戏最常发生的地方：</strong>竞品的超高辐照度有时不是灯珠更强，而是用了更窄的透镜、在更近的距离测。数字真实，体验可能更差。（Day 21）'},
+ {k:['扩散板'], en:'Diffuser', d:'<strong>灯板前面的乳白色板，把一颗颗光点糊成一片柔和的光。</strong>消除点阵感、视觉高级，代价是吸收散射掉一部分光，<strong>辐照度下降</strong>。<br><br>面膜美容类几乎都加（体验优先），追求参数的面板倾向不加（数字优先）。客户拿竞品说"我要这种柔和光感"时，要提前告知参数会降。（Day 21）'},
+ {k:['恒流'], en:'Constant Current Driver', d:'<strong>LED 驱动的标准方式。</strong>LED 电流对电压极其敏感——电压高一点，电流可能上升很多导致灯珠过热损坏。所以驱动把电流锁死，电压随负载自调。<br><br>这解释了为什么<strong>不能随便换电源</strong>（电流规格不匹配直接毁灯板）。（Day 22）'},
+ {k:['抛货'], en:'Volumetric / Dimensional Weight', d:'<strong>体积重大于实际重量的货物。</strong>大尺寸红光面板是典型抛货，海运按体积计费，<strong>包装设计的一点浪费会被放大到整柜</strong>。<br><br>算清装箱方案和整柜装载量，是跟单能直接送给客户的利润，也是极强的谈判筹码。（Day 24）'},
+ {k:['BLE'], en:'Bluetooth Low Energy', d:'<strong>低功耗蓝牙。</strong>手机直连设备，不需要联网、账号或服务器。成本低、认证负担小、隐私风险低。缺点是必须在设备旁操作。<br><br>对家用光疗设备，<span style="color:var(--accent-warm)">BLE 通常比 Wi-Fi 更合理</span>——用户本来就站在设备前面用，远程控制没有实际意义。（Day 23）'},
+ {k:['FCC ID'], en:'FCC Identifier', d:'<strong>带无线模块的产品在美国需要的认证标识</strong>，比普通 FCC 声明贵得多、慢得多，周期以周甚至月计。<br><br>救命做法是沿用已认证的无线模块，但有严格使用条件（天线型号、布局不能随意改），须让工程和法规确认。<strong>属于长交期项，排期时要算进去。</strong>（Day 23）'}
 ];
 
 /* ---- 自动给正文里的术语加下划线 ---- */
