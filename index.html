@@ -913,8 +913,8 @@ body {
 
 <div class="tipbar" id="tipbar">
   <div>
-    正文里带橙色虚线的词（像 <span class="demo" onclick="showTermByKey('AQL')">AQL</span>、<span class="demo" onclick="showTermByKey('提单')">提单</span>）<b>点一下就能看释义</b>，不用离开这页。
-    右下角 <b>📖 术语表</b> 可以查全部，<b>🔍 搜索</b> 能搜遍所有课程内容。
+    正文里带橙色虚线的词（像 <span class="demo" onclick="showTermByKey('AQL')">AQL</span>、<span class="demo" onclick="showTermByKey('提单')">提单</span>）<b>点一下就能看释义</b>。
+    右下角 <b>🎯 小测</b> 随机出题帮你记忆，<b>💬 提问</b> 可以把当前内容发给 Claude 详细追问。
   </div>
   <button class="tipbar-x" onclick="document.getElementById('tipbar').remove()" aria-label="关闭提示">×</button>
 </div>
@@ -5950,7 +5950,13 @@ body {
 
 <!-- ===== Glossary layer ===== -->
 <div class="tools">
-  <button class="tool-btn" id="btn-gloss" onclick="openGlossary()" title="术语表" aria-label="打开术语表">
+  <button class="tool-btn" id="btn-quiz" onclick="openQuiz()" title="随机小测" aria-label="随机小测">
+    <span class="ico">🎯</span>小测
+  </button>
+  <button class="tool-btn alt" id="btn-ask" onclick="askClaude()" title="不懂就问 Claude" aria-label="问 Claude">
+    <span class="ico">💬</span>提问
+  </button>
+  <button class="tool-btn alt" id="btn-gloss" onclick="openGlossary()" title="术语表" aria-label="打开术语表">
     <span class="ico">📖</span>术语表<span class="n" id="gloss-n"></span>
   </button>
   <button class="tool-btn alt" id="btn-search" onclick="openSearch()" title="全站搜索（快捷键 /）" aria-label="全站搜索">
@@ -5972,6 +5978,30 @@ body {
     <button class="sheet-close" onclick="closeSheets()" aria-label="关闭">×</button>
   </div>
   <div class="sheet-body" id="hits"></div>
+</div>
+
+<div class="sheet" id="sheet-quiz" role="dialog" aria-label="随机小测" style="max-height:min(82vh,700px)">
+  <div class="sheet-head">
+    <div class="sheet-title">🎯 随机小测</div>
+    <button class="sheet-close" onclick="closeSheets()" aria-label="关闭">×</button>
+  </div>
+  <div class="sheet-body" id="quiz-body">
+    <div id="quiz-scope" style="margin-bottom:14px;font-size:12px;color:var(--ink-mute)"></div>
+    <div id="quiz-q" style="font-size:15px;color:var(--ink);font-weight:600;margin-bottom:16px;line-height:1.6"></div>
+    <div id="quiz-opts"></div>
+    <div id="quiz-answer" class="hide" style="margin-top:16px">
+      <div style="font-size:11px;letter-spacing:0.1em;color:var(--success);font-weight:600;margin-bottom:6px">✓ 答案</div>
+      <div id="quiz-a" style="color:var(--ink-dim);line-height:1.65"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button onclick="revealAnswer()" id="quiz-reveal-btn" style="flex:1;padding:10px;background:var(--panel-hi);border:1px solid var(--border-hi);color:var(--accent-warm);border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px">看答案</button>
+      <button onclick="nextQuiz()" style="flex:1;padding:10px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));border:none;color:#fff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600">下一题</button>
+    </div>
+    <div id="quiz-ask-box" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--ink-mute);margin-bottom:8px">还是看不懂？把这道题带去问 Claude：</div>
+      <button onclick="askAboutQuiz()" style="width:100%;padding:10px;background:var(--panel-hi);border:1px solid var(--border-hi);color:var(--accent);border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px">💬 把这道题发给 Claude 详细解释</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -6276,9 +6306,7 @@ function runSearch(){
   });
 
   if (!out.length){
-    box.innerHTML = '<div class="empty">这个站点里还没有「' + q + '」的内容。<br><br>' +
-      '目前收录的是 Phase 1（跟单全流程 Day 1–14）<br>和知识全览的 9 个章节。<br><br>' +
-      '产品、法规、研发的深度内容<br>在 Phase 2–5，尚未写入。</div>';
+    box.innerHTML = '<div class="empty">这个站点里没有找到「' + q + '」相关的内容。<br><br>试试换个关键词，或者用右下角的 💬 提问按钮直接问 Claude。</div>';
     return;
   }
 
@@ -6329,6 +6357,117 @@ document.addEventListener('keydown', e => {
 
 document.querySelectorAll('.lesson, .section').forEach(linkTerms);
 document.getElementById('gloss-n').textContent = TERMS.length;
+
+/* ==================== 随机小测 ==================== */
+const QUIZ = [
+  // Phase 1
+  {day:1, q:'收到一封只问价格、没有公司抬头的询盘，应该怎么处理？', a:'模板化回复 + 宽区间价格表，不投入过多精力。这类"关键词价格盘"成交率极低，不值得定制方案或寄样。'},
+  {day:1, q:'判断询盘质量的 5 个线索是什么？', a:'① 邮箱域名（公司域名 > 个人邮箱）② 署名信息（职位/地址/LinkedIn）③ 问题密度（只问价 vs 问参数+认证+交期）④ 用词专业度（irradiance/NIR/510(k)）⑤ 是否带附件。'},
+  {day:2, q:'五要素法中最容易被漏掉的是哪一项？为什么？', a:'MARKET（目标市场）。因为数量和规格大家都会问，但"卖去美国"和"卖去欧盟"决定了完全不同的认证路径和成本——漏掉这一项，前面所有报价都可能作废。'},
+  {day:2, q:'客户邮件信息缺失时，为什么要用"选择题"而不是"开放题"来补全？', a:'选择题降低客户的回复成本，回复率更高。一次甩五个开放问题，新客户会觉得麻烦直接跑了。第一封最多 2 个选择题，并承诺无论如何都会给资料。'},
+  {day:3, q:'首封回复的 5 段结构是什么？', a:'① 确认你读懂了他（复述关键参数）② 直接给有价值的东西（spec sheet等）③ 回答他明确问的 ④ 问 1-2 个选择题 ⑤ 给出明确的下一步（具体时间或行动）。'},
+  {day:3, q:'上海晚上 9-11 点发邮件，为什么对洛杉矶客户最好？', a:'因为上海 21:00-23:00 对应洛杉矶上午 6-8 点（时差约 15 小时），正好是客户打开收件箱的第一屏，不会被一夜的新邮件压下去。'},
+  {day:4, q:'报价前必问的 6 件事中，哪一项最容易导致"赔钱交货"？', a:'认证费用归属。FDA 510(k) 可能花掉六位数人民币，EU MDR 更贵。如果没问清"谁做、谁出钱"就报了价，这笔费用就变成了你的成本。'},
+  {day:5, q:'EXW、FOB、CIF、DDP 四种贸易术语，工厂承担责任从小到大是什么顺序？', a:'EXW（最小）→ FOB → CIF → DDP（最大）。EXW 工厂只管放在厂门口；DDP 工厂要送到客户仓库并交完关税。'},
+  {day:6, q:'Engineering Sample、PP Sample、Gold Sample 三种样品各验证什么？', a:'Engineering Sample 验技术可行性（光学/热性能）；PP Sample 验产线能否稳定生产（用正式模具和工艺）；Gold Sample 是双方签字封存的验货标准，验货时的唯一裁判。'},
+  {day:7, q:'PI（形式发票）为什么要写"绝不通过邮件更改银行信息"？', a:'防 BEC（商业邮件诈骗）。骗子会入侵邮箱，在付尾款时伪造极相似的域名发邮件说"我们换银行了"。PI 上永久声明这一条，能从根源上挡住这类骗局。'},
+  {day:8, q:'Kaiyan 在什么条件下可以做到 45 天交货？', a:'有现成模具 + 常规物料有库存的情况下，45 天交货完全可以做到。如果需要开新模或指定特殊 bin 的灯珠，45 天就不够了。'},
+  {day:8, q:'为什么报交期要先确认长交期物料？', a:'交货期是从最长交期的那颗物料倒推的，不是从组装时间算的。特定 bin 的灯珠、定制外壳（含开模）、锂电池（需 UN38.3 报告）都是典型的长交期物料。'},
+  {day:9, q:'FAI（首件检验）为什么是"投入产出比最高的动作"？', a:'花 30 分钟检查产线做出的第一台成品，对照金样逐项比对，能挡掉整批拆包装返工的风险。坚持"没做 FAI 不批量投产"。'},
+  {day:10, q:'AQL 2.5 是否等于"允许 2.5% 不良"？', a:'不等于。AQL 是一套统计抽样方案，决定的是"抽多少台、发现几个不良就判整批拒收"。抽样量取决于批量大小，批量越大抽样比例反而越低。'},
+  {day:10, q:'Critical / Major / Minor 三种缺陷怎么区分？', a:'Critical 致命缺陷（会伤人或违法，如漏电），AQL=0 发现一个整批拒收。Major 主要缺陷（影响功能或导致退货，如不亮），AQL 通常 2.5。Minor 次要缺陷（不影响使用但不完美，如轻微划痕），AQL 通常 4.0。'},
+  {day:11, q:'客户问"有没有 CE"，正确的回答方式是什么？', a:'反问客户需要覆盖哪些指令。CE 不是一张证书，而是自我声明（DoC），背后需要不同的测试报告（LVD、EMC、RoHS、RED 等）。带蓝牙但缺 RED 报告就说"有 CE"是常见事故。'},
+  {day:12, q:'FOB 条款下，货代由谁指定？这有什么风险？', a:'FOB 下货代通常由客户指定，指定货代听客户的不听你的。风险是你对货物的控制力变弱，出了问题协调难度更大。'},
+  {day:13, q:'客诉中"信任消耗"为什么比赔款更贵？', a:'赔款是一次性的，但信任消耗是持续的。一次处理不好的客诉可能导致客户把后续订单转移给其他供应商，损失的是长期合作的利润，远超一次赔款金额。'},
+  {day:14, q:'复盘时最重要的不是"做了什么"，而是什么？', a:'最重要的是"学到了什么"和"下次怎么做不同"。好的复盘要找到系统性的改进点，而不是停留在单次事件的总结。'},
+  // Phase 2
+  {day:15, q:'PBM（光生物调节）的核心机理是什么？', a:'特定波长的光（主要是红光和近红外光）被细胞线粒体中的细胞色素 c 氧化酶（CCO）吸收，促进 ATP 生成，从而加速细胞修复和代谢。'},
+  {day:16, q:'660nm 和 850nm 的主要区别是什么？', a:'660nm 是可见红光，穿透深度较浅（约 8-10mm），主要作用于皮肤和浅层组织。850nm 是近红外光，肉眼几乎不可见，穿透更深（约 40-50mm），能到达肌肉、关节和骨骼。'},
+  {day:17, q:'辐照度的测量值为什么必须标注距离？', a:'同一台设备贴着测和 6 英寸处测，辐照度数字差好几倍。不标距离的辐照度数据没有意义，容易误导。行业标准是标注 "XX mW/cm² @ 6 inches (15cm)"。'},
+  {day:18, q:'连续光（CW）和脉冲光（PWM）各适用什么场景？', a:'连续光输出稳定，方案简单，适合大多数家用场景。脉冲光可以在瞬时提高峰值功率同时降低平均热负载，但需要更复杂的驱动设计，主要用于专业/医疗级设备。'},
+  {day:19, q:'为什么"瓦数"不等于"有效光功率"？', a:'标称瓦数是整机电功率（含驱动损耗和散热风扇），真正用于发光的只是一部分。有效光功率还要考虑灯珠的电光转换效率（红光约 30-40%）。所以 300W 面板的有效光输出远低于 300W。'},
+  {day:20, q:'灯珠排得密和排得疏各有什么优劣？', a:'排得密：辐照度高、看起来"料足"，但热集中、成本高、散热难。排得疏：散热好、便宜，但辐照度低、可能有明显"点阵感"。没有标准答案，是设计权衡。'},
+  {day:21, q:'扩散板会对产品性能产生什么影响？', a:'扩散板把点阵光糊成均匀柔和的光，视觉效果更高级。代价是吸收散射掉一部分光，辐照度下降。美容面膜类几乎都加（体验优先），追求参数的面板倾向不加（数字优先）。'},
+  {day:22, q:'为什么不能随便换电源？', a:'LED 用恒流驱动，电流规格必须匹配。LED 对电压极其敏感，电压稍高电流就可能飙升导致灯珠过热损坏。换电源如果电流规格不匹配，会直接毁掉灯板。'},
+  {day:23, q:'家用光疗设备为什么 BLE 通常比 Wi-Fi 更合理？', a:'用户本来就站在设备前面使用，远程控制没有实际意义。BLE 成本低、认证负担小（不需要 FCC ID）、隐私风险低。Wi-Fi 需要联网、服务器维护，增加复杂度但不增加使用价值。'},
+  {day:24, q:'全身红光面板为什么是典型的"抛货"？', a:'大尺寸面板体积大但重量相对不高，海运按体积计费时单位运费很高。包装设计多浪费一点空间，乘以整柜数量就是很大的成本增加。'},
+  // Phase 3
+  {day:29, q:'Intended Use 是由工厂决定的还是品牌方决定的？', a:'由品牌方的宣传材料决定。硬件可以一模一样，但包装上写"promotes relaxation"是一般健康产品，写"treats chronic joint pain"就是医疗器械。工厂有义务提醒客户宣称和路径是否匹配。'},
+  {day:30, q:'510(k) 的核心逻辑是什么？', a:'"实质等同"（Substantial Equivalence）——你要证明你的器械和一个已经合法上市的器械（Predicate Device）在安全性和有效性上实质等同，而不是从零证明你的产品安全。'},
+  {day:31, q:'General Wellness 路径的最大好处和最大风险各是什么？', a:'好处：不需要 FDA 审批，省钱省时间。风险：宣称边界非常窄，一旦在任何材料（包括 Amazon Listing）里出现 treat/cure/diagnose 等词，就可能收到 FDA Warning Letter。'},
+  {day:32, q:'欧盟 MDR 比美国 FDA 在 Intended Use 判定上更严格在哪里？', a:'MDR 不仅看制造商声明的用途，还看"合理可预见用途"——即使你不宣称治疗，但如果监管机构认为消费者会合理地把它当医疗器械用，也可能要求按医疗器械路径走。'},
+  {day:36, q:'REACH 高关注物质清单（SVHC）的特点是什么？', a:'SVHC 候选清单每半年更新一次，物质只增不减。企业必须持续跟踪更新，不能做完一次测试就永远不管了。'},
+  {day:37, q:'IEC 60601-1 是什么？光疗产品一定要做吗？', a:'IEC 60601-1 是医疗电气设备的通用安规标准。只有走医疗器械路径的产品需要做。走 General Wellness / 消费品路径的产品做普通安规（如 IEC 62368）即可。'},
+  {day:39, q:'IEC 62471 的 Risk Group 分级对产品意味着什么？', a:'RG Exempt（豁免）和 RG1（低风险）通常可以正常销售，RG2（中风险）需要额外警示标签和防护措施，RG3（高风险）基本不允许面向消费者。大多数红光面板在红光波段做到 RG Exempt 或 RG1。'},
+  {day:40, q:'RoHS 和 REACH 的区别是什么？', a:'RoHS 限制的是电子电气产品中特定有害物质（铅、汞、镉等）的含量上限。REACH 是更广泛的化学品法规，管的是所有化学物质的注册、评估和授权，SVHC 清单持续扩大。两者都要做，不可替代。'},
+  {day:42, q:'ISO 13485 和普通的 ISO 9001 有什么区别？', a:'ISO 13485 是医疗器械专用的质量管理体系，比 ISO 9001 更严格，特别强调风险管理（ISO 14971）、可追溯性和设计控制。客户评估"能不能做医疗器械"时，看的是 13485 而不是 9001。'},
+  // Phase 4
+  {day:43, q:'客户 Brief 写"300W panel"，工程 Spec 要定义到什么程度？', a:'必须定义：额定电功率 300W ±5%、LED 数量（如 150 颗双芯片 5050）、单颗驱动电流（如 700mA）、辐照度指标（如 ≥100 mW/cm² @ 6 inches）、BIN 范围。Brief 是方向，Spec 是可执行标准。'},
+  {day:45, q:'为什么"改一下外壳"可能比你想象的贵得多？', a:'改外壳意味着修改甚至重开模具（几万到几十万），重新做结构验证，可能还要重新做跌落和安规测试。如果已过 DVT，还要走 ECO 流程。一个"小改动"可能牵动几十万成本和几周时间。'},
+  {day:48, q:'DVT 通过意味着什么？', a:'DVT 通过 = 设计冻结。之后再改设计就必须走 ECO 流程（评估影响、审批、执行、验证）。DVT 验的是"设计对不对"，在正式模具和接近量产的工艺条件下进行。'},
+  {day:49, q:'PVT 和 DVT 的区别是什么？', a:'DVT 验"设计对不对"，PVT 验"产线能不能稳定复制"。PVT 用量产产线、量产物料、量产工人生产，重点看的是工艺稳定性、良率和一致性，而非设计本身。'},
+  {day:51, q:'BOM 成本优化最常见的三个方向是什么？', a:'① 合并物料规格（减少 SKU 降低采购复杂度）② 替代材料（在满足性能的前提下用更便宜的材料）③ 提升良率（减少报废和返工成本）。不能以牺牲安全和认证合规为代价。'},
+  {day:56, q:'为什么说 ECO 要在"设计阶段改 = 几小时，量产阶段改 = 几十万"？', a:'设计阶段只需修改 3D 文件。模具阶段改要修模或重开模。量产阶段改可能要停线、返工已生产的产品、重新送检认证、修改包装——每个环节都有成本和时间代价。'},
+  // Phase 5
+  {day:57, q:'为什么 Amazon 评论是最好的免费市场调研？', a:'Amazon 评论是真实购买用户的使用后反馈，数量庞大且免费。头部红光面板产品有几千条评论，覆盖产品设计、使用体验、售后服务、包装物流等方方面面，比传统调研（$5K-$30K）更真实。'},
+  {day:59, q:'Product Brief 和 Spec 的关系是什么？', a:'Brief 是"我想要什么"（方向性的、一两页纸），Spec 是"我们要做什么、做到什么程度"（可执行的技术定义、几十页）。Brief 是给产品经理和客户看的，Spec 是给工程团队执行的。'},
+  {day:61, q:'从 $329 零售价倒推，工厂 FOB 价大概应该是多少？', a:'Amazon 渠道：$329 零售 → 扣 15% 佣金 → 扣 FBA 费用 → 扣广告费 → 品牌方目标毛利 → FOB 大约在 $55-$75 之间。DTC 渠道因为省了平台佣金，FOB 可以稍高。'},
+  {day:62, q:'CMF 变化为什么可能影响报价和交期？', a:'CMF（颜色/材料/表面处理）的变化可能不改功能，但会改模具或增加工序。比如从光面改磨砂需要不同的模具表面处理，换材料可能需要重新调参数和做认证测试。'},
+  {day:66, q:'90 天开发周期中最容易出问题的节点是什么？', a:'需求锁定（约 D14）是最关键的。如果需求没锁定就开模，后续任何变更都会产生连锁反应——修模、补测、改包装。另一个高风险节点是试模（T1），问题可能导致需要多轮修模。'},
+  {day:68, q:'Amazon 冷启动期 ACoS 40-60% 是否意味着亏损？', a:'冷启动期高 ACoS 是正常的，相当于"用广告费买排名"。关键是看趋势——随着评论积累和自然排名上升，ACoS 应该在 2-3 个月内降到 15-25% 的成熟水平。如果持续高于 35%，需要检查 Listing 质量或产品竞争力。'},
+];
+
+let curQuiz = null;
+function openQuiz(){
+  closeSheets();
+  nextQuiz();
+  document.getElementById('sheet-quiz').classList.add('open');
+}
+function nextQuiz(){
+  const visible = document.querySelector('.lesson:not(.hide)');
+  let pool = QUIZ;
+  let scope = '全部课程';
+  if (visible && visible.id.startsWith('lesson-')){
+    const dayNum = parseInt(visible.id.replace('lesson-',''));
+    if (!isNaN(dayNum)){
+      const dayPool = QUIZ.filter(q => q.day === dayNum);
+      if (dayPool.length > 0){ pool = dayPool; scope = 'Day ' + dayNum; }
+    }
+  }
+  curQuiz = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('quiz-scope').textContent = '来自：Day ' + curQuiz.day + (scope !== '全部课程' ? '（当前课程）' : '（随机）');
+  document.getElementById('quiz-q').textContent = curQuiz.q;
+  document.getElementById('quiz-answer').classList.add('hide');
+  document.getElementById('quiz-reveal-btn').style.display = '';
+  document.getElementById('quiz-opts').innerHTML = '';
+}
+function revealAnswer(){
+  document.getElementById('quiz-a').textContent = curQuiz.a;
+  document.getElementById('quiz-answer').classList.remove('hide');
+  document.getElementById('quiz-reveal-btn').style.display = 'none';
+}
+function askAboutQuiz(){
+  if (!curQuiz) return;
+  const text = '我在学习 Kaiyan Medical 红光产品知识（Day ' + curQuiz.day + '），这道题我不太理解，请详细解释：\n\n问题：' + curQuiz.q + '\n\n参考答案是：' + curQuiz.a + '\n\n请用更通俗的方式解释给我听，最好举个具体的例子。';
+  window.open('https://claude.ai/new?q=' + encodeURIComponent(text), '_blank');
+}
+
+/* ==================== 不懂就问 ==================== */
+function askClaude(){
+  const visible = document.querySelector('.lesson:not(.hide)');
+  let context = '';
+  if (visible){
+    const tag = visible.querySelector('.today-tag');
+    const h2 = visible.querySelector('h2');
+    const dayLabel = tag ? tag.textContent.trim() : '';
+    const title = h2 ? h2.textContent.trim() : '';
+    const bodyText = visible.innerText.slice(0, 800);
+    context = '我在看 Kaiyan Medical 学习中心的课程，当前是：' + dayLabel + '\n标题：' + title + '\n\n以下是课程内容摘要：\n' + bodyText + '\n\n---\n我的问题是：';
+  } else {
+    context = '我在学习 Kaiyan Medical 红光/LED 光疗产品的外贸跟单知识。我有一个问题：';
+  }
+  window.open('https://claude.ai/new?q=' + encodeURIComponent(context), '_blank');
+}
 </script>
 
 
